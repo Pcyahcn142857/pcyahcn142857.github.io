@@ -10,6 +10,8 @@ Sentence factory (newest, v1.3 Music Madness): www.ycn-learning.cn/sentence-fact
 
 www.ycn-learning.cn/present-pop.html (fun game!)
 
+www.ycn-learning.cn/aops-2027-amc8.html (predicted by gemini)
+
 # Old versions
 
 Sentence factory v1.2.1 (Gamer Update Minor Update 1): www.ycn-learning.cn/sentence-factory/v1-2-1
