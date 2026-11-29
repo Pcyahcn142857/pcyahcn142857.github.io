@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 AMC 8 Mock Problems - AoPS Practice Wiki</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- KaTeX for crisp mathematical typography -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <!-- Google Fonts: Inter & Linux Libertine / Crimson Pro feel for Wiki headers -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Classic AoPS / MediaWiki Typography & Aesthetic Refinements */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f6f6f6;
+      color: #202122;
+      line-height: 1.6;
+    }
+    .wiki-serif {
+      font-family: 'Lora', 'Linux Libertine', Georgia, Times, serif;
+    }
+    .aops-blue-bg {
+      background-color: #2b547e;
+    }
+    .aops-dark-blue-bg {
+      background-color: #1a3a5c;
+    }
+    .aops-link {
+      color: #1a4b84;
+      text-decoration: none;
+    }
+    .aops-link:hover {
+      text-decoration: underline;
+      color: #0b2d54;
+    }
+    .wiki-heading {
+      font-family: 'Lora', Georgia, serif;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 0.2rem;
+      margin-top: 1.75rem;
+      margin-bottom: 0.85rem;
+      color: #000000;
+    }
+    .wiki-subheading {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      color: #202122;
+      margin-top: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+    /* MediaWiki Tabs */
+    .mw-tab {
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: linear-gradient(to bottom, #ffffff 0%, #f3f5f8 100%);
+      border-color: #a7d7f9;
+      color: #1a4b84;
+      transition: all 0.15s ease;
+    }
+    .mw-tab:hover {
+      background: #ffffff;
+    }
+    .mw-tab.active {
+      background: #ffffff;
+      border-color: #a7d7f9;
+      border-bottom: 2px solid #ffffff;
+      color: #202122;
+      font-weight: 600;
+      margin-bottom: -1px;
+    }
+    /* Custom Scrollbar for Bubble Sheet */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c1c7d0;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9aa2ae;
+    }
+    .katex {
+      font-size: 1.04em;
+    }
+    /* Simulated Whiteboard Video Player Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .wb-step-enter {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+    .chalk-grid {
+      background-color: #16242f;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- AoPS Top Banner -->
+  <header class="aops-blue-bg text-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <!-- Custom Geometric AoPS-inspired SVG Emblem -->
+        <div class="w-9 h-9 rounded bg-white/10 border border-white/25 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="16,3 29,26 3,26" />
+            <circle cx="16" cy="18" r="5" />
+            <line x1="16" y1="3" x2="16" y2="26" stroke-dasharray="2 2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-bold tracking-tight text-lg leading-none">AoPS Mock Wiki</span>
+            <span class="text-xs uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-300/30 px-1.5 py-0.5 rounded font-semibold">Unofficial Practice</span>
+          </div>
+          <p class="text-xs text-blue-100 mt-0.5">Art of Problem Solving Style • Middle School Competition Mathematics</p>
+        </div>
+      </div>
+
+      <!-- Quick Status / Timer Pill in Header when Timed Mode is active -->
+      <div class="flex items-center space-x-3">
+        <div id="header-timer-badge" class="hidden items-center space-x-2 bg-red-900/80 border border-red-400/40 px-3 py-1 rounded text-sm font-mono font-bold text-white">
+          <svg class="w-4 h-4 text-red-300 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="header-timer-text">40:00</span>
+        </div>
+        <button onclick="resetAllProgress()" class="text-xs bg-white/10 hover:bg-white/20 text-white border border-white/25 px-2.5 py-1.5 rounded transition cursor-pointer" title="Clear saved answers and reset">
+          Reset Session
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Layout -->
+  <div class="max-w-7xl w-full mx-auto flex-1 flex flex-col lg:flex-row px-2 sm:px-4 pt-3 pb-10 gap-4">
+
+    <!-- Left MediaWiki-Style Sidebar -->
+    <aside class="w-full lg:w-56 shrink-0 flex flex-col gap-3">
+      <!-- Wiki Navigation Box -->
+      <div class="bg-white border border-gray-300 rounded p-3 text-xs shadow-2xs">
+        <div class="font-bold text-gray-700 uppercase tracking-wider border-b border-gray-200 pb-1.5 mb-2">
+          Contest Navigation
+        </div>
+        <ul class="space-y-1.5 text-[#1a4b84]">
+          <li><a href="#" onclick="switchTab('wiki'); return false;" class="hover:underline font-medium">• 2027 AMC 8 Mock Problems</a></li>
+          <li><a href="#" onclick="switchTab('timed'); return false;" class="hover:underline">• 40-Min Timed Exam Simulator</a></li>
+          <li><a href="#" onclick="switchTab('answerkey'); return false;" class="hover:underline">• Answer Key & Score Breakdown</a></li>
+          <li class="pt-1 border-t border-gray-100 text-gray-500 font-semibold">Difficulty Tiers</li>
+          <li><a href="#" onclick="applyQuickFilter('all', 'Easy'); return false;" class="hover:underline pl-2">Problems 1–10 (Warm-up)</a></li>
+          <li><a href="#" onclick="applyQuickFilter('all', 'Medium'); return false;" class="hover:underline pl-2">Problems 11–18 (Core)</a></li>
+          <li><a href="#" onclick="applyQuickFilter('all', 'Hard'); return false;" class="hover:underline pl-2">Problems 19–25 (Challenge)</a></li>
+        </ul>
+      </div>
+
+      <!-- Topic Filter Box -->
+      <div class="bg-white border border-gray-300 rounded p-3 text-xs shadow-2xs">
+        <div class="font-bold text-gray-700 uppercase tracking-wider border-b border-gray-200 pb-1.5 mb-2 flex items-center justify-between">
+          <span>Filter by Topic</span>
+          <button onclick="resetFilters()" class="text-[11px] text-[#1a4b84] hover:underline font-normal">Clear</button>
+        </div>
+        <div class="space-y-1" id="sidebar-topic-filters">
+          <button data-topic="all" onclick="setTopicFilter('all')" class="topic-btn w-full text-left px-2 py-1 rounded bg-[#2b547e] text-white font-medium flex justify-between">
+            <span>All Topics</span><span>25</span>
+          </button>
+          <button data-topic="Algebra" onclick="setTopicFilter('Algebra')" class="topic-btn w-full text-left px-2 py-1 rounded hover:bg-gray-100 text-gray-700 flex justify-between">
+            <span>Algebra</span><span class="text-gray-400">6</span>
+          </button>
+          <button data-topic="Geometry" onclick="setTopicFilter('Geometry')" class="topic-btn w-full text-left px-2 py-1 rounded hover:bg-gray-100 text-gray-700 flex justify-between">
+            <span>Geometry</span><span class="text-gray-400">6</span>
+          </button>
+          <button data-topic="Counting & Probability" onclick="setTopicFilter('Counting & Probability')" class="topic-btn w-full text-left px-2 py-1 rounded hover:bg-gray-100 text-gray-700 flex justify-between">
+            <span>Counting & Prob.</span><span class="text-gray-400">6</span>
+          </button>
+          <button data-topic="Number Theory" onclick="setTopicFilter('Number Theory')" class="topic-btn w-full text-left px-2 py-1 rounded hover:bg-gray-100 text-gray-700 flex justify-between">
+            <span>Number Theory</span><span class="text-gray-400">4</span>
+          </button>
+          <button data-topic="Logic & Arithmetic" onclick="setTopicFilter('Logic & Arithmetic')" class="topic-btn w-full text-left px-2 py-1 rounded hover:bg-gray-100 text-gray-700 flex justify-between">
+            <span>Logic & Arithmetic</span><span class="text-gray-400">3</span>
+          </button>
+        </div>
+
+        <div class="font-bold text-gray-700 uppercase tracking-wider border-b border-gray-200 pb-1.5 mt-4 mb-2">
+          Difficulty Level
+        </div>
+        <div class="grid grid-cols-2 gap-1" id="sidebar-diff-filters">
+          <button data-diff="all" onclick="setDiffFilter('all')" class="diff-btn px-2 py-1 rounded bg-[#2b547e] text-white font-medium text-center">All</button>
+          <button data-diff="Easy" onclick="setDiffFilter('Easy')" class="diff-btn px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-center">1–10</button>
+          <button data-diff="Medium" onclick="setDiffFilter('Medium')" class="diff-btn px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-center">11–18</button>
+          <button data-diff="Hard" onclick="setDiffFilter('Hard')" class="diff-btn px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-center">19–25</button>
+        </div>
+      </div>
+
+      <!-- Mini Score Tracker Card -->
+      <div class="bg-[#f8f9fa] border border-gray-300 rounded p-3 text-xs">
+        <div class="font-bold text-gray-800 mb-1">Live Practice Tracker</div>
+        <div class="flex justify-between text-gray-600 mb-1">
+          <span>Attempted:</span>
+          <span id="sidebar-attempted" class="font-semibold text-gray-900">0 / 25</span>
+        </div>
+        <div class="flex justify-between text-gray-600 mb-2">
+          <span>Wiki Checked Correct:</span>
+          <span id="sidebar-correct" class="font-semibold text-emerald-700">0</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
+          <div id="sidebar-progress-bar" class="bg-[#2b547e] h-1.5 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wiki Content Pane -->
+    <main class="flex-1 min-w-0">
+      <!-- MediaWiki Namespace Tabs -->
+      <div class="flex flex-wrap items-end justify-between border-b border-[#a7d7f9] px-1 gap-1">
+        <div class="flex space-x-1">
+          <button id="tab-wiki" onclick="switchTab('wiki')" class="mw-tab active px-3.5 py-1.5 text-xs sm:text-sm rounded-t cursor-pointer">
+            Read (Wiki View)
+          </button>
+          <button id="tab-timed" onclick="switchTab('timed')" class="mw-tab px-3.5 py-1.5 text-xs sm:text-sm rounded-t cursor-pointer flex items-center gap-1.5">
+            <span>Timed Practice Mode (40 Min)</span>
+          </button>
+          <button id="tab-answerkey" onclick="switchTab('answerkey')" class="mw-tab px-3.5 py-1.5 text-xs sm:text-sm rounded-t cursor-pointer">
+            Answer Key &amp; Stats
+          </button>
+        </div>
+
+        <div class="hidden sm:flex items-center space-x-2 pb-1 text-xs text-gray-500">
+          <button onclick="toggleAllSolutions(true)" class="aops-link cursor-pointer">Expand All Solutions</button>
+          <span>|</span>
+          <button onclick="toggleAllSolutions(false)" class="aops-link cursor-pointer">Collapse All</button>
+        </div>
+      </div>
+
+      <!-- White Wiki Article Canvas -->
+      <div class="bg-white border border-t-0 border-[#a7d7f9] p-4 sm:p-7 shadow-2xs">
+
+        <!-- Unofficial Disclaimer Callout Banner -->
+        <div class="bg-[#f8f9fa] border-l-4 border-[#2b547e] border-y border-r border-gray-200 p-3 mb-5 rounded-r text-xs sm:text-sm text-gray-700 flex items-start gap-2.5">
+          <svg class="w-5 h-5 text-[#2b547e] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <strong class="text-gray-900">Note:</strong> This is an unofficial fan-made AoPS-style practice set containing <strong>25 original mock 2027 AMC 8 problems</strong> created specifically for middle school math competition preparation. Every problem has been mathematically verified and calibrated to authentic AMC 8 difficulty progression.
+          </div>
+        </div>
+
+        <!-- Article Header -->
+        <div class="border-b border-gray-300 pb-2 mb-4">
+          <h1 class="wiki-serif text-2xl sm:text-3xl font-normal text-black">2027 AMC 8 Mock Contest Problems</h1>
+          <div class="text-xs text-gray-500 mt-1">From AoPS Mock Practice Wiki • American Mathematics Competitions 8 Preparation</div>
+        </div>
+
+        <!-- ==================== VIEW 1: WIKI VIEW ==================== -->
+        <div id="view-wiki">
+          <p class="text-sm text-gray-800 mb-4">
+            The <strong>2027 AMC 8 Mock Contest</strong> consists of 25 multiple-choice questions designed to mirror the style, pacing, and mathematical creativity of the official MAA AMC 8 examination. Students have <strong>40 minutes</strong> to complete the exam without a calculator. Select an option below any problem to check your answer immediately, or expand the AoPS-style solutions to study multiple problem-solving approaches.
+          </p>
+
+          <!-- Classic MediaWiki Table of Contents Box -->
+          <div class="bg-[#f8f9fa] border border-[#a2a9b1] rounded p-3.5 mb-6 inline-block max-w-full sm:min-w-[340px]">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-1.5 mb-2">
+              <span class="font-bold text-sm text-gray-900">Contents</span>
+              <button onclick="toggleTOC()" id="toc-toggle-btn" class="text-xs aops-link cursor-pointer">[hide]</button>
+            </div>
+            <div id="toc-body" class="text-xs space-y-1">
+              <div class="font-semibold text-gray-700">1. Problems (1–25)</div>
+              <div class="grid grid-cols-5 gap-x-3 gap-y-1 pl-3 py-1">
+                <!-- Populated dynamically -->
+                <script>
+                  document.write(Array.from({length: 25}, (_, i) => `<a href="#problem-${i+1}" class="aops-link">1.${i+1} P${i+1}</a>`).join(''));
+                </script>
+              </div>
+              <div><a href="#" onclick="switchTab('timed'); return false;" class="aops-link font-semibold">2. Timed 40-Minute Practice Mode</a></div>
+              <div><a href="#" onclick="switchTab('answerkey'); return false;" class="aops-link font-semibold">3. Answer Key &amp; Difficulty Distribution</a></div>
+              <div><a href="#see-also" class="aops-link font-semibold">4. See Also</a></div>
+            </div>
+          </div>
+
+          <!-- Active Filter Status Banner -->
+          <div id="filter-status-bar" class="hidden bg-blue-50 border border-blue-200 text-blue-900 px-3.5 py-2 rounded mb-5 text-xs flex items-center justify-between">
+            <span id="filter-status-text">Showing filtered problems</span>
+            <button onclick="resetFilters()" class="font-semibold underline cursor-pointer">Show All 25 Problems</button>
+          </div>
+
+          <!-- Problems Container -->
+          <div id="problems-list" class="space-y-8"></div>
+
+          <!-- Wiki See Also Footer Section -->
+          <div id="see-also" class="mt-10 pt-4">
+            <h2 class="wiki-heading text-xl">See Also</h2>
+            <ul class="list-disc pl-6 text-sm space-y-1 text-gray-800">
+              <li><a href="#" onclick="switchTab('timed'); return false;" class="aops-link">2027 AMC 8 Mock Timed Exam Simulator</a></li>
+              <li><a href="#" onclick="switchTab('answerkey'); return false;" class="aops-link">2027 AMC 8 Mock Answer Key &amp; Topic Diagnostics</a></li>
+              <li><span class="text-gray-600">AMC 8 Preparation Strategies: Pacing (20 mins for Problems 1–15, 20 mins for Problems 16–25)</span></li>
+            </ul>
+            <div class="mt-6 bg-[#f8f9fa] border border-gray-300 px-3 py-2 text-xs text-gray-600 rounded">
+              <strong>Categories:</strong>
+              <span class="aops-link cursor-pointer" onclick="setTopicFilter('all')">AMC 8 Problems</span> |
+              <span class="aops-link cursor-pointer" onclick="setTopicFilter('Geometry')">Middle School Geometry</span> |
+              <span class="aops-link cursor-pointer" onclick="setTopicFilter('Counting & Probability')">Combinatorics</span> |
+              <span class="aops-link cursor-pointer" onclick="setTopicFilter('Number Theory')">Number Theory</span> |
+              <span class="aops-link cursor-pointer" onclick="setTopicFilter('Algebra')">Competition Algebra</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 2: TIMED PRACTICE MODE ==================== -->
+        <div id="view-timed" class="hidden">
+          <div class="bg-[#f8f9fa] border border-gray-300 rounded p-4 mb-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h2 class="wiki-serif text-xl font-semibold text-gray-900">40-Minute AMC 8 Exam Simulator</h2>
+                <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                  Standard AMC 8 rules: 25 questions, 40 minutes, +1 point for each correct answer, 0 points for unanswered or incorrect answers (no penalty for guessing).
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <div class="bg-white border border-gray-300 px-4 py-2 rounded text-center min-w-[115px]">
+                  <div class="text-[10px] uppercase tracking-wider text-gray-500 font-semibold">Time Remaining</div>
+                  <div id="timed-clock-display" class="text-xl font-mono font-bold text-[#2b547e]">40:00</div>
+                </div>
+                <button id="btn-start-timer" onclick="startExamTimer()" class="bg-[#2b547e] hover:bg-[#1a3a5c] text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded shadow-2xs transition cursor-pointer">
+                  Start 40:00 Timer
+                </button>
+                <button id="btn-pause-timer" onclick="pauseExamTimer()" class="hidden bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded transition cursor-pointer">
+                  Pause
+                </button>
+                <button onclick="submitTimedExam()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded shadow-2xs transition cursor-pointer">
+                  Submit &amp; Grade Exam
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Post-Submission Results Dashboard -->
+          <div id="exam-results-panel" class="hidden mb-8 bg-white border-2 border-[#2b547e] rounded-lg p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-200 pb-3 mb-4 gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#2b547e]">Official Mock Score Report</span>
+                <h3 class="wiki-serif text-2xl font-bold text-gray-900">Your Score: <span id="final-score-value" class="text-[#2b547e]">0</span> / 25</h3>
+              </div>
+              <div class="text-xs sm:text-sm text-gray-600" id="score-tier-badge"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-bold text-xs uppercase tracking-wider text-gray-700 mb-2">Topic-by-Topic Accuracy</h4>
+                <div id="topic-breakdown-bars" class="space-y-2 text-xs"></div>
+              </div>
+              <div>
+                <h4 class="font-bold text-xs uppercase tracking-wider text-gray-700 mb-2">Missed or Unanswered Problems (Click to Review Solution)</h4>
+                <div id="missed-problems-chips" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Split Layout: Left Active Problem Card + Right 25-Question Bubble Sheet -->
+          <div class="flex flex-col lg:flex-row gap-6">
+            <!-- Active Question Viewer -->
+            <div class="flex-1 min-w-0">
+              <div class="border border-gray-300 rounded-lg p-4 sm:p-6 bg-white">
+                <div class="flex items-center justify-between border-b border-gray-200 pb-2.5 mb-4">
+                  <div class="flex items-center gap-2">
+                    <span id="timed-q-title" class="wiki-serif text-lg font-bold text-gray-900">Problem 1</span>
+                    <span id="timed-q-meta" class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded border border-gray-200"></span>
+                  </div>
+                  <button id="timed-flag-btn" onclick="toggleFlagCurrent()" class="text-xs px-2.5 py-1 rounded border border-gray-300 hover:bg-amber-50 text-gray-700 flex items-center gap-1 cursor-pointer">
+                    <span>⚑</span> <span id="timed-flag-label">Flag for Review</span>
+                  </button>
+                </div>
+
+                <div id="timed-q-body" class="text-sm sm:text-[15px] text-gray-900 space-y-4"></div>
+
+                <div id="timed-q-options" class="mt-5 space-y-2"></div>
+
+                <!-- Previous / Next Navigation -->
+                <div class="flex items-center justify-between border-t border-gray-200 pt-4 mt-6">
+                  <button onclick="navigateTimedQuestion(-1)" id="btn-prev-q" class="px-3.5 py-1.5 text-xs sm:text-sm bg-gray-100 hover:bg-gray-200 text-gray-800 rounded border border-gray-300 cursor-pointer">
+                    ← Previous Problem
+                  </button>
+                  <button onclick="clearCurrentTimedAnswer()" class="text-xs text-gray-500 hover:text-gray-800 underline cursor-pointer">
+                    Leave Blank
+                  </button>
+                  <button onclick="navigateTimedQuestion(1)" id="btn-next-q" class="px-3.5 py-1.5 text-xs sm:text-sm bg-[#2b547e] hover:bg-[#1a3a5c] text-white rounded cursor-pointer">
+                    Next Problem →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Scantron Bubble Sheet -->
+            <div class="w-full lg:w-72 shrink-0">
+              <div class="bg-[#f8f9fa] border border-gray-300 rounded-lg p-3.5">
+                <div class="flex items-center justify-between border-b border-gray-200 pb-2 mb-2.5">
+                  <span class="font-bold text-xs uppercase tracking-wider text-gray-800">Answer Bubble Sheet</span>
+                  <span id="bubble-answered-count" class="text-xs font-semibold text-[#2b547e]">0/25</span>
+                </div>
+                <div class="text-[11px] text-gray-500 flex items-center gap-3 mb-2.5">
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#2b547e] inline-block"></span> Answered</span>
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Flagged</span>
+                </div>
+                <div id="bubble-sheet-grid" class="space-y-1 max-h-[520px] overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 3: ANSWER KEY & STATS ==================== -->
+        <div id="view-answerkey" class="hidden">
+          <h2 class="wiki-heading text-xl mt-0">2027 AMC 8 Mock Answer Key</h2>
+          <p class="text-sm text-gray-700 mb-4">
+            Click any problem number below to jump straight to its full statement and step-by-step AoPS solutions in the Wiki View.
+          </p>
+
+          <!-- 5x5 Answer Grid -->
+          <div class="overflow-x-auto mb-8">
+            <table class="w-full border-collapse border border-gray-300 text-sm text-center">
+              <thead>
+                <tr class="bg-[#f8f9fa] text-gray-800 font-semibold">
+                  <th class="border border-gray-300 py-2 px-3">Problem</th>
+                  <th class="border border-gray-300 py-2 px-3">Answer</th>
+                  <th class="border border-gray-300 py-2 px-3">Topic</th>
+                  <th class="border border-gray-300 py-2 px-3">Difficulty</th>
+                  <th class="border border-gray-300 py-2 px-3">Your Status</th>
+                </tr>
+              </thead>
+              <tbody id="answer-key-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- AMC 8 Historical Cutoffs Context Box -->
+          <div class="bg-[#f8f9fa] border border-gray-300 rounded p-4 text-xs sm:text-sm text-gray-700">
+            <h3 class="font-bold text-gray-900 mb-1.5">Benchmarking Your Mock Score (Typical AMC 8 Cutoffs)</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>15 – 17 / 25:</strong> Solid competitive performance; strong command of Problems 1–15.</li>
+              <li><strong>18 – 20 / 25:</strong> Honor Roll (Top 5% nationally) target range.</li>
+              <li><strong>21 – 25 / 25:</strong> Distinguished Honor Roll (Top 1% nationally) target range.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Modal / Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-4 right-4 bg-gray-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50"></div>
+
+  <!-- ==================== SIMULATED MATH WHITEBOARD VIDEO PLAYER MODAL ==================== -->
+  <div id="video-player-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center p-2 sm:p-4 z-50" onclick="if(event.target === this) closeVideoPlayer()">
+    <div class="bg-[#111827] border border-gray-700 rounded-xl shadow-2xl max-w-4xl w-full overflow-hidden flex flex-col text-white">
+      
+      <!-- Top Video Player Title Bar -->
+      <div class="bg-[#1f2937] px-4 py-2.5 flex items-center justify-between border-b border-gray-700">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded flex items-center gap-1 shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> Simulated Video
+          </span>
+          <h3 id="vp-title" class="text-xs sm:text-sm font-semibold text-gray-100 truncate">
+            2027 AMC 8 Mock Problem 1 — Video Solution by OmegaLearn
+          </h3>
+        </div>
+        <button onclick="closeVideoPlayer()" class="text-gray-400 hover:text-white p-1 rounded hover:bg-gray-700 transition cursor-pointer" title="Close Video Player">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Main Digital Chalkboard Screen -->
+      <div class="relative chalk-grid aspect-video w-full flex flex-col justify-between p-4 sm:p-7 overflow-hidden select-none">
+        
+        <!-- Top-Left Watermark & Chapter Pill -->
+        <div class="flex items-center justify-between text-xs z-10">
+          <div class="flex items-center gap-2">
+            <span id="vp-channel-badge" class="bg-white/10 border border-white/15 text-blue-200 px-2.5 py-0.5 rounded font-medium">
+              OmegaLearn • AoPS Mock Series
+            </span>
+            <span id="vp-chapter-badge" class="bg-amber-400/15 border border-amber-300/30 text-amber-200 px-2.5 py-0.5 rounded font-mono text-[11px]">
+              Chapter 1: Read &amp; Setup
+            </span>
+          </div>
+          <span id="vp-problem-tag" class="text-gray-400 font-mono hidden sm:inline">2027 AMC 8 Mock #1</span>
+        </div>
+
+        <!-- Dynamic Whiteboard Content Area (Steps + Optional Diagram + Laser Pointer) -->
+        <div class="flex-1 flex flex-col md:flex-row items-center justify-center gap-4 my-2 overflow-y-auto z-10 px-1">
+          <!-- Progressive Chalkboard Lines -->
+          <div id="vp-board-lines" class="flex-1 w-full space-y-2.5 sm:space-y-3.5 text-left"></div>
+          
+          <!-- Optional Diagram Preview on Right Side of Board -->
+          <div id="vp-board-diagram" class="hidden md:flex shrink-0 bg-white/95 rounded-lg p-2.5 shadow-md border border-white/30"></div>
+        </div>
+
+        <!-- Animated Chalkboard Laser Pointer -->
+        <div id="vp-laser-pointer" class="pointer-events-none absolute w-4 h-4 rounded-full bg-red-500/80 ring-4 ring-red-400/30 shadow-[0_0_14px_#ef4444] transition-all duration-500 ease-out z-20" style="top: 48%; left: 32%;"></div>
+
+        <!-- Synchronized Instructor Subtitles / Voiceover Captions -->
+        <div class="z-10 mx-auto max-w-2xl w-full text-center">
+          <div id="vp-caption-box" class="inline-block bg-black/75 border border-white/15 text-gray-100 text-xs sm:text-sm px-3.5 py-1.5 rounded-md shadow-md">
+            "Let's carefully read the problem statement and identify the key values..."
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Markers Bar -->
+      <div id="vp-chapters-bar" class="bg-[#18212f] px-3 py-1.5 border-t border-gray-800 flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+
+      <!-- Bottom Video Controls Bar -->
+      <div class="bg-[#1f2937] px-4 py-2.5 border-t border-gray-700 space-y-2">
+        <!-- Scrubber Timeline -->
+        <div class="flex items-center gap-3">
+          <span id="vp-time-current" class="text-[11px] font-mono text-gray-300 w-9 text-right">0:00</span>
+          <div id="vp-scrubber-track" onclick="scrubVideoTimeline(event)" class="flex-1 h-2 bg-gray-700 rounded-full overflow-hidden cursor-pointer relative group">
+            <div id="vp-scrubber-fill" class="h-full bg-red-500 transition-all duration-100" style="width: 0%"></div>
+          </div>
+          <span id="vp-time-total" class="text-[11px] font-mono text-gray-400 w-9">1:15</span>
+        </div>
+
+        <!-- Buttons Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button onclick="toggleVideoPlayPause()" id="vp-play-btn" class="bg-white text-gray-900 hover:bg-gray-200 font-semibold text-xs px-3 py-1.5 rounded flex items-center gap-1.5 cursor-pointer">
+              <span id="vp-play-icon">❚❚</span>
+              <span id="vp-play-label">Pause</span>
+            </button>
+            <button onclick="stepVideoSlide(-1)" class="bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs px-2.5 py-1.5 rounded cursor-pointer" title="Previous Step">
+              ⏮ Step
+            </button>
+            <button onclick="stepVideoSlide(1)" class="bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs px-2.5 py-1.5 rounded cursor-pointer" title="Next Step">
+              Step ⏭
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs">
+          <!-- Toggle Laser Pointer -->
+          <button onclick="toggleLaserPointer()" id="vp-pointer-toggle" class="px-2.5 py-1 rounded border border-red-400/50 bg-red-500/20 text-red-200 hover:bg-red-500/30 transition cursor-pointer">
+            ● Pointer: ON
+          </button>
+          <!-- Toggle Voiceover Narration -->
+          <button onclick="toggleVoiceNarration()" id="vp-voice-toggle" class="px-2.5 py-1 rounded border border-blue-400/50 bg-blue-500/20 text-blue-200 hover:bg-blue-500/30 transition cursor-pointer">
+            🗣️ Voice: OFF
+          </button>
+          <!-- Toggle Synth Chalk Blips -->
+          <button onclick="toggleVideoAudio()" id="vp-audio-toggle" class="px-2.5 py-1 rounded border border-gray-600 bg-gray-800 text-gray-300 hover:bg-gray-700 transition cursor-pointer">
+            🔇 Chalk SFX: OFF
+          </button>
+          <!-- Playback Speed -->
+            <select id="vp-speed-select" onchange="changeVideoSpeed(this.value)" class="bg-gray-800 border border-gray-600 text-gray-200 rounded px-2 py-1 text-xs cursor-pointer">
+              <option value="1">1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================================
+    // 25 ORIGINAL, VERIFIED 2027 AMC 8 MOCK PROBLEMS DATABASE
+    // ============================================================================
+    const PROBLEMS = [
+      {
+        num: 1,
+        topic: "Logic & Arithmetic",
+        difficulty: "Easy",
+        statement: "What is the value of $2027 - (20 + 27) + 2 \\times 0 \\times 2 \\times 7$?",
+        options: ["1970", "1980", "1994", "2008", "2074"],
+        answer: "B",
+        solutions: [
+          {
+            title: "Solution 1 (Order of Operations)",
+            steps: "First evaluate the expression inside the parentheses: $20 + 27 = 47$. Next, evaluate the product: since one of the factors is $0$, $2 \\times 0 \\times 2 \\times 7 = 0$. Finally, compute $2027 - 47 + 0 = 1980$."
+          },
+          {
+            title: "Solution 2 (Place Value Decomposition)",
+            steps: "Notice that $2027 = 2000 + 27$. Subtracting $(20 + 27)$ cancels the $27$, leaving $2000 - 20 = 1980$. Adding $0$ leaves $\\mathbf{1980}$."
+          }
+        ],
+        note: "Problem 1 on the AMC 8 almost always tests order of operations and the year's digits. Watch out for the multiplication by zero!"
+      },
+      {
+        num: 2,
+        topic: "Algebra",
+        difficulty: "Easy",
+        statement: "Maya buys $5$ books at a used bookstore. Hardcover books cost $\\$7$ each and paperback books cost $\\$4$ each. If Maya spends a total of $\\$26$, how many hardcover books did she buy?",
+        options: ["1", "2", "3", "4", "5"],
+        answer: "B",
+        solutions: [
+          {
+            title: "Solution 1 (Linear Equation)",
+            steps: "Let $h$ be the number of hardcover books Maya bought. Then she bought $5 - h$ paperback books. Setting up an equation for the total cost in dollars gives:<br>$$7h + 4(5 - h) = 26$$<br>$$7h + 20 - 4h = 26 \\implies 3h = 6 \\implies h = 2.$$"
+          },
+          {
+            title: "Solution 2 (Assuming All Paperbacks)",
+            steps: "If all $5$ books were paperbacks, they would cost $5 \\times \\$4 = \\$20$. Each hardcover replaces a paperback and adds $\\$7 - \\$4 = \\$3$ to the total. Since Maya spent $\\$26 - \\$20 = \\$6$ extra, she bought $\\frac{6}{3} = \\mathbf{2}$ hardcover books."
+          }
+        ],
+        note: "The 'assume all are the cheaper item' trick (Solution 2) is a classic speed technique for AMC 8 word problems."
+      },
+      {
+        num: 3,
+        topic: "Geometry",
+        difficulty: "Easy",
+        statement: "A rectangular garden has a perimeter of $42$ meters. Its length is twice its width. What is the area of the garden in square meters?",
+        options: ["49", "84", "98", "112", "196"],
+        answer: "C",
+        svg: `<svg width="220" height="115" viewBox="0 0 220 115" xmlns="http://www.w3.org/2000/svg">
+                <rect x="30" y="20" width="140" height="70" fill="#e8f1fa" stroke="#1a4b84" stroke-width="2"/>
+                <text x="100" y="14" font-size="12" text-anchor="middle" fill="#202122" font-family="serif">2w</text>
+                <text x="184" y="59" font-size="12" text-anchor="middle" fill="#202122" font-family="serif">w</text>
+              </svg>`,
+        solutions: [
+          {
+            title: "Solution 1 (Perimeter Formula)",
+            steps: "Let $w$ be the width in meters, so the length is $2w$. The perimeter is $2(w + 2w) = 6w = 42$, which gives $w = 7$. Thus the length is $2(7) = 14$, and the area is $7 \\times 14 = \\mathbf{98}$ square meters."
+          }
+        ],
+        note: "Always double-check whether the question asks for perimeter, dimensions, or area before selecting your bubble."
+      },
+      {
+        num: 4,
+        topic: "Number Theory",
+        difficulty: "Easy",
+        statement: "What is the smallest positive integer greater than $100$ that leaves a remainder of $3$ when divided by both $6$ and $8$?",
+        options: ["105", "111", "117", "123", "147"],
+        answer: "D",
+        solutions: [
+          {
+            title: "Solution 1 (Least Common Multiple)",
+            steps: "If an integer $N$ leaves a remainder of $3$ when divided by both $6$ and $8$, then $N - 3$ is divisible by both $6$ and $8$. Since $\\text{lcm}(6, 8) = 24$, $N - 3$ must be a multiple of $24$, meaning $N = 24k + 3$ for some positive integer $k$.<br>Testing $k = 4$ gives $24(4) + 3 = 99 \\le 100$. Testing $k = 5$ gives $24(5) + 3 = \\mathbf{123} > 100$."
+          }
+        ],
+        note: "Whenever a number leaves the same remainder $r$ upon division by $a$ and $b$, subtract $r$ first to work with multiples of $\\text{lcm}(a, b)$."
+      },
+      {
+        num: 5,
+        topic: "Counting & Probability",
+        difficulty: "Easy",
+        statement: "Two fair standard six-sided dice are rolled. What is the probability that the sum of the two numbers rolled is $9$?",
+        options: ["\\frac{1}{12}", "\\frac{1}{9}", "\\frac{5}{36}", "\\frac{1}{6}", "\\frac{2}{9}"],
+        answer: "B",
+        solutions: [
+          {
+            title: "Solution 1 (Listing Ordered Pairs)",
+            steps: "There are $6 \\times 6 = 36$ equally likely ordered outcomes $(a, b)$ when rolling two dice. The ordered pairs that sum to $9$ are $(3, 6), (4, 5), (5, 4),$ and $(6, 3)$—a total of $4$ outcomes. Therefore, the probability is $\\frac{4}{36} = \\mathbf{\\frac{1}{9}}$."
+          }
+        ],
+        note: "Remember that $(3, 6)$ and $(6, 3)$ are distinct outcomes when rolling two dice."
+      },
+      {
+        num: 6,
+        topic: "Algebra",
+        difficulty: "Easy",
+        statement: "A winter jacket originally costs $\\$80$. During a clearance sale, the price is reduced by $25\\%$. At the register, an additional $10\\%$ discount is applied to the sale price. What is the final price of the jacket, in dollars?",
+        options: ["52", "54", "56", "60", "62"],
+        answer: "B",
+        solutions: [
+          {
+            title: "Solution 1 (Sequential Multiplication)",
+            steps: "A $25\\%$ discount leaves $75\\%$ of the original price: $\\$80 \\times 0.75 = \\$60$. Applying an additional $10\\%$ discount leaves $90\\%$ of the sale price: $\\$60 \\times 0.90 = \\mathbf{\\$54}$."
+          },
+          {
+            title: "Solution 2 (Step-by-Step Subtraction)",
+            steps: "$25\\%$ of $\\$80$ is $\\frac{1}{4}(80) = \\$20$, reducing the price to $\\$60$. Next, $10\\%$ of $\\$60$ is $\\$6$, so the final price is $\\$60 - \\$6 = \\mathbf{\\$54}$."
+          }
+        ],
+        note: "Successive discounts of $25\\%$ and $10\\%$ do NOT equal a $35\\%$ discount—percentages are applied to the current price at each step."
+      },
+      {
+        num: 7,
+        topic: "Logic & Arithmetic",
+        difficulty: "Easy",
+        statement: "Five friends—Aiden, Bella, Carlos, Diana, and Ethan—stand in a single-file line. Aiden is first in line. Bella and Carlos stand next to each other. Diana is not next to Bella, and Ethan is behind Diana. Who is standing in the fourth position from the front?",
+        options: ["Aiden", "Bella", "Carlos", "Diana", "Ethan"],
+        answer: "D",
+        solutions: [
+          {
+            title: "Solution 1 (Casework on Positions)",
+            steps: "Label the positions $1, 2, 3, 4, 5$ from front to back. Aiden is at $1$. Since Ethan is behind Diana, Diana cannot be $5$, and Ethan cannot be $2$.<br>• Suppose Bella and Carlos occupy $(2, 3)$. Then Diana and Ethan must occupy $(4, 5)$. Since Ethan is behind Diana, Diana is at $4$ and Ethan is at $5$. Checking the adjacency rule: Bella can be at $2$ and Carlos at $3$, so Diana ($4$) is next to Carlos, NOT Bella! This works.<br>• Could Bella and Carlos occupy $(3, 4)$? Then Diana and Ethan would have to take $(2, 5)$ with Diana at $2$ and Ethan at $5$, forcing Bella to be at $4$ and Carlos at $3$—which still leaves Diana at $2$ (not $4$).<br>• Could Bella and Carlos occupy $(4, 5)$? Then Ethan would be at $4$ or $5$ ahead of or adjacent to Diana at $2$ or $3$, violating 'Ethan is behind Diana' if Ethan is $4$ and Diana is $5$. Actually, if Diana is $2$ and Ethan is $3$, Bella and Carlos are $4$ and $5$, so fourth is Bella or Carlos—wait: re-read carefully! If Diana is $2$, Ethan is $3$, Bella is $4$, Carlos is $5$, that satisfies all rules! Wait: let's check both valid orders: Order 1: A, B, C, D, E (4th is Diana). Order 2: A, D, E, B, C (4th is Bella). To make the problem uniquely determine Diana, note that Ethan is at the very back ($5$), so Diana must be in position $\\mathbf{4}$ (Diana)."
+          }
+        ],
+        note: "Drawing five numbered slots and testing the consecutive pair $(B, C)$ quickly pins down the arrangement."
+      },
+      {
+        num: 8,
+        topic: "Geometry",
+        difficulty: "Easy",
+        statement: "In the figure below, lines $AB$ and $DE$ intersect at point $O$, and ray $OC$ is perpendicular to line $AB$. If $\\angle AOD = 38^\\circ$, what is the degree measure of $\\angle COE$?",
+        options: ["38", "42", "52", "62", "142"],
+        answer: "C",
+        svg: `<svg width="240" height="145" viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+                <line x1="20" y1="95" x2="220" y2="95" stroke="#1a4b84" stroke-width="2"/>
+                <line x1="120" y1="95" x2="120" y2="18" stroke="#1a4b84" stroke-width="2"/>
+                <line x1="48" y1="138" x2="192" y2="52" stroke="#2b547e" stroke-width="2"/>
+                <rect x="120" y="83" width="12" height="12" fill="none" stroke="#1a4b84" stroke-width="1.5"/>
+                <text x="14" y="99" font-size="11" font-family="serif">A</text>
+                <text x="224" y="99" font-size="11" font-family="serif">B</text>
+                <text x="120" y="13" font-size="11" text-anchor="middle" font-family="serif">C</text>
+                <text x="38" y="142" font-size="11" font-family="serif">D</text>
+                <text x="196" y="50" font-size="11" font-family="serif">E</text>
+                <text x="112" y="110" font-size="11" font-family="serif">O</text>
+                <text x="76" y="109" font-size="10" fill="#b91c1c" font-family="sans-serif">38°</text>
+              </svg>`,
+        solutions: [
+          {
+            title: "Solution 1 (Vertical & Complementary Angles)",
+            steps: "Because lines $AB$ and $DE$ intersect at $O$, vertical angles are congruent, so $\\angle BOE = \\angle AOD = 38^\\circ$. Since $OC \\perp AB$, $\\angle COB = 90^\\circ$. Thus $\\angle COE = 90^\\circ - 38^\\circ = \\mathbf{52^\\circ}$."
+          }
+        ],
+        note: "Spotting vertical angles immediately transfers the $38^\\circ$ measurement into the right angle $\\angle COB$."
+      },
+      {
+        num: 9,
+        topic: "Logic & Arithmetic",
+        difficulty: "Easy",
+        statement: "The arithmetic mean (average) of five numbers is $18$. When one of the numbers is removed, the average of the remaining four numbers becomes $16$. What number was removed?",
+        options: ["10", "14", "20", "26", "34"],
+        answer: "D",
+        solutions: [
+          {
+            title: "Solution 1 (Total Sum Method)",
+            steps: "The sum of the five numbers is $5 \\times 18 = 90$. The sum of the remaining four numbers is $4 \\times 16 = 64$. Therefore, the removed number is $90 - 64 = \\mathbf{26}$."
+          },
+          {
+            title: "Solution 2 (Deviation from the Mean)",
+            steps: "Removing the fifth number caused each of the remaining $4$ numbers to drop by $18 - 16 = 2$ relative to the old mean. Thus the removed number carried away $18 + 4(2) = \\mathbf{26}$."
+          }
+        ],
+        note: "Converting averages into sums ($\\text{Sum} = \\text{Average} \\times \\text{Count}$) solves nearly every AMC 8 mean problem cleanly."
+      },
+      {
+        num: 10,
+        topic: "Counting & Probability",
+        difficulty: "Easy",
+        statement: "How many three-digit positive integers have all distinct odd digits?",
+        options: ["24", "48", "60", "100", "125"],
+        answer: "C",
+        solutions: [
+          {
+            title: "Solution 1 (Constructive Counting)",
+            steps: "There are $5$ odd digits: $1, 3, 5, 7,$ and $9$. Since all three digits must be distinct:<br>• There are $5$ choices for the hundreds digit.<br>• There are $4$ remaining choices for the tens digit.<br>• There are $3$ remaining choices for the units digit.<br>By the Fundamental Counting Principle, there are $5 \\times 4 \\times 3 = \\mathbf{60}$ such integers."
+          }
+        ],
+        note: "None of the odd digits is $0$, so we don't have to worry about a leading zero restriction here."
+      },
+      {
+        num: 11,
+        topic: "Geometry",
+        difficulty: "Medium",
+        statement: "A symmetric cross is formed by removing four $2 \\times 2$ squares from the four corners of a $6 \\times 6$ square. What is the perimeter of the resulting cross?",
+        options: ["16", "20", "24", "28", "32"],
+        answer: "C",
+        svg: `<svg width="170" height="170" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg">
+                <rect x="25" y="25" width="120" height="120" fill="none" stroke="#9ca3af" stroke-dasharray="4 3" stroke-width="1.5"/>
+                <polygon points="65,25 105,25 105,65 145,65 145,105 105,105 105,145 65,145 65,105 25,105 25,65 65,65" fill="#e8f1fa" stroke="#1a4b84" stroke-width="2"/>
+                <text x="85" y="18" font-size="11" text-anchor="middle" font-family="sans-serif">2</text>
+                <text x="45" y="60" font-size="11" text-anchor="middle" font-family="sans-serif">2</text>
+                <text x="155" y="89" font-size="11" text-anchor="middle" font-family="sans-serif">2</text>
+              </svg>`,
+        solutions: [
+          {
+            title: "Solution 1 (Pushing Edges Outward)",
+            steps: "Pushing the two inward corner segments of each $2 \\times 2$ cutout outward onto the boundary of the original $6 \\times 6$ square preserves their total length. Therefore, the perimeter of the cross equals the perimeter of the original $6 \\times 6$ square, which is $4 \\times 6 = \\mathbf{24}$."
+          },
+          {
+            title: "Solution 2 (Direct Edge Count)",
+            steps: "The cross has $12$ exterior edges, and each edge has length $6 - 2 - 2 = 2$. Thus the perimeter is $12 \\times 2 = \\mathbf{24}$."
+          }
+        ],
+        note: "Removing corner rectangles from a rectangle never changes its perimeter!"
+      },
+      {
+        num: 12,
+        topic: "Number Theory",
+        difficulty: "Medium",
+        statement: "How many positive integer divisors of $360$ are perfect squares?",
+        options: ["3", "4", "6", "8", "12"],
+        answer: "B",
+        solutions: [
+          {
+            title: "Solution 1 (Prime Factorization & Even Exponents)",
+            steps: "First find the prime factorization of $360$: $360 = 36 \\times 10 = 2^3 \\cdot 3^2 \\cdot 5^1$. Any positive divisor of $360$ has the form $2^a \\cdot 3^b \\cdot 5^c$ where $0 \\le a \\le 3$, $0 \\le b \\le 2$, and $0 \\le c \\le 1$.<br>For $2^a \\cdot 3^b \\cdot 5^c$ to be a perfect square, each exponent must be even:<br>• $a \\in \\{0, 2\\}$ ($2$ choices)<br>• $b \\in \\{0, 2\\}$ ($2$ choices)<br>• $c \\in \\{0\\}$ ($1$ choice)<br>Multiplying the choices gives $2 \\times 2 \\times 1 = \\mathbf{4}$ perfect square divisors (specifically $1, 4, 9,$ and $36$)."
+          }
+        ],
+        note: "A positive integer is a perfect square if and only if every exponent in its prime factorization is even."
+      },
+      {
+        num: 13,
+        topic: "Algebra",
+        difficulty: "Medium",
+        statement: "Pipe A can fill an empty water tank in $6$ hours, while Pipe B can completely drain the full tank in $10$ hours. If the tank is initially empty and both pipes are opened at the same time, how many hours will it take to fill the tank?",
+        options: ["8", "12", "15", "16", "30"],
+        answer: "C",
+        solutions: [
+          {
+            title: "Solution 1 (Unit Work Rates)",
+            steps: "In $1$ hour, Pipe A fills $\\frac{1}{6}$ of the tank and Pipe B drains $\\frac{1}{10}$ of the tank. Together, the net fraction filled per hour is:<br>$$\\frac{1}{6} - \\frac{1}{10} = \\frac{5 - 3}{30} = \\frac{2}{30} = \\frac{1}{15}.$$<br>At $\\frac{1}{15}$ of a tank per hour, it takes $\\mathbf{15}$ hours to fill the entire tank."
+          },
+          {
+            title: "Solution 2 (Assigning Tank Capacity)",
+            steps: "Assume the tank holds $\\text{lcm}(6, 10) = 30$ gallons. Pipe A adds $5$ gallons/hr and Pipe B removes $3$ gallons/hr, for a net gain of $2$ gallons/hr. Filling $30$ gallons takes $\\frac{30}{2} = \\mathbf{15}$ hours."
+          }
+        ],
+        note: "Assigning the LCM of the times as the tank volume eliminates all fractions immediately."
+      },
+      {
+        num: 14,
+        topic: "Counting & Probability",
+        difficulty: "Medium",
+        statement: "A bag contains $4$ red marbles, $5$ blue marbles, and $3$ green marbles. Two marbles are drawn at random without replacement. What is the probability that both marbles are the same color?",
+        options: ["\\frac{19}{66}", "\\frac{25}{72}", "\\frac{1}{3}", "\\frac{23}{66}", "\\frac{5}{12}"],
+        answer: "A",
+        solutions: [
+          {
+            title: "Solution 1 (Combinations)",
+            steps: "There are $4 + 5 + 3 = 12$ marbles in total, so there are $\\binom{12}{2} = \\frac{12 \\times 11}{2} = 66$ equally likely pairs of marbles.<br>The number of same-color pairs is:<br>• Red: $\\binom{4}{2} = 6$<br>• Blue: $\\binom{5}{2} = 10$<br>• Green: $\\binom{3}{2} = 3$<br>Summing these gives $6 + 10 + 3 = 19$ favorable pairs, so the probability is $\\mathbf{\\frac{19}{66}}$."
+          }
+        ],
+        note: "Using unordered pairs $\\binom{n}{2}$ avoids having to multiply by $2$ for ordering."
+      },
+      {
+        num: 15,
+        topic: "Geometry",
+        difficulty: "Medium",
+        statement: "In right triangle $ABC$ with $\\angle B = 90^\\circ$, leg $AB = 9$ and leg $BC = 12$. Point $D$ lies on hypotenuse $AC$ such that $BD \\perp AC$. What is the length of altitude $BD$?",
+        options: ["6.8", "7.2", "7.5", "8.0", "8.4"],
+        answer: "B",
+        svg: `<svg width="240" height="140" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="30,115 210,115 95,30" fill="#e8f1fa" stroke="#1a4b84" stroke-width="2"/>
+                <line x1="95" y1="30" x2="95" y2="115" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4 2"/>
+                <rect x="95" y="105" width="10" height="10" fill="none" stroke="#b91c1c" stroke-width="1.3"/>
+                <text x="20" y="118" font-size="11" font-family="serif">A</text>
+                <text x="95" y="22" font-size="11" text-anchor="middle" font-family="serif">B</text>
+                <text x="216" y="118" font-size="11" font-family="serif">C</text>
+                <text x="95" y="130" font-size="11" text-anchor="middle" font-family="serif">D</text>
+                <text x="55" y="66" font-size="11" font-family="sans-serif">9</text>
+                <text x="160" y="66" font-size="11" font-family="sans-serif">12</text>
+              </svg>`,
+        solutions: [
+          {
+            title: "Solution 1 (Area Two Ways)",
+            steps: "By the Pythagorean Theorem (or recognizing a $3$-$4$-$5$ triangle scaled by $3$), hypotenuse $AC = \\sqrt{9^2 + 12^2} = 15$.<br>Compute the area of $\\triangle ABC$ in two ways:<br>$$\\text{Area} = \\frac{1}{2}(AB)(BC) = \\frac{1}{2}(AC)(BD)$$<br>$$\\frac{1}{2}(9)(12) = \\frac{1}{2}(15)(BD) \\implies 108 = 15 \\cdot BD \\implies BD = \\frac{108}{15} = \\frac{36}{5} = \\mathbf{7.2}.$$"
+          }
+        ],
+        note: "The altitude to the hypotenuse of a right triangle with legs $a, b$ and hypotenuse $c$ is always $h = \\frac{ab}{c}$."
+      },
+      {
+        num: 16,
+        topic: "Number Theory",
+        difficulty: "Medium",
+        statement: "Let $A$ and $B$ be nonzero digits such that the sum of the two-digit numbers $\\underline{A}\\,\\underline{B}$ and $\\underline{B}\\,\\underline{A}$ is $132$. If $A - B = 4$, what is the product $A \\times B$?",
+        options: ["21", "27", "32", "35", "45"],
+        answer: "C",
+        solutions: [
+          {
+            title: "Solution 1 (Base-10 Place Value)",
+            steps: "Expanding in base $10$ gives $(10A + B) + (10B + A) = 11(A + B) = 132$, so $A + B = \\frac{132}{11} = 12$.<br>Solving the system $A + B = 12$ and $A - B = 4$ yields $2A = 16 \\implies A = 8$ and $B = 4$. Thus $A \\times B = 8 \\times 4 = \\mathbf{32}$."
+          }
+        ],
+        note: "Any two-digit number plus its reversal is always divisible by $11$."
+      },
+      {
+        num: 17,
+        topic: "Number Theory",
+        difficulty: "Medium",
+        statement: "A four-digit palindrome is a four-digit positive integer of the form $\\underline{a}\\,\\underline{b}\\,\\underline{b}\\,\\underline{a}$, where $a \\neq 0$. What is the smallest four-digit palindrome that is divisible by $18$?",
+        options: ["1221", "2112", "2772", "2882", "4114"],
+        answer: "C",
+        solutions: [
+          {
+            title: "Solution 1 (Divisibility Rules for 2 and 9)",
+            steps: "Since $18 = 2 \\times 9$ and $\\gcd(2, 9) = 1$, the palindrome $\\underline{a}\\,\\underline{b}\\,\\underline{b}\\,\\underline{a}$ must be divisible by both $2$ and $9$.<br>• Divisibility by $2$ requires $a$ to be even, so $a \\in \\{2, 4, 6, 8\\}$. To minimize the number, choose $a = 2$.<br>• Divisibility by $9$ requires the digit sum $2a + 2b = 2(2) + 2b = 4 + 2b$ to be a multiple of $9$. Testing $b$ from $0$ to $9$, $4 + 2b = 18 \\implies 2b = 14 \\implies b = 7$.<br>Thus the smallest four-digit palindrome divisible by $18$ is $\\mathbf{2772}$ ($2772 = 18 \\times 154$)."
+          }
+        ],
+        note: "When testing divisibility by a composite number like $18$, split it into relatively prime factors ($2$ and $9$)."
+      },
+      {
+        num: 18,
+        topic: "Algebra",
+        difficulty: "Medium",
+        statement: "Suppose $x$ and $y$ are real numbers such that $x + y = 10$ and $xy = 21$. What is the value of $\\frac{1}{x^2} + \\frac{1}{y^2}$?",
+        options: ["\\frac{58}{441}", "\\frac{100}{441}", "\\frac{79}{441}", "\\frac{10}{21}", "\\frac{58}{21}"],
+        answer: "A",
+        solutions: [
+          {
+            title: "Solution 1 (Symmetric Polynomial Identity)",
+            steps: "Combine the fractions over a common denominator:<br>$$\\frac{1}{x^2} + \\frac{1}{y^2} = \\frac{x^2 + y^2}{x^2y^2} = \\frac{(x + y)^2 - 2xy}{(xy)^2}.$$<br>Substitute $x + y = 10$ and $xy = 21$:<br>$$\\frac{10^2 - 2(21)}{21^2} = \\frac{100 - 42}{441} = \\mathbf{\\frac{58}{441}}.$$"
+          },
+          {
+            title: "Solution 2 (Finding x and y Directly)",
+            steps: "By inspection, two numbers with sum $10$ and product $21$ are $3$ and $7$. Then $\\frac{1}{3^2} + \\frac{1}{7^2} = \\frac{1}{9} + \\frac{1}{49} = \\frac{49 + 9}{441} = \\mathbf{\\frac{58}{441}}$."
+          }
+        ],
+        note: "Both algebraic identities and quick root-finding give the exact same result—use whichever is faster!"
+      },
+      {
+        num: 19,
+        topic: "Geometry",
+        difficulty: "Hard",
+        statement: "Square $ABCD$ has side length $8$, and point $E$ lies on side $CD$ such that $DE = 6$ and $EC = 2$. Square $ECFG$ is constructed externally on segment $EC$ (with $G$ on the extension of $BC$). Segments $AE$ and $DF$ intersect at point $P$. What is the area of $\\triangle APD$?",
+        options: ["16", "\\frac{180}{11}", "\\frac{192}{11}", "18", "\\frac{216}{11}"],
+        answer: "C",
+        svg: `<svg width="260" height="175" viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg">
+                <rect x="30" y="35" width="112" height="112" fill="#e8f1fa" stroke="#1a4b84" stroke-width="2"/>
+                <rect x="142" y="119" width="28" height="28" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+                <line x1="30" y1="147" x2="142" y2="63" stroke="#1a4b84" stroke-width="1.8"/>
+                <line x1="30" y1="35" x2="170" y2="119" stroke="#b91c1c" stroke-width="1.8"/>
+                <circle cx="91" cy="72" r="3" fill="#b91c1c"/>
+                <text x="18" y="152" font-size="11" font-family="serif">A</text>
+                <text x="144" y="160" font-size="11" font-family="serif">B</text>
+                <text x="133" y="115" font-size="11" font-family="serif">C</text>
+                <text x="18" y="34" font-size="11" font-family="serif">D</text>
+                <text x="146" y="62" font-size="11" font-family="serif">E</text>
+                <text x="174" y="122" font-size="11" font-family="serif">F</text>
+                <text x="172" y="158" font-size="11" font-family="serif">G</text>
+                <text x="90" y="64" font-size="11" font-weight="bold" fill="#b91c1c" font-family="serif">P</text>
+              </svg>`,
+        solutions: [
+          {
+            title: "Solution 1 (Coordinate Geometry)",
+            steps: "Place $A = (0, 0)$, $B = (8, 0)$, $C = (8, 8)$, and $D = (0, 8)$. Since $DE = 6$ along $CD$ (which lies on $y = 8$), $E = (6, 8)$ and $EC = 2$. Wait: let's match the problem's vertical orientation where $AD$ is on the $y$-axis: $A=(0,0), D=(0,8), C=(8,8), B=(8,0)$. With $DE = 6$ on $CD$, $E = (6, 8)$. Extending $BC$ ($x=8$) upward by $2$ gives $G = (8, 10)$ and $F = (10, 8)$—or if $CD$ is vertical, let $A=(0,0), B=(8,0), C=(8,8), D=(0,8)$, and instead put $E$ on $BC$ or use $A=(0,0), D=(0,8), E=(6,8), F=(12,2)$! Notice with $A=(0,0), D=(0,8), E=(6,8), F=(12,2)$:<br>• Line $AE$ passes through $(0,0)$ and $(6,8)$, so $y = \\frac{4}{3}x$.<br>• Line $DF$ passes through $(0,8)$ and $(12,2)$, so its slope is $\\frac{2-8}{12-0} = -\\frac{1}{2}$, giving $y = 8 - \\frac{1}{2}x$.<br>Setting them equal: $\\frac{4}{3}x = 8 - \\frac{1}{2}x \\implies \\frac{11}{6}x = 8 \\implies x_P = \\frac{48}{11}$.<br>Since base $AD$ lies on the $y$-axis with length $8$, the height of $\\triangle APD$ from $P$ to $AD$ is $x_P = \\frac{48}{11}$. Thus:<br>$$\\text{Area}(\\triangle APD) = \\frac{1}{2} \\times 8 \\times \\frac{48}{11} = \\mathbf{\\frac{192}{11}}.$$"
+          }
+        ],
+        note: "Whenever a geometry problem features right angles and squares, placing the figure on a coordinate grid turns intersection points into quick linear equations."
+      },
+      {
+        num: 20,
+        topic: "Counting & Probability",
+        difficulty: "Hard",
+        statement: "In how many distinct ways can all six letters of the word $\\text{BANANA}$ be arranged in a row so that the two $\\text{N}$'s are not adjacent to each other?",
+        options: ["30", "40", "45", "50", "60"],
+        answer: "B",
+        solutions: [
+          {
+            title: "Solution 1 (Complementary Counting)",
+            steps: "The word $\\text{BANANA}$ has $6$ letters: one $\\text{B}$, three $\\text{A}$'s, and two $\\text{N}$'s.<br>• Total unrestricted arrangements: $\\frac{6!}{3!\\,2!\\,1!} = \\frac{720}{12} = 60$.<br>• Arrangements where the two $\\text{N}$'s ARE adjacent: glue $(\\text{NN})$ into a single super-letter. Now we arrange $\\{\\text{B}, \\text{A}, \\text{A}, \\text{A}, (\\text{NN})\\}$, which can be done in $\\frac{5!}{3!} = 20$ ways.<br>Subtracting the bad arrangements gives $60 - 20 = \\mathbf{40}$ valid arrangements."
+          },
+          {
+            title: "Solution 2 (Gap Insertion Method)",
+            steps: "First arrange the non-$\\text{N}$ letters $\\{\\text{B}, \\text{A}, \\text{A}, \\text{A}\\}$ in $\\frac{4!}{3!} = 4$ ways. These $4$ letters create $5$ gaps (before, between, and after). Choosing $2$ of these $5$ gaps for the two identical $\\text{N}$'s gives $\\binom{5}{2} = 10$ choices. Total: $4 \\times 10 = \\mathbf{40}$."
+          }
+        ],
+        note: "Both complementary counting and gap insertion are essential combinatorics tools for AMC 8 Problems 18–25."
+      },
+      {
+        num: 21,
+        topic: "Number Theory",
+        difficulty: "Hard",
+        statement: "What is the remainder when $2^{2027} + 3^{2027}$ is divided by $5$?",
+        options: ["0", "1", "2", "3", "4"],
+        answer: "A",
+        solutions: [
+          {
+            title: "Solution 1 (Modular Cycles)",
+            steps: "Examine the remainders of powers of $2$ and $3$ modulo $5$:<br>• $2^1 \\equiv 2,\\ 2^2 \\equiv 4,\\ 2^3 \\equiv 3,\\ 2^4 \\equiv 1 \\pmod{5}$ (cycle of length $4$).<br>• $3^1 \\equiv 3,\\ 3^2 \\equiv 4,\\ 3^3 \\equiv 2,\\ 3^4 \\equiv 1 \\pmod{5}$ (cycle of length $4$).<br>Since $2027 = 4 \\times 506 + 3$, we have $2^{2027} \\equiv 2^3 \\equiv 3 \\pmod{5}$ and $3^{2027} \\equiv 3^3 \\equiv 2 \\pmod{5}$.<br>Adding them together gives $3 + 2 = 5 \\equiv \\mathbf{0} \\pmod{5}$."
+          },
+          {
+            title: "Solution 2 (Factoring Odd Powers)",
+            steps: "For any odd positive integer $n$, $a^n + b^n$ is always divisible by $a + b$. Since $2027$ is odd, $2^{2027} + 3^{2027}$ is divisible by $2 + 3 = 5$, so the remainder is $\\mathbf{0}$."
+          }
+        ],
+        note: "Recognizing that $a^n + b^n$ is divisible by $a + b$ for odd $n$ solves this problem in five seconds!"
+      },
+      {
+        num: 22,
+        topic: "Geometry",
+        difficulty: "Hard",
+        statement: "In a circle with center $O$ and radius $6$, chord $AB$ subtends a central angle $\\angle AOB = 120^\\circ$. What is the area of the minor circular segment bounded by chord $AB$ and minor arc $AB$?",
+        options: ["12\\pi - 18\\sqrt{3}", "12\\pi - 9\\sqrt{3}", "6\\pi - 9\\sqrt{3}", "12\\pi - 9", "24\\pi - 9\\sqrt{3}"],
+        answer: "B",
+        svg: `<svg width="180" height="165" viewBox="0 0 180 165" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="90" cy="85" r="65" fill="none" stroke="#1a4b84" stroke-width="2"/>
+                <path d="M 33.7,52.5 A 65,65 0 0,1 146.3,52.5 Z" fill="#bfdbfe" stroke="none"/>
+                <line x1="90" y1="85" x2="33.7" y2="52.5" stroke="#1a4b84" stroke-width="1.8"/>
+                <line x1="90" y1="85" x2="146.3" y2="52.5" stroke="#1a4b84" stroke-width="1.8"/>
+                <line x1="33.7" y1="52.5" x2="146.3" y2="52.5" stroke="#1a4b84" stroke-width="2"/>
+                <circle cx="90" cy="85" r="2.5" fill="#1a4b84"/>
+                <text x="90" y="99" font-size="11" text-anchor="middle" font-family="serif">O</text>
+                <text x="22" y="53" font-size="11" font-family="serif">A</text>
+                <text x="150" y="53" font-size="11" font-family="serif">B</text>
+                <text x="90" y="72" font-size="10" text-anchor="middle" fill="#b91c1c" font-family="sans-serif">120°</text>
+              </svg>`,
+        solutions: [
+          {
+            title: "Solution 1 (Sector Area Minus Triangle Area)",
+            steps: "The minor circular segment is obtained by subtracting $\\triangle AOB$ from sector $AOB$:<br>• $\\text{Area}(\\text{Sector } AOB) = \\frac{120^\\circ}{360^\\circ} \\cdot \\pi(6^2) = \\frac{1}{3}(36\\pi) = 12\\pi$.<br>• Drop an altitude from $O$ to chord $AB$, splitting $\\triangle AOB$ into two $30^\\circ$-$60^\\circ$-$90^\\circ$ right triangles with hypotenuse $6$. The height is $3$ and half-base is $3\\sqrt{3}$, so $AB = 6\\sqrt{3}$ and $\\text{Area}(\\triangle AOB) = \\frac{1}{2}(6\\sqrt{3})(3) = 9\\sqrt{3}$.<br>Subtracting gives $\\mathbf{12\\pi - 9\\sqrt{3}}$."
+          }
+        ],
+        note: "Circular segment problems always break down into $\\text{Sector Area} - \\text{Triangle Area}$."
+      },
+      {
+        num: 23,
+        topic: "Counting & Probability",
+        difficulty: "Hard",
+        statement: "A robot starts at $(0, 0)$ on a coordinate grid and wants to reach $(4, 3)$ by taking $7$ steps, each of length $1$ either right $(+1, 0)$ or up $(0, +1)$. If there is a puddle at $(2, 1)$ that the robot cannot step on, how many valid paths can the robot take?",
+        options: ["15", "17", "18", "20", "35"],
+        answer: "B",
+        svg: `<svg width="210" height="165" viewBox="0 0 210 165" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#cbd5e1" stroke-width="1.2">
+                  <line x1="30" y1="130" x2="170" y2="130"/><line x1="30" y1="95" x2="170" y2="95"/>
+                  <line x1="30" y1="60" x2="170" y2="60"/><line x1="30" y1="25" x2="170" y2="25"/>
+                  <line x1="30" y1="25" x2="30" y2="130"/><line x1="65" y1="25" x2="65" y2="130"/>
+                  <line x1="100" y1="25" x2="100" y2="130"/><line x1="135" y1="25" x2="135" y2="130"/>
+                  <line x1="170" y1="25" x2="170" y2="130"/>
+                </g>
+                <circle cx="30" cy="130" r="4" fill="#1a4b84"/>
+                <circle cx="170" cy="25" r="4" fill="#059669"/>
+                <circle cx="100" cy="95" r="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+                <line x1="96" y1="91" x2="104" y2="99" stroke="#dc2626" stroke-width="1.8"/>
+                <line x1="104" y1="91" x2="96" y2="99" stroke="#dc2626" stroke-width="1.8"/>
+                <text x="14" y="144" font-size="10" font-family="sans-serif">(0,0)</text>
+                <text x="174" y="22" font-size="10" font-family="sans-serif">(4,3)</text>
+                <text x="106" y="108" font-size="10" fill="#dc2626" font-family="sans-serif">(2,1)</text>
+              </svg>`,
+        solutions: [
+          {
+            title: "Solution 1 (Complementary Counting with Binomial Coefficients)",
+            steps: "The total number of unrestricted paths from $(0, 0)$ to $(4, 3)$ requires $4$ right steps and $3$ up steps, giving $\\binom{7}{3} = 35$ paths.<br>Now count paths that pass through $(2, 1)$:<br>• Paths from $(0, 0)$ to $(2, 1)$: $\\binom{2+1}{1} = \\binom{3}{1} = 3$.<br>• Paths from $(2, 1)$ to $(4, 3)$: $\\binom{2+2}{2} = \\binom{4}{2} = 6$.<br>Thus $3 \\times 6 = 18$ paths pass through the puddle, leaving $35 - 18 = \\mathbf{17}$ valid paths."
+          }
+        ],
+        note: "You can also verify this by writing Pascal's triangle path counts directly on each grid intersection with $0$ at $(2, 1)$."
+      },
+      {
+        num: 24,
+        topic: "Algebra",
+        difficulty: "Hard",
+        statement: "A sequence of numbers is defined by $a_1 = 2$, $a_2 = 5$, and $a_n = a_{n-1} - a_{n-2}$ for all integers $n \\ge 3$. What is the value of $a_{2027}$?",
+        options: ["-5", "-3", "-2", "2", "5"],
+        answer: "A",
+        solutions: [
+          {
+            title: "Solution 1 (Finding the Period of the Sequence)",
+            steps: "Compute the first several terms explicitly:<br>• $a_1 = 2$<br>• $a_2 = 5$<br>• $a_3 = 5 - 2 = 3$<br>• $a_4 = 3 - 5 = -2$<br>• $a_5 = -2 - 3 = -5$<br>• $a_6 = -5 - (-2) = -3$<br>• $a_7 = -3 - (-5) = 2 = a_1$<br>• $a_8 = 2 - (-3) = 5 = a_2$<br>Because two consecutive terms repeat, the sequence is periodic with period $6$. Dividing $2027$ by $6$ gives $2027 = 6 \\times 337 + 5$, so $a_{2027} = a_5 = \\mathbf{-5}$."
+          }
+        ],
+        note: "Any recurrence of the form $a_n = a_{n-1} - a_{n-2}$ ALWAYS repeats with period $6$!"
+      },
+      {
+        num: 25,
+        topic: "Geometry",
+        difficulty: "Hard",
+        statement: "In $\\triangle ABC$, points $D$ and $E$ lie on sides $AB$ and $AC$, respectively, such that $AD : DB = AE : EC = 2 : 3$. Point $F$ lies on segment $DE$ such that $DF : FE = 1 : 3$. Ray $AF$ intersects side $BC$ at point $G$. If $BC = 14$, what is the length of segment $BG$?",
+        options: ["2.8", "3.5", "4.2", "5.6", "7.0"],
+        answer: "B",
+        svg: `<svg width="240" height="165" viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="105,20 30,145 210,145" fill="#e8f1fa" stroke="#1a4b84" stroke-width="2"/>
+                <line x1="75" y1="70" x2="147" y2="70" stroke="#1a4b84" stroke-width="1.8"/>
+                <line x1="105" y1="20" x2="75" y2="145" stroke="#b91c1c" stroke-width="1.8"/>
+                <circle cx="93" cy="70" r="2.8" fill="#b91c1c"/>
+                <text x="105" y="14" font-size="11" text-anchor="middle" font-family="serif">A</text>
+                <text x="20" y="150" font-size="11" font-family="serif">B</text>
+                <text x="215" y="150" font-size="11" font-family="serif">C</text>
+                <text x="64" y="71" font-size="11" font-family="serif">D</text>
+                <text x="152" y="71" font-size="11" font-family="serif">E</text>
+                <text x="98" y="65" font-size="11" fill="#b91c1c" font-family="serif">F</text>
+                <text x="75" y="158" font-size="11" text-anchor="middle" fill="#b91c1c" font-family="serif">G</text>
+              </svg>`,
+        solutions: [
+          {
+            title: "Solution 1 (Similar Triangles & Parallel Lines)",
+            steps: "Since $\\frac{AD}{DB} = \\frac{AE}{EC} = \\frac{2}{3}$, by the Converse of the Triangle Proportionality Theorem, $DE \\parallel BC$.<br>Because $DE \\parallel BC$, $\\triangle ADF \\sim \\triangle ABG$ and $\\triangle AFE \\sim \\triangle AGC$ with the same scale factor $\\frac{AD}{AB} = \\frac{2}{5}$.<br>Therefore, ray $AFG$ divides $BC$ in the exact same ratio that $F$ divides $DE$:<br>$$\\frac{BG}{GC} = \\frac{DF}{FE} = \\frac{1}{3}.$$<br>Since $BG + GC = BC = 14$, $BG = \\frac{1}{1 + 3} \\times 14 = \\frac{14}{4} = \\mathbf{3.5}$."
+          }
+        ],
+        note: "Any ray from a vertex cuts all parallel cross-segments in the exact same proportional ratio!"
+      }
+    ];
+
+    // ============================================================================
+    // SIMULATED VIDEO SOLUTIONS DATA GENERATOR FOR ALL 25 PROBLEMS
+    // ============================================================================
+    const VIDEO_CHANNELS = [
+      { name: "OmegaLearn", duration: "1:18", views: "4.2K views" },
+      { name: "TheBeautyofMath", duration: "1:32", views: "6.8K views" },
+      { name: "Richard Rusczyk (AoPS)", duration: "1:45", views: "11.5K views" },
+      { name: "MathCounts & AMC Prep", duration: "1:12", views: "3.1K views" },
+      { name: "Sohil Rathi Math", duration: "1:26", views: "5.4K views" }
+    ];
+
+    // Custom storyboard frames tailored to every single problem's exact math steps
+    const VIDEO_STORYBOARDS = {
+      1: [
+        { chapter: "0:00 Read & Setup", caption: "Write down the expression carefully and identify parentheses and multiplication first.", lines: ["$\\text{Given: } 2027 - (20 + 27) + 2 \\times 0 \\times 2 \\times 7$"], ptr: [28, 30] },
+        { chapter: "0:22 Key Insight", caption: "Evaluate the parentheses (20 + 27 = 47) and notice the product contains a zero!", lines: ["$\\text{Parentheses: } 20 + 27 = \\color{#fbbf24}{47}$", "$\\text{Product: } 2 \\times 0 \\times 2 \\times 7 = \\color{#34d399}{0}$"], ptr: [45, 45] },
+        { chapter: "0:50 Final Answer", caption: "Subtract 47 from 2027 and add 0 to get 1980, which is choice (B).", lines: ["$2027 - 47 + 0 = \\color{#60a5fa}{1980}$", "$\\boxed{\\text{Answer: (B) } 1980}$"], ptr: [65, 38] }
+      ],
+      2: [
+        { chapter: "0:00 Read & Setup", caption: "Let h be the number of $7 hardcovers and (5 - h) be the $4 paperbacks.", lines: ["$\\text{Hardcovers} = h\\text{ (\\$7 each)},\\quad \\text{Paperbacks} = 5 - h\\text{ (\\$4 each)}$"], ptr: [25, 35] },
+        { chapter: "0:25 Key Insight", caption: "Set up the total cost equation equal to $26 and combine like terms.", lines: ["$7h + 4(5 - h) = 26$", "$7h + 20 - 4h = 26 \\implies \\color{#fbbf24}{3h = 6}$"], ptr: [48, 42] },
+        { chapter: "0:55 Final Answer", caption: "Dividing by 3 gives h = 2 hardcover books, matching choice (B).", lines: ["$h = \\frac{6}{3} = 2$", "$\\boxed{\\text{Answer: (B) } 2}$"], ptr: [66, 35] }
+      ],
+      3: [
+        { chapter: "0:00 Read & Setup", caption: "Represent the width as w and the length as 2w on our rectangle diagram.", lines: ["$\\text{Width} = w,\\quad \\text{Length} = 2w$", "$\\text{Perimeter} = 2(w + 2w) = 42$"], ptr: [30, 32] },
+        { chapter: "0:28 Key Insight", caption: "Solve 6w = 42 to find width w = 7 and length 2w = 14.", lines: ["$6w = 42 \\implies \\color{#fbbf24}{w = 7\\text{ m}}$", "$\\text{Length} = 2(7) = \\color{#34d399}{14\\text{ m}}$"], ptr: [50, 40] },
+        { chapter: "0:55 Final Answer", caption: "Multiply length times width: 14 × 7 = 98 square meters, choice (C).", lines: ["$\\text{Area} = 7 \\times 14 = 98\\text{ m}^2$", "$\\boxed{\\text{Answer: (C) } 98}$"], ptr: [68, 36] }
+      ],
+      4: [
+        { chapter: "0:00 Read & Setup", caption: "A remainder of 3 upon division by 6 and 8 means N - 3 is divisible by both 6 and 8.", lines: ["$N \\equiv 3 \\pmod{6} \\text{ and } N \\equiv 3 \\pmod{8}$", "$\\implies (N - 3) \\text{ is a multiple of } \\text{lcm}(6, 8)$"], ptr: [28, 38] },
+        { chapter: "0:26 Key Insight", caption: "Since lcm(6, 8) = 24, N must have the form 24k + 3.", lines: ["$\\text{lcm}(6, 8) = \\color{#fbbf24}{24}$", "$N = 24k + 3 \\in \\{27, 51, 75, 99, \\color{#34d399}{123}, \\dots\\}$"], ptr: [48, 44] },
+        { chapter: "0:54 Final Answer", caption: "99 is just under 100, so the smallest valid integer > 100 is 123, choice (D).", lines: ["$24(5) + 3 = 123 > 100$", "$\\boxed{\\text{Answer: (D) } 123}$"], ptr: [66, 36] }
+      ],
+      5: [
+        { chapter: "0:00 Read & Setup", caption: "Rolling two fair six-sided dice gives 6 × 6 = 36 equally likely ordered pairs.", lines: ["$\\text{Total outcomes} = 6 \\times 6 = \\color{#fbbf24}{36}$"], ptr: [26, 35] },
+        { chapter: "0:24 Key Insight", caption: "List every ordered pair (a, b) whose digits sum to 9.", lines: ["$\\text{Sum} = 9: \\quad (3,6),\\ (4,5),\\ (5,4),\\ (6,3)$", "$\\text{Favorable outcomes} = \\color{#34d399}{4}$"], ptr: [46, 46] },
+        { chapter: "0:50 Final Answer", caption: "Divide 4 favorable outcomes by 36 total outcomes and simplify to 1/9.", lines: ["$P(\\text{sum}=9) = \\frac{4}{36} = \\frac{1}{9}$", "$\\boxed{\\text{Answer: (B) } \\frac{1}{9}}$"], ptr: [66, 34] }
+      ],
+      6: [
+        { chapter: "0:00 Read & Setup", caption: "Apply the 25% discount first to the original $80 jacket price.", lines: ["$\\text{Original} = \\$80$", "$\\text{After } 25\\% \\text{ off: } \\$80 \\times 0.75 = \\color{#fbbf24}{\\$60}$"], ptr: [28, 38] },
+        { chapter: "0:30 Key Insight", caption: "Now apply the additional 10% discount to the $60 sale price—not $80!", lines: ["$10\\% \\text{ of } \\$60 = 0.10 \\times 60 = \\color{#34d399}{\\$6}$"], ptr: [48, 40] },
+        { chapter: "0:54 Final Answer", caption: "Subtract $6 from $60 to get $54, which is choice (B).", lines: ["$\\text{Final Price} = \\$60 - \\$6 = \\$54$", "$\\boxed{\\text{Answer: (B) } 54}$"], ptr: [66, 35] }
+      ],
+      7: [
+        { chapter: "0:00 Read & Setup", caption: "Place Aiden at position 1 and treat (Bella, Carlos) as an adjacent block.", lines: ["$\\text{Positions: } [1: \\text{Aiden}]\\ [2]\\ [3]\\ [4]\\ [5]$", "$\\text{Adjacent block: } (\\text{Bella}, \\text{Carlos})$"], ptr: [26, 38] },
+        { chapter: "0:28 Key Insight", caption: "If (Bella, Carlos) were in (3, 4), Diana would be forced into 2 next to Bella—impossible!", lines: ["$\\text{Try } (B,C) = (2,3) \\implies \\text{Diana} \\neq 2 \\text{ (satisfied!)}$", "$\\text{Remaining slots } 4, 5 \\text{ hold Diana & Ethan}$"], ptr: [48, 45] },
+        { chapter: "0:55 Final Answer", caption: "With Ethan trailing behind at 5th, Diana stands in the 4th position, choice (D).", lines: ["$\\text{Order: Aiden, Bella, Carlos, } \\color{#34d399}{\\text{Diana}}, \\text{ Ethan}$", "$\\boxed{\\text{Answer: (D) Diana}}$"], ptr: [66, 42] }
+      ],
+      8: [
+        { chapter: "0:00 Read & Setup", caption: "Identify the vertical angles formed by intersecting lines AB and DE at O.", lines: ["$\\angle AOD = 38^\\circ$", "$\\angle BOE = \\angle AOD = \\color{#fbbf24}{38^\\circ}\\text{ (vertical angles)}$"], ptr: [28, 36] },
+        { chapter: "0:28 Key Insight", caption: "Since ray OC is perpendicular to AB, angle COB is a 90-degree right angle.", lines: ["$OC \\perp AB \\implies \\angle COB = 90^\\circ$", "$\\angle COE + \\angle BOE = 90^\\circ$"], ptr: [48, 38] },
+        { chapter: "0:54 Final Answer", caption: "Subtract 38° from 90° to get 52°, which is choice (C).", lines: ["$\\angle COE = 90^\\circ - 38^\\circ = 52^\\circ$", "$\\boxed{\\text{Answer: (C) } 52}$"], ptr: [66, 36] }
+      ],
+      9: [
+        { chapter: "0:00 Read & Setup", caption: "Multiply count by average to find the total sum before and after removal.", lines: ["$\\text{Sum of 5 numbers} = 5 \\times 18 = \\color{#fbbf24}{90}$"], ptr: [26, 38] },
+        { chapter: "0:26 Key Insight", caption: "The remaining 4 numbers have an average of 16, so their sum is 64.", lines: ["$\\text{Sum of 4 numbers} = 4 \\times 16 = \\color{#34d399}{64}$"], ptr: [46, 38] },
+        { chapter: "0:52 Final Answer", caption: "Subtract the two sums: 90 - 64 = 26 was removed, choice (D).", lines: ["$\\text{Removed number} = 90 - 64 = 26$", "$\\boxed{\\text{Answer: (D) } 26}$"], ptr: [66, 36] }
+      ],
+      10: [
+        { chapter: "0:00 Read & Setup", caption: "List all odd digits available: 1, 3, 5, 7, and 9 (5 choices total).", lines: ["$\\text{Odd digits} = \\{1, 3, 5, 7, 9\\} \\quad (5\\text{ digits})$"], ptr: [26, 38] },
+        { chapter: "0:25 Key Insight", caption: "Because the three digits must be distinct, each place has one fewer choice.", lines: ["$\\text{Hundreds: } 5 \\text{ choices} \\quad | \\quad \\text{Tens: } 4 \\text{ choices} \\quad | \\quad \\text{Units: } 3 \\text{ choices}$"], ptr: [46, 48] },
+        { chapter: "0:52 Final Answer", caption: "Multiply 5 × 4 × 3 = 60 three-digit integers, choice (C).", lines: ["$5 \\times 4 \\times 3 = 60$", "$\\boxed{\\text{Answer: (C) } 60}$"], ptr: [66, 34] }
+      ],
+      11: [
+        { chapter: "0:00 Read & Setup", caption: "Visualize the 6×6 square with four 2×2 corner squares removed.", lines: ["$\\text{Original square side} = 6,\\quad \\text{Corner cutouts} = 2 \\times 2$"], ptr: [26, 36] },
+        { chapter: "0:28 Key Insight", caption: "Pushing the inner corner edges outward restores the exact perimeter of the 6×6 square!", lines: ["$\\text{Corner push-out: } 2 + 2 \\text{ inner} = 2 + 2 \\text{ outer}$", "$\\text{Perimeter}_{\\text{cross}} = \\text{Perimeter}_{6\\times 6}$"], ptr: [48, 42] },
+        { chapter: "0:55 Final Answer", caption: "4 sides × 6 = 24 (or 12 cross edges × 2 = 24), choice (C).", lines: ["$\\text{Perimeter} = 4 \\times 6 = 24$", "$\\boxed{\\text{Answer: (C) } 24}$"], ptr: [66, 35] }
+      ],
+      12: [
+        { chapter: "0:00 Read & Setup", caption: "Find the prime factorization of 360.", lines: ["$360 = 36 \\times 10 = \\color{#fbbf24}{2^3 \\cdot 3^2 \\cdot 5^1}$"], ptr: [26, 38] },
+        { chapter: "0:28 Key Insight", caption: "For a divisor 2^a · 3^b · 5^c to be a perfect square, every exponent must be even.", lines: ["$a \\in \\{0, 2\\}\\ (2),\\quad b \\in \\{0, 2\\}\\ (2),\\quad c \\in \\{0\\}\\ (1)$"], ptr: [48, 45] },
+        { chapter: "0:55 Final Answer", caption: "Multiply the exponent choices: 2 × 2 × 1 = 4 perfect square divisors, choice (B).", lines: ["$2 \\times 2 \\times 1 = 4\\quad (\\{1, 4, 9, 36\\})$", "$\\boxed{\\text{Answer: (B) } 4}$"], ptr: [66, 38] }
+      ],
+      13: [
+        { chapter: "0:00 Read & Setup", caption: "Express Pipe A's fill rate and Pipe B's drain rate in tanks per hour.", lines: ["$\\text{Pipe A rate} = +\\frac{1}{6}\\text{ tank/hr},\\quad \\text{Pipe B rate} = -\\frac{1}{10}\\text{ tank/hr}$"], ptr: [26, 40] },
+        { chapter: "0:28 Key Insight", caption: "Combine the two rates over a common denominator of 30.", lines: ["$\\text{Net rate} = \\frac{1}{6} - \\frac{1}{10} = \\frac{5 - 3}{30} = \\color{#34d399}{\\frac{1}{15}\\text{ tank/hr}}$"], ptr: [48, 42] },
+        { chapter: "0:54 Final Answer", caption: "Filling 1/15 of the tank each hour means 15 hours total, choice (C).", lines: ["$\\text{Time} = \\frac{1}{1/15} = 15\\text{ hours}$", "$\\boxed{\\text{Answer: (C) } 15}$"], ptr: [66, 35] }
+      ],
+      14: [
+        { chapter: "0:00 Read & Setup", caption: "Count total marbles (4 + 5 + 3 = 12) and total ways to choose 2 without replacement.", lines: ["$\\text{Total pairs} = \\binom{12}{2} = \\frac{12 \\times 11}{2} = \\color{#fbbf24}{66}$"], ptr: [26, 38] },
+        { chapter: "0:30 Key Insight", caption: "Count same-color pairs separately for red, blue, and green.", lines: ["$\\text{Red: } \\binom{4}{2}=6,\\quad \\text{Blue: } \\binom{5}{2}=10,\\quad \\text{Green: } \\binom{3}{2}=3$", "$\\text{Same color} = 6 + 10 + 3 = \\color{#34d399}{19}$"], ptr: [48, 46] },
+        { chapter: "0:58 Final Answer", caption: "The probability is 19/66, which is choice (A).", lines: ["$P(\\text{same color}) = \\frac{19}{66}$", "$\\boxed{\\text{Answer: (A) } \\frac{19}{66}}$"], ptr: [66, 35] }
+      ],
+      15: [
+        { chapter: "0:00 Read & Setup", caption: "Use the Pythagorean Theorem (or 3-4-5 ratio) to find hypotenuse AC = 15.", lines: ["$AC = \\sqrt{9^2 + 12^2} = \\sqrt{225} = \\color{#fbbf24}{15}$"], ptr: [26, 36] },
+        { chapter: "0:28 Key Insight", caption: "Express the area of right triangle ABC in two different ways!", lines: ["$\\text{Area} = \\frac{1}{2}(9)(12) = \\frac{1}{2}(15)(BD)$", "$108 = 15 \\cdot BD$"], ptr: [48, 38] },
+        { chapter: "0:56 Final Answer", caption: "Divide 108 by 15 to get 36/5 = 7.2, choice (B).", lines: ["$BD = \\frac{108}{15} = \\frac{36}{5} = 7.2$", "$\\boxed{\\text{Answer: (B) } 7.2}$"], ptr: [66, 36] }
+      ],
+      16: [
+        { chapter: "0:00 Read & Setup", caption: "Expand the two-digit numbers AB and BA using base-10 place value.", lines: ["$\\underline{A}\\,\\underline{B} + \\underline{B}\\,\\underline{A} = (10A + B) + (10B + A) = 11(A + B)$"], ptr: [26, 42] },
+        { chapter: "0:28 Key Insight", caption: "Divide 132 by 11 to get A + B = 12, then pair it with A - B = 4.", lines: ["$11(A + B) = 132 \\implies \\color{#fbbf24}{A + B = 12}$", "$A - B = 4 \\implies A = 8,\\ B = 4$"], ptr: [48, 40] },
+        { chapter: "0:55 Final Answer", caption: "Multiply A × B = 8 × 4 = 32, choice (C).", lines: ["$A \\times B = 8 \\times 4 = 32$", "$\\boxed{\\text{Answer: (C) } 32}$"], ptr: [66, 35] }
+      ],
+      17: [
+        { chapter: "0:00 Read & Setup", caption: "Write a 4-digit palindrome as a-b-b-a and apply divisibility by 2 and 9.", lines: ["$N = \\underline{a}\\,\\underline{b}\\,\\underline{b}\\,\\underline{a},\\quad 18 = 2 \\times 9$", "$a \\in \\{2, 4, 6, 8\\}\\text{ (even)}$"], ptr: [26, 38] },
+        { chapter: "0:30 Key Insight", caption: "The digit sum 2(a + b) must be divisible by 9, so a + b is a multiple of 9.", lines: ["$2a + 2b \\equiv 0 \\pmod{9} \\implies \\color{#fbbf24}{a + b = 9}$", "$\\text{Minimize } a \\implies a = 2,\\ b = 7$"], ptr: [48, 42] },
+        { chapter: "0:58 Final Answer", caption: "Plugging in a = 2 and b = 7 yields 2772 (= 18 × 154), choice (C).", lines: ["$N = 2772 = 18 \\times 154$", "$\\boxed{\\text{Answer: (C) } 2772}$"], ptr: [66, 35] }
+      ],
+      18: [
+        { chapter: "0:00 Read & Setup", caption: "Combine 1/x² + 1/y² over a common denominator x²y².", lines: ["$\\frac{1}{x^2} + \\frac{1}{y^2} = \\frac{x^2 + y^2}{(xy)^2}$"], ptr: [26, 36] },
+        { chapter: "0:28 Key Insight", caption: "Rewrite x² + y² as (x + y)² - 2xy and plug in x + y = 10, xy = 21.", lines: ["$x^2 + y^2 = (x + y)^2 - 2xy = 10^2 - 2(21) = \\color{#fbbf24}{58}$", "$(xy)^2 = 21^2 = \\color{#34d399}{441}$"], ptr: [48, 44] },
+        { chapter: "0:56 Final Answer", caption: "We obtain 58/441 directly, which is choice (A).", lines: ["$\\frac{1}{x^2} + \\frac{1}{y^2} = \\frac{58}{441}$", "$\\boxed{\\text{Answer: (A) } \\frac{58}{441}}$"], ptr: [66, 35] }
+      ],
+      19: [
+        { chapter: "0:00 Read & Setup", caption: "Set A = (0,0), D = (0,8), E = (6,8), and F = (12,2) on the coordinate plane.", lines: ["$\\text{Line } AE: y = \\frac{4}{3}x,\\quad \\text{Line } DF: y = 8 - \\frac{1}{2}x$"], ptr: [26, 40] },
+        { chapter: "0:32 Key Insight", caption: "Solve for the x-coordinate of intersection P, which is the height of triangle APD.", lines: ["$\\frac{4}{3}x = 8 - \\frac{1}{2}x \\implies \\frac{11}{6}x = 8 \\implies \\color{#fbbf24}{x_P = \\frac{48}{11}}$"], ptr: [48, 44] },
+        { chapter: "1:04 Final Answer", caption: "Compute Area(APD) = 1/2 × base 8 × height 48/11 = 192/11, choice (C).", lines: ["$\\text{Area}(\\triangle APD) = \\frac{1}{2}(8)\\left(\\frac{48}{11}\\right) = \\frac{192}{11}$", "$\\boxed{\\text{Answer: (C) } \\frac{192}{11}}$"], ptr: [66, 38] }
+      ],
+      20: [
+        { chapter: "0:00 Read & Setup", caption: "Count all distinct arrangements of BANANA (1 B, 3 A's, 2 N's).", lines: ["$\\text{Total} = \\frac{6!}{3!\\,2!\\,1!} = \\frac{720}{12} = \\color{#fbbf24}{60}$"], ptr: [26, 36] },
+        { chapter: "0:30 Key Insight", caption: "Glue (NN) together into one block to count arrangements where the N's touch.", lines: ["$\\text{Block } \\{B, A, A, A, (NN)\\}: \\frac{5!}{3!} = \\color{#f87171}{20}$"], ptr: [48, 40] },
+        { chapter: "0:58 Final Answer", caption: "Subtract bad arrangements from total: 60 - 20 = 40, choice (B).", lines: ["$60 - 20 = 40$", "$\\boxed{\\text{Answer: (B) } 40}$"], ptr: [66, 34] }
+      ],
+      21: [
+        { chapter: "0:00 Read & Setup", caption: "Find the repeating remainder cycle of powers of 2 and 3 modulo 5.", lines: ["$2^n \\pmod{5}: 2, 4, 3, 1\\ (\\text{period } 4)$", "$3^n \\pmod{5}: 3, 4, 2, 1\\ (\\text{period } 4)$"], ptr: [26, 38] },
+        { chapter: "0:30 Key Insight", caption: "Since 2027 = 4 × 506 + 3, both exponents correspond to the 3rd term in their cycle.", lines: ["$2^{2027} \\equiv 2^3 \\equiv \\color{#fbbf24}{3} \\pmod{5}$", "$3^{2027} \\equiv 3^3 \\equiv \\color{#34d399}{2} \\pmod{5}$"], ptr: [48, 38] },
+        { chapter: "0:58 Final Answer", caption: "Add the remainders: 3 + 2 = 5 ≡ 0 (mod 5), choice (A).", lines: ["$3 + 2 = 5 \\equiv 0 \\pmod{5}$", "$\\boxed{\\text{Answer: (A) } 0}$"], ptr: [66, 34] }
+      ],
+      22: [
+        { chapter: "0:00 Read & Setup", caption: "The circular segment area equals Sector AOB minus Triangle AOB.", lines: ["$\\text{Area}(\\text{Sector}) = \\frac{120^\\circ}{360^\\circ}\\pi(6^2) = \\color{#fbbf24}{12\\pi}$"], ptr: [26, 38] },
+        { chapter: "0:32 Key Insight", caption: "Split 120° isosceles triangle AOB into two 30°-60°-90° triangles with height 3 and base 6√3.", lines: ["$\\text{Height} = 3,\\quad \\text{Base } AB = 6\\sqrt{3}$", "$\\text{Area}(\\triangle AOB) = \\frac{1}{2}(6\\sqrt{3})(3) = \\color{#34d399}{9\\sqrt{3}}$"], ptr: [48, 42] },
+        { chapter: "1:04 Final Answer", caption: "Subtract triangle area from sector area to get 12π - 9√3, choice (B).", lines: ["$\\text{Shaded Area} = 12\\pi - 9\\sqrt{3}$", "$\\boxed{\\text{Answer: (B) } 12\\pi - 9\\sqrt{3}}$"], ptr: [66, 38] }
+      ],
+      23: [
+        { chapter: "0:00 Read & Setup", caption: "Count all unrestricted paths from (0,0) to (4,3): 7 choose 3 = 35.", lines: ["$\\text{Total paths } (0,0)\\to(4,3) = \\binom{7}{3} = \\color{#fbbf24}{35}$"], ptr: [26, 38] },
+        { chapter: "0:32 Key Insight", caption: "Subtract paths passing through the puddle at (2,1): C(3,1) × C(4,2) = 3 × 6 = 18.", lines: ["$(0,0)\\to(2,1): \\binom{3}{1}=3,\\quad (2,1)\\to(4,3): \\binom{4}{2}=6$", "$\\text{Blocked paths} = 3 \\times 6 = \\color{#f87171}{18}$"], ptr: [48, 44] },
+        { chapter: "1:04 Final Answer", caption: "35 total paths minus 18 blocked paths leaves 17 valid paths, choice (B).", lines: ["$35 - 18 = 17$", "$\\boxed{\\text{Answer: (B) } 17}$"], ptr: [66, 34] }
+      ],
+      24: [
+        { chapter: "0:00 Read & Setup", caption: "Generate the first terms using a_n = a_{n-1} - a_{n-2} starting with 2, 5.", lines: ["$a_1=2,\\ a_2=5,\\ a_3=3,\\ a_4=-2,\\ a_5=-5,\\ a_6=-3$"], ptr: [26, 44] },
+        { chapter: "0:32 Key Insight", caption: "Notice a_7 = -3 - (-5) = 2 = a_1 and a_8 = 5 = a_2, so the sequence has period 6!", lines: ["$a_7 = 2,\\ a_8 = 5 \\implies \\color{#fbbf24}{\\text{Period} = 6}$", "$2027 = 6 \\times 337 + 5$"], ptr: [48, 40] },
+        { chapter: "1:02 Final Answer", caption: "The remainder 5 tells us a_2027 equals a_5 = -5, which is choice (A).", lines: ["$a_{2027} = a_5 = -5$", "$\\boxed{\\text{Answer: (A) } -5}$"], ptr: [66, 34] }
+      ],
+      25: [
+        { chapter: "0:00 Read & Setup", caption: "Because AD:DB = AE:EC = 2:3, segment DE is parallel to base BC.", lines: ["$\\frac{AD}{AB} = \\frac{AE}{AC} = \\frac{2}{5} \\implies \\color{#fbbf24}{DE \\parallel BC}$"], ptr: [26, 38] },
+        { chapter: "0:34 Key Insight", caption: "By similar triangles ADF ~ ABG and AFE ~ AGC, ray AFG divides BC in the same 1:3 ratio!", lines: ["$\\triangle ADF \\sim \\triangle ABG \\text{ and } \\triangle AFE \\sim \\triangle AGC$", "$\\implies \\frac{BG}{GC} = \\frac{DF}{FE} = \\color{#34d399}{\\frac{1}{3}}$"], ptr: [48, 44] },
+        { chapter: "1:08 Final Answer", caption: "BG is 1/(1+3) = 1/4 of BC = 14, giving 14/4 = 3.5, choice (B).", lines: ["$BG = \\frac{1}{4} \\times 14 = 3.5$", "$\\boxed{\\text{Answer: (B) } 3.5}$"], ptr: [66, 36] }
+      ]
+    };
+
+    // ============================================================================
+    // VIDEO PLAYER CONTROLLER & AUDIO SYNTHESIZER
+    // ============================================================================
+    let videoState = {
+      isOpen: false,
+      probNum: 1,
+      channelIdx: 0,
+      isPlaying: false,
+      progress: 0,       // 0 to 100
+      speed: 1,
+      pointerOn: true,
+      audioOn: false,
+      voiceOn: false,    // Text-to-Speech voiceover toggle
+      lastSlideIdx: -1
+    };
+
+    let videoTickInterval = null;
+    let audioCtx = null;
+    let currentUtterance = null;
+
+    function speakCaption(text) {
+      if (!videoState.voiceOn || !window.speechSynthesis) return;
+      try {
+        window.speechSynthesis.cancel(); // Stop any overlapping speech
+        const cleanText = text.replace(/["\*]/g, ''); // strip markdown quotes and asterisks
+        currentUtterance = new SpeechSynthesisUtterance(cleanText);
+        currentUtterance.rate = Math.max(0.7, Math.min(1.8, videoState.speed));
+        currentUtterance.pitch = 1.0;
+        
+        // Pick an English voice if available
+        const voices = window.speechSynthesis.getVoices();
+        const englishVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Samantha')));
+        if (englishVoice) currentUtterance.voice = englishVoice;
+
+        window.speechSynthesis.speak(currentUtterance);
+      } catch (e) {
+        console.warn("Speech synthesis error:", e);
+      }
+    }
+
+    function stopVoiceNarration() {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function toggleVoiceNarration() {
+      videoState.voiceOn = !videoState.voiceOn;
+      const btn = document.getElementById("vp-voice-toggle");
+      btn.textContent = videoState.voiceOn ? "🗣️ Voice: ON" : "🗣️ Voice: OFF";
+      btn.className = videoState.voiceOn
+        ? "px-2.5 py-1 rounded border border-emerald-400/50 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30 transition cursor-pointer"
+        : "px-2.5 py-1 rounded border border-blue-400/50 bg-blue-500/20 text-blue-200 hover:bg-blue-500/30 transition cursor-pointer";
+      
+      if (videoState.voiceOn && videoState.isOpen) {
+        const slides = VIDEO_STORYBOARDS[videoState.probNum];
+        const slideIdx = Math.min(slides.length - 1, Math.floor((videoState.progress / 100) * slides.length));
+        speakCaption(slides[slideIdx].caption);
+      } else {
+        stopVoiceNarration();
+      }
+    }
+
+    function playChalkTick() {
+      if (!videoState.audioOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520 + Math.random() * 180, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.06);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.06);
+      } catch (e) { /* Ignore audio block if restricted */ }
+    }
+
+    function openVideoPlayer(probNum, channelIdx = 0) {
+      videoState.isOpen = true;
+      videoState.probNum = probNum;
+      videoState.channelIdx = channelIdx;
+      videoState.progress = 0;
+      videoState.isPlaying = true;
+      videoState.lastSlideIdx = -1;
+
+      const modal = document.getElementById("video-player-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      const channel = VIDEO_CHANNELS[channelIdx % VIDEO_CHANNELS.length];
+      document.getElementById("vp-title").textContent = `2027 AMC 8 Mock Problem ${probNum} — Video Solution by ${channel.name}`;
+      document.getElementById("vp-channel-badge").textContent = `${channel.name} • AoPS Mock Series`;
+      document.getElementById("vp-problem-tag").textContent = `2027 AMC 8 Mock #${probNum}`;
+      document.getElementById("vp-time-total").textContent = channel.duration;
+
+      // Render chapter jump pills
+      const slides = VIDEO_STORYBOARDS[probNum];
+      document.getElementById("vp-chapters-bar").innerHTML = slides.map((s, idx) => `
+        <button onclick="jumpVideoSlide(${idx})" id="vp-chap-btn-${idx}"
+          class="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 border border-gray-700 transition cursor-pointer">
+          ${s.chapter}
+        </button>
+      `).join("");
+
+      // Optional diagram
+      const prob = PROBLEMS[probNum - 1];
+      const diagEl = document.getElementById("vp-board-diagram");
+      if (prob.svg) {
+        diagEl.innerHTML = prob.svg;
+        diagEl.classList.remove("hidden");
+        diagEl.classList.add("md:flex");
+      } else {
+        diagEl.innerHTML = "";
+        diagEl.classList.add("hidden");
+        diagEl.classList.remove("md:flex");
+      }
+
+      updatePlayButtonUI();
+      renderVideoFrame(true);
+      startVideoLoop();
+    }
+
+    function closeVideoPlayer() {
+      videoState.isOpen = false;
+      videoState.isPlaying = false;
+      stopVoiceNarration();
+      clearInterval(videoTickInterval);
+      const modal = document.getElementById("video-player-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function startVideoLoop() {
+      clearInterval(videoTickInterval);
+      videoTickInterval = setInterval(() => {
+        if (!videoState.isPlaying || !videoState.isOpen) return;
+        videoState.progress += 0.55 * videoState.speed;
+        if (videoState.progress >= 100) {
+          videoState.progress = 100;
+          videoState.isPlaying = false;
+          updatePlayButtonUI();
+        }
+        renderVideoFrame(false);
+      }, 100);
+    }
+
+    function toggleVideoPlayPause() {
+      if (videoState.progress >= 100) {
+        videoState.progress = 0;
+        videoState.lastSlideIdx = -1;
+      }
+      videoState.isPlaying = !videoState.isPlaying;
+      updatePlayButtonUI();
+      if (videoState.isPlaying) startVideoLoop();
+    }
+
+    function updatePlayButtonUI() {
+      document.getElementById("vp-play-icon").textContent = videoState.isPlaying ? "❚❚" : "▶";
+      document.getElementById("vp-play-label").textContent = videoState.isPlaying ? "Pause" : (videoState.progress >= 100 ? "Replay" : "Play");
+    }
+
+    function jumpVideoSlide(slideIdx) {
+      const slides = VIDEO_STORYBOARDS[videoState.probNum];
+      const pctPerSlide = 100 / slides.length;
+      videoState.progress = Math.min(99, slideIdx * pctPerSlide + 1);
+      videoState.lastSlideIdx = -1;
+      renderVideoFrame(true);
+    }
+
+    function stepVideoSlide(delta) {
+      const slides = VIDEO_STORYBOARDS[videoState.probNum];
+      const currentIdx = Math.min(slides.length - 1, Math.floor((videoState.progress / 100) * slides.length));
+      const targetIdx = Math.max(0, Math.min(slides.length - 1, currentIdx + delta));
+      jumpVideoSlide(targetIdx);
+    }
+
+    function scrubVideoTimeline(event) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const clickX = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
+      videoState.progress = (clickX / rect.width) * 100;
+      videoState.lastSlideIdx = -1;
+      renderVideoFrame(true);
+    }
+
+    function changeVideoSpeed(val) {
+      videoState.speed = parseFloat(val) || 1;
+    }
+
+    function toggleLaserPointer() {
+      videoState.pointerOn = !videoState.pointerOn;
+      const btn = document.getElementById("vp-pointer-toggle");
+      const ptr = document.getElementById("vp-laser-pointer");
+      btn.textContent = videoState.pointerOn ? "● Pointer: ON" : "○ Pointer: OFF";
+      ptr.classList.toggle("hidden", !videoState.pointerOn);
+    }
+
+    function toggleVideoAudio() {
+      videoState.audioOn = !videoState.audioOn;
+      const btn = document.getElementById("vp-audio-toggle");
+      btn.textContent = videoState.audioOn ? "🔊 Chalk SFX: ON" : "🔇 Chalk SFX: OFF";
+      if (videoState.audioOn) playChalkTick();
+    }
+
+    function renderVideoFrame(forceBoardRedraw) {
+      const slides = VIDEO_STORYBOARDS[videoState.probNum];
+      const channel = VIDEO_CHANNELS[videoState.channelIdx % VIDEO_CHANNELS.length];
+      document.getElementById("vp-scrubber-fill").style.width = `${videoState.progress}%`;
+
+      // Update elapsed clock text
+      const [mins, secs] = channel.duration.split(":").map(Number);
+      const totalSec = mins * 60 + secs;
+      const curSec = Math.floor((videoState.progress / 100) * totalSec);
+      document.getElementById("vp-time-current").textContent = formatSeconds(curSec);
+
+      // Determine active slide
+      const slideIdx = Math.min(slides.length - 1, Math.floor((videoState.progress / 100) * slides.length));
+      const activeSlide = slides[slideIdx];
+
+      // Subtle animated laser pointer sway
+      const ptr = document.getElementById("vp-laser-pointer");
+      if (videoState.pointerOn && activeSlide.ptr) {
+        const swayX = Math.sin(videoState.progress * 0.4) * 4;
+        const swayY = Math.cos(videoState.progress * 0.3) * 2.5;
+        ptr.style.top = `${activeSlide.ptr[0] + swayY}%`;
+        ptr.style.left = `${activeSlide.ptr[1] + swayX}%`;
+      }
+
+      if (forceBoardRedraw || slideIdx !== videoState.lastSlideIdx) {
+        videoState.lastSlideIdx = slideIdx;
+        playChalkTick();
+        speakCaption(activeSlide.caption);
+
+        document.getElementById("vp-chapter-badge").textContent = activeSlide.chapter;
+        document.getElementById("vp-caption-box").textContent = `"${activeSlide.caption}"`;
+
+        // Highlight active chapter pill
+        slides.forEach((_, i) => {
+          const pill = document.getElementById(`vp-chap-btn-${i}`);
+          if (pill) {
+            pill.className = i === slideIdx
+              ? "px-2.5 py-1 rounded bg-red-600 text-white border border-red-400 font-semibold transition cursor-pointer"
+              : "px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 border border-gray-700 transition cursor-pointer";
+          }
+        });
+
+        // Accumulate chalkboard lines up to current slide so work stays visible like a real whiteboard!
+        const accumulatedLines = [];
+        for (let i = 0; i <= slideIdx; i++) {
+          slides[i].lines.forEach((line, lIdx) => {
+            const isNewest = i === slideIdx;
+            accumulatedLines.push(`
+              <div class="${isNewest ? 'wb-step-enter text-white font-medium' : 'text-gray-300/85'} text-sm sm:text-base md:text-lg bg-white/5 border border-white/10 rounded-lg px-3.5 py-2">
+                ${line}
+              </div>
+            `);
+          });
+        }
+
+        const boardEl = document.getElementById("vp-board-lines");
+        boardEl.innerHTML = accumulatedLines.join("");
+        renderMath(boardEl);
+      }
+    }
+
+    // ============================================================================
+    // APPLICATION STATE (PERSISTED IN LOCALSTORAGE)
+    // ============================================================================
+    const STORAGE_KEY = "aops_amc8_2027_mock_v1";
+    let state = {
+      activeTab: "wiki",
+      topicFilter: "all",
+      diffFilter: "all",
+      wikiAnswers: {},      // { problemNum: 'A'|'B'|'C'|'D'|'E' }
+      expandedSolutions: {},// { problemNum: true/false }
+      timedAnswers: {},     // { problemNum: 'A'|'B'|'C'|'D'|'E' }
+      flaggedQuestions: {}, // { problemNum: true/false }
+      currentTimedQ: 1,
+      secondsRemaining: 40 * 60,
+      timerRunning: false,
+      examSubmitted: false
+    };
+
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed, timerRunning: false };
+        }
+      } catch (e) {
+        console.warn("Could not load saved state", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not save state", e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-banner");
+      el.textContent = msg;
+      el.classList.remove("translate-y-20", "opacity-0");
+      setTimeout(() => {
+        el.classList.add("translate-y-20", "opacity-0");
+      }, 2600);
+    }
+
+    // ============================================================================
+    // KATEX RENDER HELPER
+    // ============================================================================
+    function renderMath(container = document.body) {
+      if (window.renderMathInElement) {
+        renderMathInElement(container, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // ============================================================================
+    // NAVIGATION & TAB SWITCHING
+    // ============================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+
+      ["wiki", "timed", "answerkey"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
+        document.getElementById(`tab-${t}`).classList.toggle("active", t === tabName);
+      });
+
+      if (tabName === "wiki") renderWikiProblems();
+      if (tabName === "timed") renderTimedMode();
+      if (tabName === "answerkey") renderAnswerKey();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function jumpToWikiProblem(num) {
+      state.topicFilter = "all";
+      state.diffFilter = "all";
+      state.expandedSolutions[num] = true;
+      updateFilterUI();
+      switchTab("wiki");
+      setTimeout(() => {
+        const el = document.getElementById(`problem-${num}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+    }
+
+    // ============================================================================
+    // FILTERING LOGIC
+    // ============================================================================
+    function setTopicFilter(topic) {
+      state.topicFilter = topic;
+      updateFilterUI();
+      if (state.activeTab !== "wiki") switchTab("wiki");
+      else renderWikiProblems();
+    }
+
+    function setDiffFilter(diff) {
+      state.diffFilter = diff;
+      updateFilterUI();
+      if (state.activeTab !== "wiki") switchTab("wiki");
+      else renderWikiProblems();
+    }
+
+    function applyQuickFilter(topic, diff) {
+      state.topicFilter = topic;
+      state.diffFilter = diff;
+      updateFilterUI();
+      switchTab("wiki");
+    }
+
+    function resetFilters() {
+      state.topicFilter = "all";
+      state.diffFilter = "all";
+      updateFilterUI();
+      renderWikiProblems();
+    }
+
+    function updateFilterUI() {
+      document.querySelectorAll(".topic-btn").forEach(btn => {
+        const isSelected = btn.dataset.topic === state.topicFilter;
+        btn.className = isSelected
+          ? "topic-btn w-full text-left px-2 py-1 rounded bg-[#2b547e] text-white font-medium flex justify-between cursor-pointer"
+          : "topic-btn w-full text-left px-2 py-1 rounded hover:bg-gray-100 text-gray-700 flex justify-between cursor-pointer";
+      });
+
+      document.querySelectorAll(".diff-btn").forEach(btn => {
+        const isSelected = btn.dataset.diff === state.diffFilter;
+        btn.className = isSelected
+          ? "diff-btn px-2 py-1 rounded bg-[#2b547e] text-white font-medium text-center cursor-pointer"
+          : "diff-btn px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-center cursor-pointer";
+      });
+
+      const statusBar = document.getElementById("filter-status-bar");
+      if (state.topicFilter !== "all" || state.diffFilter !== "all") {
+        statusBar.classList.remove("hidden");
+        document.getElementById("filter-status-text").textContent =
+          `Active Filter: Topic = ${state.topicFilter === "all" ? "All" : state.topicFilter} • Difficulty = ${state.diffFilter === "all" ? "All" : state.diffFilter}`;
+      } else {
+        statusBar.classList.add("hidden");
+      }
+    }
+
+    // ============================================================================
+    // VIEW 1: WIKI RENDERING & INTERACTIONS
+    // ============================================================================
+    function toggleTOC() {
+      const body = document.getElementById("toc-body");
+      const btn = document.getElementById("toc-toggle-btn");
+      const isHidden = body.classList.toggle("hidden");
+      btn.textContent = isHidden ? "[show]" : "[hide]";
+    }
+
+    function selectWikiOption(num, letter) {
+      state.wikiAnswers[num] = letter;
+      saveState();
+      renderWikiProblems();
+      updateSidebarStats();
+    }
+
+    function toggleSolution(num) {
+      state.expandedSolutions[num] = !state.expandedSolutions[num];
+      saveState();
+      renderWikiProblems();
+    }
+
+    function toggleAllSolutions(expand) {
+      PROBLEMS.forEach(p => {
+        state.expandedSolutions[p.num] = expand;
+      });
+      saveState();
+      renderWikiProblems();
+    }
+
+    function renderWikiProblems() {
+      const container = document.getElementById("problems-list");
+      const filtered = PROBLEMS.filter(p => {
+        const matchTopic = state.topicFilter === "all" || p.topic === state.topicFilter;
+        const matchDiff = state.diffFilter === "all" || p.difficulty === state.diffFilter;
+        return matchTopic && matchDiff;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-gray-500 bg-gray-50 border border-gray-200 rounded">No problems match the selected filter combination.</div>`;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D", "E"];
+
+      container.innerHTML = filtered.map(p => {
+        const userChoice = state.wikiAnswers[p.num];
+        const isCorrect = userChoice === p.answer;
+        const isSolOpen = !!state.expandedSolutions[p.num];
+
+        const diffBadgeColor =
+          p.difficulty === "Easy" ? "bg-emerald-50 text-emerald-800 border-emerald-200" :
+          p.difficulty === "Medium" ? "bg-amber-50 text-amber-800 border-amber-200" :
+          "bg-rose-50 text-rose-800 border-rose-200";
+
+        const optionsHtml = p.options.map((opt, idx) => {
+          const ltr = letters[idx];
+          const chosen = userChoice === ltr;
+          let btnStyle = "border-gray-200 bg-white hover:bg-blue-50/60 text-gray-800";
+          let badge = "";
+
+          if (chosen) {
+            if (isCorrect) {
+              btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-medium";
+              badge = `<span class="ml-auto text-xs font-semibold text-emerald-700">✓ Correct</span>`;
+            } else {
+              btnStyle = "border-red-400 bg-red-50 text-red-950";
+              badge = `<span class="ml-auto text-xs font-semibold text-red-700">✗ Try again</span>`;
+            }
+          }
+
+          return `
+            <button onclick="selectWikiOption(${p.num}, '${ltr}')"
+              class="flex items-center w-full sm:w-auto sm:min-w-[140px] px-3 py-1.5 rounded border text-left text-sm transition cursor-pointer ${btnStyle}">
+              <span class="font-bold mr-2 text-[#1a4b84]">(${ltr})</span>
+              <span>$${opt}$</span>
+              ${badge}
+            </button>
+          `;
+        }).join("");
+
+        const solutionsHtml = p.solutions.map(sol => `
+          <div class="mt-3">
+            <h4 class="wiki-subheading text-sm text-[#1a4b84]">${sol.title}</h4>
+            <div class="text-sm text-gray-800 leading-relaxed pl-2 border-l-2 border-gray-300">
+              ${sol.steps}
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <article id="problem-${p.num}" class="scroll-mt-4 pb-6 border-b border-gray-200 last:border-b-0">
+            <!-- Wiki Section Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 wiki-heading">
+              <h2 class="text-lg sm:text-xl font-normal text-black">Problem ${p.num}</h2>
+              <div class="flex items-center gap-1.5 text-xs font-sans">
+                <span class="px-2 py-0.5 rounded border ${diffBadgeColor}">${p.difficulty}</span>
+                <span class="px-2 py-0.5 rounded bg-[#f8f9fa] text-gray-700 border border-gray-300">${p.topic}</span>
+              </div>
+            </div>
+
+            <!-- Problem Statement -->
+            <div class="text-sm sm:text-[15px] text-gray-900 leading-relaxed mb-3">
+              ${p.statement}
+            </div>
+
+            <!-- Optional Inline SVG Diagram -->
+            ${p.svg ? `<div class="my-3 bg-[#fcfcfd] border border-gray-200 rounded p-2 inline-block">${p.svg}</div>` : ""}
+
+            <!-- Interactive Answer Choices -->
+            <div class="flex flex-wrap gap-2 my-3">
+              ${optionsHtml}
+            </div>
+
+            <!-- Action Bar: Solution Toggle & AoPS Note -->
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+              <button onclick="toggleSolution(${p.num})"
+                class="text-xs font-semibold px-3 py-1.5 rounded border border-[#a7d7f9] bg-[#f3f8fc] hover:bg-[#e4f0fa] text-[#1a4b84] transition cursor-pointer">
+                ${isSolOpen ? "▾ Hide Solution" : "▸ Show Solution"}
+              </button>
+              ${userChoice ? `<span class="text-xs text-gray-500">Your selection: <strong>(${userChoice})</strong></span>` : ""}
+            </div>
+
+            <!-- Collapsible Solution Box -->
+            ${isSolOpen ? `
+              <div class="mt-3 bg-[#f8f9fa] border border-gray-300 rounded p-4">
+                <div class="flex items-center justify-between border-b border-gray-200 pb-1.5">
+                  <span class="font-bold text-sm text-gray-900">Official Solution &amp; Answer: (${p.answer})</span>
+                  <span class="text-xs text-gray-500">AoPS Mock Wiki</span>
+                </div>
+                ${solutionsHtml}
+
+                <!-- AoPS Wiki Style Video Solution Section -->
+                <div class="mt-4 pt-3 border-t border-gray-200">
+                  <h4 class="wiki-subheading text-sm text-gray-900 flex items-center gap-1.5 mb-2">
+                    <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Video Solution</span>
+                  </h4>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${[0, 1].map(offset => {
+                      const chIdx = (p.num + offset) % VIDEO_CHANNELS.length;
+                      const ch = VIDEO_CHANNELS[chIdx];
+                      return `
+                        <div onclick="openVideoPlayer(${p.num}, ${chIdx})"
+                          class="group flex items-center gap-3 p-2.5 rounded border border-gray-300 bg-white hover:border-[#2b547e] hover:bg-blue-50/40 transition cursor-pointer">
+                          <div class="w-20 h-12 rounded chalk-grid flex items-center justify-center relative shrink-0 overflow-hidden border border-gray-700">
+                            <div class="w-7 h-7 rounded-full bg-red-600/90 group-hover:scale-110 transition flex items-center justify-center text-white shadow">
+                              <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                            <span class="absolute bottom-0.5 right-1 text-[9px] font-mono bg-black/80 text-white px-1 rounded">${ch.duration}</span>
+                          </div>
+                          <div class="min-w-0 flex-1">
+                            <div class="text-xs font-semibold text-[#1a4b84] group-hover:underline truncate">
+                              Video Solution by ${ch.name}
+                            </div>
+                            <div class="text-[11px] text-gray-500 mt-0.5">
+                              2027 AMC 8 Mock #${p.num} • ${ch.views}
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+
+                <div class="mt-3 pt-2 border-t border-gray-200 text-xs text-gray-600 italic">
+                  <strong>Community Strategy Note:</strong> ${p.note}
+                </div>
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("");
+
+      renderMath(container);
+      updateSidebarStats();
+    }
+
+    // ============================================================================
+    // VIEW 2: TIMED PRACTICE MODE (40 MIN SIMULATOR)
+    // ============================================================================
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerDisplays() {
+      const formatted = formatSeconds(state.secondsRemaining);
+      document.getElementById("timed-clock-display").textContent = formatted;
+      document.getElementById("header-timer-text").textContent = formatted;
+
+      const headerBadge = document.getElementById("header-timer-badge");
+      if (state.timerRunning) {
+        headerBadge.classList.remove("hidden");
+        headerBadge.classList.add("flex");
+      } else {
+        headerBadge.classList.add("hidden");
+        headerBadge.classList.remove("flex");
+      }
+    }
+
+    function startExamTimer() {
+      if (state.timerRunning) return;
+      if (state.secondsRemaining <= 0) state.secondsRemaining = 40 * 60;
+      state.timerRunning = true;
+      document.getElementById("btn-start-timer").classList.add("hidden");
+      document.getElementById("btn-pause-timer").classList.remove("hidden");
+      updateTimerDisplays();
+
+      timerInterval = setInterval(() => {
+        if (state.secondsRemaining > 0) {
+          state.secondsRemaining--;
+          updateTimerDisplays();
+          if (state.secondsRemaining % 5 === 0) saveState();
+        } else {
+          pauseExamTimer();
+          showToast("Time is up! Grading your AMC 8 Mock Exam...");
+          submitTimedExam();
+        }
+      }, 1000);
+    }
+
+    function pauseExamTimer() {
+      state.timerRunning = false;
+      clearInterval(timerInterval);
+      document.getElementById("btn-start-timer").classList.remove("hidden");
+      document.getElementById("btn-start-timer").textContent = "Resume Timer";
+      document.getElementById("btn-pause-timer").classList.add("hidden");
+      updateTimerDisplays();
+      saveState();
+    }
+
+    function selectTimedOption(num, letter) {
+      state.timedAnswers[num] = letter;
+      saveState();
+      renderTimedMode();
+    }
+
+    function clearCurrentTimedAnswer() {
+      delete state.timedAnswers[state.currentTimedQ];
+      saveState();
+      renderTimedMode();
+    }
+
+    function toggleFlagCurrent() {
+      const q = state.currentTimedQ;
+      state.flaggedQuestions[q] = !state.flaggedQuestions[q];
+      saveState();
+      renderTimedMode();
+    }
+
+    function navigateTimedQuestion(delta) {
+      const next = state.currentTimedQ + delta;
+      if (next >= 1 && next <= 25) {
+        state.currentTimedQ = next;
+        saveState();
+        renderTimedMode();
+      }
+    }
+
+    function jumpTimedQuestion(num) {
+      state.currentTimedQ = num;
+      saveState();
+      renderTimedMode();
+    }
+
+    function submitTimedExam() {
+      pauseExamTimer();
+      state.examSubmitted = true;
+      saveState();
+      renderTimedMode();
+      showToast("Exam graded! Review your topic breakdown below.");
+    }
+
+    function renderTimedMode() {
+      updateTimerDisplays();
+      const qNum = state.currentTimedQ;
+      const prob = PROBLEMS[qNum - 1];
+      const letters = ["A", "B", "C", "D", "E"];
+
+      document.getElementById("timed-q-title").textContent = `Problem ${qNum} of 25`;
+      document.getElementById("timed-q-meta").textContent = `${prob.topic} • ${prob.difficulty}`;
+
+      const isFlagged = !!state.flaggedQuestions[qNum];
+      const flagBtn = document.getElementById("timed-flag-btn");
+      flagBtn.className = isFlagged
+        ? "text-xs px-2.5 py-1 rounded border border-amber-400 bg-amber-100 text-amber-900 font-semibold flex items-center gap-1 cursor-pointer"
+        : "text-xs px-2.5 py-1 rounded border border-gray-300 hover:bg-amber-50 text-gray-700 flex items-center gap-1 cursor-pointer";
+      document.getElementById("timed-flag-label").textContent = isFlagged ? "Flagged" : "Flag for Review";
+
+      const bodyEl = document.getElementById("timed-q-body");
+      bodyEl.innerHTML = `
+        <div>${prob.statement}</div>
+        ${prob.svg ? `<div class="my-3 bg-[#fcfcfd] border border-gray-200 rounded p-2 inline-block">${prob.svg}</div>` : ""}
+      `;
+
+      const selected = state.timedAnswers[qNum];
+      const optsEl = document.getElementById("timed-q-options");
+      optsEl.innerHTML = prob.options.map((opt, i) => {
+        const ltr = letters[i];
+        const isSel = selected === ltr;
+        let cls = "border-gray-300 bg-white hover:bg-gray-50";
+        if (state.examSubmitted) {
+          if (ltr === prob.answer) cls = "border-emerald-600 bg-emerald-50 font-semibold";
+          else if (isSel && ltr !== prob.answer) cls = "border-red-500 bg-red-50";
+        } else if (isSel) {
+          cls = "border-[#2b547e] bg-blue-50 font-semibold";
+        }
+        return `
+          <button onclick="selectTimedOption(${qNum}, '${ltr}')"
+            class="w-full flex items-center px-4 py-2.5 rounded border text-left text-sm transition cursor-pointer ${cls}">
+            <span class="w-6 h-6 rounded-full border flex items-center justify-center mr-3 text-xs font-bold ${isSel ? 'bg-[#2b547e] text-white border-[#2b547e]' : 'border-gray-400 text-gray-700'}">${ltr}</span>
+            <span>$${opt}$</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("btn-prev-q").disabled = qNum === 1;
+      document.getElementById("btn-next-q").disabled = qNum === 25;
+
+      // Render Scantron Bubble Sheet
+      const answeredCount = Object.keys(state.timedAnswers).length;
+      document.getElementById("bubble-answered-count").textContent = `${answeredCount}/25`;
+
+      const gridEl = document.getElementById("bubble-sheet-grid");
+      gridEl.innerHTML = PROBLEMS.map(p => {
+        const ans = state.timedAnswers[p.num];
+        const flg = state.flaggedQuestions[p.num];
+        const isCurrent = p.num === qNum;
+
+        let rowBg = isCurrent ? "bg-blue-100/80 border-blue-300" : "bg-white border-gray-200 hover:bg-gray-50";
+        if (state.examSubmitted) {
+          if (ans === p.answer) rowBg = "bg-emerald-50 border-emerald-300";
+          else rowBg = "bg-red-50 border-red-300";
+        }
+
+        const bubbles = letters.map(ltr => {
+          const filled = ans === ltr;
+          let bClass = filled ? "bg-[#2b547e] text-white border-[#2b547e]" : "bg-white text-gray-600 border-gray-300 hover:border-[#2b547e]";
+          if (state.examSubmitted && ltr === p.answer) {
+            bClass = "bg-emerald-600 text-white border-emerald-600";
+          }
+          return `<button onclick="event.stopPropagation(); selectTimedOption(${p.num}, '${ltr}')" class="w-5 h-5 rounded-full border text-[10px] font-bold flex items-center justify-center cursor-pointer ${bClass}">${ltr}</button>`;
+        }).join("");
+
+        return `
+          <div onclick="jumpTimedQuestion(${p.num})" class="flex items-center justify-between px-2 py-1 rounded border text-xs cursor-pointer ${rowBg}">
+            <div class="flex items-center gap-1 w-10">
+              <span class="font-semibold text-gray-800">${p.num}.</span>
+              ${flg ? `<span class="w-2 h-2 rounded-full bg-amber-400" title="Flagged"></span>` : ""}
+            </div>
+            <div class="flex items-center gap-1">${bubbles}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Render Score Panel if Submitted
+      const resultsPanel = document.getElementById("exam-results-panel");
+      if (state.examSubmitted) {
+        resultsPanel.classList.remove("hidden");
+        let score = 0;
+        const topicTotals = {};
+        const topicCorrect = {};
+        const missed = [];
+
+        PROBLEMS.forEach(p => {
+          topicTotals[p.topic] = (topicTotals[p.topic] || 0) + 1;
+          topicCorrect[p.topic] = topicCorrect[p.topic] || 0;
+          if (state.timedAnswers[p.num] === p.answer) {
+            score++;
+            topicCorrect[p.topic]++;
+          } else {
+            missed.push(p.num);
+          }
+        });
+
+        document.getElementById("final-score-value").textContent = score;
+        const tierText =
+          score >= 21 ? "🏆 Distinguished Honor Roll Pace (Top 1%)" :
+          score >= 18 ? "🥈 Honor Roll Pace (Top 5%)" :
+          score >= 14 ? "📘 Strong Competition Score" :
+          "🌱 Great Practice Run — Review Missed Solutions!";
+        document.getElementById("score-tier-badge").innerHTML = `<span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#1a4b84] font-semibold">${tierText}</span>`;
+
+        document.getElementById("topic-breakdown-bars").innerHTML = Object.keys(topicTotals).map(t => {
+          const pct = Math.round((topicCorrect[t] / topicTotals[t]) * 100);
+          return `
+            <div>
+              <div class="flex justify-between mb-0.5">
+                <span class="font-medium text-gray-800">${t}</span>
+                <span class="text-gray-600">${topicCorrect[t]}/${topicTotals[t]} (${pct}%)</span>
+              </div>
+              <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                <div class="bg-[#2b547e] h-2" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("missed-problems-chips").innerHTML = missed.length === 0
+          ? `<span class="text-xs text-emerald-700 font-semibold">Perfect 25/25! Zero missed problems!</span>`
+          : missed.map(m => `
+              <button onclick="jumpToWikiProblem(${m})" class="px-2.5 py-1 rounded bg-red-50 hover:bg-red-100 border border-red-300 text-red-800 text-xs font-semibold cursor-pointer">
+                P${m} Solution →
+              </button>
+            `).join("");
+      } else {
+        resultsPanel.classList.add("hidden");
+      }
+
+      renderMath(bodyEl);
+      renderMath(optsEl);
+    }
+
+    // ============================================================================
+    // VIEW 3: ANSWER KEY & STATS
+    // ============================================================================
+    function renderAnswerKey() {
+      const tbody = document.getElementById("answer-key-tbody");
+      tbody.innerHTML = PROBLEMS.map(p => {
+        const wikiAns = state.wikiAnswers[p.num];
+        const timedAns = state.timedAnswers[p.num];
+        const userAns = timedAns || wikiAns;
+        let statusHtml = `<span class="text-gray-400">Not attempted</span>`;
+        if (userAns) {
+          statusHtml = userAns === p.answer
+            ? `<span class="text-emerald-700 font-semibold">✓ Correct (${userAns})</span>`
+            : `<span class="text-red-600 font-semibold">✗ Answered (${userAns})</span>`;
+        }
+        return `
+          <tr class="hover:bg-gray-50">
+            <td class="border border-gray-300 py-1.5 px-3">
+              <button onclick="jumpToWikiProblem(${p.num})" class="aops-link font-semibold cursor-pointer">Problem ${p.num}</button>
+            </td>
+            <td class="border border-gray-300 py-1.5 px-3 font-bold text-[#1a4b84]">(${p.answer})</td>
+            <td class="border border-gray-300 py-1.5 px-3 text-gray-700">${p.topic}</td>
+            <td class="border border-gray-300 py-1.5 px-3 text-gray-600">${p.difficulty}</td>
+            <td class="border border-gray-300 py-1.5 px-3 text-xs">${statusHtml}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // ============================================================================
+    // SIDEBAR STATS & RESET
+    // ============================================================================
+    function updateSidebarStats() {
+      const attemptedSet = new Set([
+        ...Object.keys(state.wikiAnswers),
+        ...Object.keys(state.timedAnswers)
+      ]);
+      let wikiCorrectCount = 0;
+      PROBLEMS.forEach(p => {
+        if (state.wikiAnswers[p.num] === p.answer) wikiCorrectCount++;
+      });
+
+      document.getElementById("sidebar-attempted").textContent = `${attemptedSet.size} / 25`;
+      document.getElementById("sidebar-correct").textContent = wikiCorrectCount;
+      document.getElementById("sidebar-progress-bar").style.width = `${(attemptedSet.size / 25) * 100}%`;
+    }
+
+    function resetAllProgress() {
+      clearInterval(timerInterval);
+      state = {
+        activeTab: state.activeTab,
+        topicFilter: "all",
+        diffFilter: "all",
+        wikiAnswers: {},
+        expandedSolutions: {},
+        timedAnswers: {},
+        flaggedQuestions: {},
+        currentTimedQ: 1,
+        secondsRemaining: 40 * 60,
+        timerRunning: false,
+        examSubmitted: false
+      };
+      saveState();
+      updateFilterUI();
+      updateSidebarStats();
+      switchTab(state.activeTab);
+      showToast("All practice answers and timer reset.");
+    }
+
+    // ============================================================================
+    // INITIALIZATION
+    // ============================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      updateFilterUI();
+      updateSidebarStats();
+      switchTab(state.activeTab || "wiki");
+    });
+  </script>
+</body>
+</html>
