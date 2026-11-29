@@ -2,13 +2,13 @@ Hello this is my site
 
 # Tools
 
-Pdf translator: www.ycn-learning.cn/pdf-translate/
+Pdf translator: www.ycn-learning.cn/pdf-translate.html
 
 Sentence factory (newest, v1.3 Music Madness): www.ycn-learning.cn/sentence-factory/v1-3 (fun dutch learning tool!)
 
 # Other Projects
 
-www.ycn-learning.cn/present-pop/ (fun game!)
+www.ycn-learning.cn/present-pop.html (fun game!)
 
 # Old versions
 
