@@ -4,7 +4,7 @@ Hello this is my site
 
 Pdf translator (newest, v2): www.ycn-learning.cn/pdf-translate/v2.html
 
-Sentence factory (newest, v1.4 Variety Update): www.ycn-learning.cn/sentence-factory/v1-4 (fun dutch learning tool!)
+Sentence factory (newest, v1.5 Deco Update): www.ycn-learning.cn/sentence-factory/v1-5 (fun dutch learning tool!)
 
 # Other Projects
 
@@ -13,6 +13,8 @@ www.ycn-learning.cn/present-pop.html (fun game!)
 www.ycn-learning.cn/aops-2027-amc8.html (predicted by gemini)
 
 # Old versions
+
+Sentence factory v1.4 (Variety Update): www.ycn-learning.cn/sentence-factory/v1-4
 
 Sentence factory v1.3 (Music Madness): www.ycn-learning.cn/sentence-factory/v1-3
 
