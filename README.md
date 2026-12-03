@@ -14,6 +14,8 @@ www.ycn-learning.cn/aops-2027-amc8.html (predicted by gemini)
 
 www.ycn-learning.cn/rift-legends-v3.html (AI recreation of LoL for a relative's birthday)
 
+www.ycn-learning.cn/hexa-sort.html (fun game!)
+
 # Old versions
 
 Sentence factory v1.4 (Variety Update): www.ycn-learning.cn/sentence-factory/v1-4
