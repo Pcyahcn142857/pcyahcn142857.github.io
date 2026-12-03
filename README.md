@@ -12,6 +12,8 @@ www.ycn-learning.cn/present-pop.html (fun game!)
 
 www.ycn-learning.cn/aops-2027-amc8.html (predicted by gemini)
 
+www.ycn-learning.cn/rift-legends-v3.html (AI recreation of LoL for a relative's birthday)
+
 # Old versions
 
 Sentence factory v1.4 (Variety Update): www.ycn-learning.cn/sentence-factory/v1-4
@@ -27,3 +29,7 @@ Sentence factory v1.1 (Preset Update): www.ycn-learning.cn/sentence-factory/v1-1
 Sentence factory v1.0: www.ycn-learning.cn/sentence-factory/v1
 
 Pdf translator v1: www.ycn-learning.cn/pdf-translate/v1.html
+
+Rift Legends v2: www.ycn-learning.cn/rift-legends-v2.html
+
+Rift Legends v1: www.ycn-learning.cn/rift-legends-v1.html
