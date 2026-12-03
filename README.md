@@ -32,4 +32,4 @@ Pdf translator v1: www.ycn-learning.cn/pdf-translate/v1.html
 
 Rift Legends v2: www.ycn-learning.cn/rift-legends-v2.html
 
-Rift Legends v1: www.ycn-learning.cn/rift-legends-v1.html
+Rift Legends v1: www.ycn-learning.cn/rift-legends.html
