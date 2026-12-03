@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hexa Sort — Portals & Tactile Stack Puzzle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #181d31;
+            --bg-bottom: #0d101d;
+            --panel-bg: rgba(30, 41, 59, 0.78);
+            --text-main: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 25%, var(--bg-top) 0%, var(--bg-bottom) 100%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            touch-action: none;
+        }
+
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .btn-tactile {
+            position: relative;
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 8px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-tactile:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), 0 12px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-tactile:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4), 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-tactile:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            filter: grayscale(0.6);
+        }
+
+        .btn-active-tool {
+            background: #f43f5e !important;
+            border-color: #fda4af !important;
+            color: white !important;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #9f1239, 0 0 20px rgba(244, 63, 94, 0.6) !important;
+        }
+
+        .hud-pill {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+            65% { transform: scale(1.12) rotate(2deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .combo-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between relative">
+
+    <!-- Top Header HUD -->
+    <header class="w-full max-w-2xl mx-auto px-4 pt-3 sm:pt-5 z-10 pointer-events-none">
+        <div class="flex items-center justify-between gap-2 sm:gap-4">
+            <!-- Score & Best -->
+            <div class="hud-pill rounded-2xl px-3.5 py-2 sm:px-5 sm:py-2.5 flex items-center gap-4 pointer-events-auto">
+                <div>
+                    <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-400">Score</div>
+                    <div id="scoreDisplay" class="font-display text-xl sm:text-2xl font-bold text-white leading-none">0</div>
+                </div>
+                <div class="h-7 w-[1.5px] bg-slate-700 rounded-full"></div>
+                <div>
+                    <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1">
+                        <span>👑</span> Best
+                    </div>
+                    <div id="bestDisplay" class="font-display text-lg sm:text-xl font-bold text-slate-200 leading-none">0</div>
+                </div>
+            </div>
+
+            <!-- Level & Progress Bar -->
+            <div class="hud-pill rounded-2xl px-3.5 py-2 sm:px-5 sm:py-2.5 flex-1 max-w-[230px] sm:max-w-[270px] pointer-events-auto">
+                <div class="flex justify-between items-center mb-1.5">
+                    <span id="levelLabel" class="font-display text-xs sm:text-sm font-bold text-cyan-400">LEVEL 1</span>
+                    <span id="goalLabel" class="text-[11px] sm:text-xs font-bold text-slate-300">0 / 20</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-900/90 rounded-full overflow-hidden p-[1.5px]">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Audio & Restart Controls -->
+            <div class="flex items-center gap-2 pointer-events-auto">
+                <button id="muteBtn" aria-label="Toggle Sound" class="hud-pill btn-tactile w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-slate-200 hover:text-cyan-400">
+                    <svg id="iconSoundOn" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                    </svg>
+                    <svg id="iconSoundOff" class="w-5 h-5 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+                    </svg>
+                </button>
+                <button id="restartBtn" aria-label="Restart Game" class="hud-pill btn-tactile w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-slate-200 hover:text-rose-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Floating Status / Combo Banner -->
+        <div class="h-9 mt-2 flex items-center justify-center">
+            <div id="comboBadge" class="hidden px-4 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-display font-bold text-sm sm:text-base shadow-lg tracking-wide">
+                COMBO x2!
+            </div>
+            <div id="hammerHint" class="hidden px-4 py-1 rounded-full bg-rose-500 text-white font-bold text-xs sm:text-sm shadow-md animate-bounce">
+                🔨 Tap any stack on the board to smash it!
+            </div>
+        </div>
+    </header>
+
+    <!-- Fullscreen Interactive Game Canvas -->
+    <main class="absolute inset-0 w-full h-full z-0">
+        <canvas id="gameCanvas"></canvas>
+    </main>
+
+    <!-- Bottom-Right Power-Ups Bar -->
+    <footer class="w-full px-4 pb-3 sm:pb-5 z-10 pointer-events-none flex justify-end max-w-4xl mx-auto">
+        <div class="flex items-center gap-2.5 sm:gap-3 pointer-events-auto">
+            <!-- Hammer Power-Up -->
+            <button id="hammerBtn" class="hud-pill btn-tactile flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl font-bold text-slate-100 text-xs sm:text-sm">
+                <span class="text-base sm:text-lg">🔨</span>
+                <div class="text-left leading-tight">
+                    <div class="font-display font-bold">Smash</div>
+                    <div class="text-[10px] text-slate-400 font-semibold hidden sm:block">Clear stack</div>
+                </div>
+                <span id="hammerCount" class="ml-0.5 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 font-display font-bold text-xs flex items-center justify-center">2</span>
+            </button>
+
+            <!-- Reroll Power-Up -->
+            <button id="shuffleBtn" class="hud-pill btn-tactile flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl font-bold text-slate-100 text-xs sm:text-sm">
+                <span class="text-base sm:text-lg">🎲</span>
+                <div class="text-left leading-tight">
+                    <div class="font-display font-bold">Reroll</div>
+                    <div class="text-[10px] text-slate-400 font-semibold hidden sm:block">New trays</div>
+                </div>
+                <span id="shuffleCount" class="ml-0.5 w-6 h-6 rounded-full bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-400/30 font-display font-bold text-xs flex items-center justify-center">2</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Level Up Toast -->
+    <div id="levelUpBanner" class="fixed inset-x-0 top-24 flex justify-center pointer-events-none z-30 hidden">
+        <div class="bg-gradient-to-r from-cyan-500 via-indigo-600 to-fuchsia-600 text-white px-6 py-3 rounded-3xl shadow-2xl border border-white/30 text-center combo-pop">
+            <div class="text-xs font-extrabold uppercase tracking-widest text-cyan-100">Stage Cleared!</div>
+            <div id="levelUpText" class="font-display text-xl sm:text-2xl font-bold">Level 2 • +1 Smash & Reroll!</div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-md z-40 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 rounded-3xl max-w-sm w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-700/80 combo-pop">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center text-3xl">
+                ⬡
+            </div>
+            <h2 class="font-display text-3xl font-bold text-white mb-1">No More Moves!</h2>
+            <p class="text-sm text-slate-400 font-medium mb-6">All playable hex sockets are filled.</p>
+
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700">
+                    <div class="text-xs font-bold uppercase text-slate-400 mb-0.5">Final Score</div>
+                    <div id="finalScore" class="font-display text-2xl font-bold text-cyan-400">0</div>
+                </div>
+                <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700">
+                    <div class="text-xs font-bold uppercase text-amber-400 mb-0.5">Best Score</div>
+                    <div id="finalBest" class="font-display text-2xl font-bold text-amber-300">0</div>
+                </div>
+            </div>
+
+            <button id="playAgainBtn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 text-white font-display font-bold text-lg btn-tactile">
+                Play Again
+            </button>
+        </div>
+    </div>
+
+<script>
+/**
+ * ============================================================================
+ * HEXA SORT — PORTALS & TACTILE 2.5D PUZZLE ENGINE
+ * ============================================================================
+ */
+
+// ============================================================================
+// 1. PROCEDURAL WEB AUDIO MARIMBA & PORTAL SYNTHESIZER
+// ============================================================================
+class SoundEngine {
+    constructor() {
+        this.ctx = null;
+        this.muted = false;
+    }
+
+    init() {
+        try {
+            if (!this.ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) this.ctx = new AudioCtx();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+                this.ctx.resume();
+            }
+        } catch (e) {}
+    }
+
+    toggleMute() {
+        this.muted = !this.muted;
+        return this.muted;
+    }
+
+    playPickup() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(310, now);
+        osc.frequency.exponentialRampToValueAtTime(520, now + 0.08);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+    }
+
+    playPlace() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.exponentialRampToValueAtTime(105, now + 0.11);
+        gain.gain.setValueAtTime(0.20, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+    }
+
+    playFlip(stepIndex = 0, combo = 1, viaPortal = false) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+        const noteOffset = scale[Math.min(stepIndex + (combo - 1) * 2, scale.length - 1)];
+        const freq = (viaPortal ? 493.88 : 392) * Math.pow(2, noteOffset / 12);
+
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = viaPortal ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * (viaPortal ? 1.15 : 1.02), now + 0.14);
+
+        overtone.type = 'sine';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.13, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+        osc.connect(gain);
+        overtone.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 0.19);
+        overtone.stop(now + 0.19);
+    }
+
+    playClear(combo = 1) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const baseFreq = 523.25 * Math.pow(1.06, Math.min(combo - 1, 6));
+        const chord = [1, 1.25, 1.5, 2];
+
+        chord.forEach((mult, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            const t = now + idx * 0.04;
+            osc.frequency.setValueAtTime(baseFreq * mult, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.14, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.35);
+        });
+    }
+
+    playSmash() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(175, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+        gain.gain.setValueAtTime(0.20, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+    }
+
+    playLevelUp() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((f, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + i * 0.07;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.15, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.32);
+        });
+    }
+}
+
+// ============================================================================
+// 2. PALETTES & PORTAL THEMES
+// ============================================================================
+const TILE_PALETTE = [
+    { id: 'coral',     top: '#fb7185', light: '#ffe4e6', side: '#e11d48', dark: '#9f1239' },
+    { id: 'sky',       top: '#38bdf8', light: '#e0f2fe', side: '#0284c7', dark: '#075985' },
+    { id: 'emerald',   top: '#34d399', light: '#d1fae5', side: '#059669', dark: '#065f46' },
+    { id: 'amber',     top: '#fbbf24', light: '#fef3c7', side: '#d97706', dark: '#92400e' },
+    { id: 'violet',    top: '#c084fc', light: '#f3e8ff', side: '#7c3aed', dark: '#5b21b6' },
+    { id: 'tangerine', top: '#fb923c', light: '#ffedd5', side: '#ea580c', dark: '#9a3412' }
+];
+
+const PORTAL_THEMES = [
+    { id: 0, name: 'Cyan',    core: '#22d3ee', ring: '#a5f3fc', glow: 'rgba(34, 211, 238, 0.35)' },
+    { id: 1, name: 'Magenta', core: '#e879f9', ring: '#f5d0fe', glow: 'rgba(232, 121, 249, 0.35)' }
+];
+
+const HEX_DIRECTIONS = [
+    { q: 1, r: 0 }, { q: 1, r: -1 }, { q: 0, r: -1 },
+    { q: -1, r: 0 }, { q: -1, r: 1 }, { q: 0, r: 1 }
+];
+
+function hexKey(q, r) {
+    return `${q},${r}`;
+}
+
+function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+}
+
+function easeInOutQuad(t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+}
+
+// ============================================================================
+// 3. MAIN HEXA SORT GAME ENGINE
+// ============================================================================
+class HexaSortGame {
+    constructor() {
+        this.canvas = document.getElementById('gameCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.sound = new SoundEngine();
+
+        // 19-hex board (radius 2)
+        this.boardRadius = 2;
+        this.cells = new Map();
+
+        // 3 bottom spawn trays
+        this.trays = [null, null, null];
+
+        // Progression & Score
+        this.score = 0;
+        this.bestScore = parseInt(localStorage.getItem('hexaSort_bestScore') || '0', 10);
+        this.level = 1;
+        this.clearedInLevel = 0;
+        this.levelGoal = 20;
+        this.combo = 0;
+
+        // Power-ups
+        this.hammers = 2;
+        this.shuffles = 2;
+        this.hammerMode = false;
+
+        // Pointer & Dragging State (with activePointerId for reliable capture)
+        this.activePointerId = null;
+        this.draggingTrayIndex = -1;
+        this.dragPointer = { x: 0, y: 0 };
+        this.dragOffset = { x: 0, y: 0 };
+        this.hoveredCellKey = null;
+
+        // Animation & Visual FX
+        this.isResolving = false;
+        this.animTime = 0;
+        this.flyingTiles = [];
+        this.particles = [];
+        this.floatingTexts = [];
+        this.cellPulse = new Map();
+
+        // Compact 2.5D Geometry so tall stacks NEVER obscure empty sockets behind them
+        this.width = 0;
+        this.height = 0;
+        this.dpr = 1;
+        this.hexRadius = 40;
+        this.isoSquash = 0.80;   // Balanced perspective tilt
+        this.tileHeight = 5.0;    // Compact tile thickness
+        this.boardCenter = { x: 0, y: 0 };
+        this.trayCenters = [
+            { x: 0, y: 0 },
+            { x: 0, y: 0 },
+            { x: 0, y: 0 }
+        ];
+
+        this.initBoard();
+        this.spawnNewTrays();
+        this.bindEvents();
+        this.resize();
+        this.updateHUD();
+
+        this.lastTime = performance.now();
+        requestAnimationFrame((t) => this.loop(t));
+    }
+
+    // Initialize 19-hex board, place linked portal pairs, and seed 2 starter stacks
+    initBoard() {
+        this.cells.clear();
+        for (let q = -this.boardRadius; q <= this.boardRadius; q++) {
+            const r1 = Math.max(-this.boardRadius, -q - this.boardRadius);
+            const r2 = Math.min(this.boardRadius, -q + this.boardRadius);
+            for (let r = r1; r <= r2; r++) {
+                this.cells.set(hexKey(q, r), {
+                    q,
+                    r,
+                    stack: [],
+                    portalId: null // null = normal cell, 0 = Cyan portal, 1 = Magenta portal
+                });
+            }
+        }
+
+        // Embed 1 pair of Cyan Portals on Level 1, and 2 pairs (Cyan & Magenta) on Level 2+
+        const pairCount = this.level >= 2 ? 2 : 1;
+        const allCells = Array.from(this.cells.values()).filter(c => !(c.q === 0 && c.r === 0));
+        const usedPortalCells = new Set();
+
+        for (let pid = 0; pid < pairCount; pid++) {
+            let bestPair = null;
+            let bestDist = -1;
+
+            for (let attempt = 0; attempt < 60; attempt++) {
+                const a = allCells[Math.floor(Math.random() * allCells.length)];
+                const b = allCells[Math.floor(Math.random() * allCells.length)];
+                if (a === b || usedPortalCells.has(a) || usedPortalCells.has(b)) continue;
+
+                // Ensure portals aren't directly adjacent so warping feels meaningful
+                const hexDist = (Math.abs(a.q - b.q) + Math.abs(a.q + a.r - b.q - b.r) + Math.abs(a.r - b.r)) / 2;
+                if (hexDist >= 2 && hexDist > bestDist) {
+                    bestDist = hexDist;
+                    bestPair = [a, b];
+                }
+            }
+
+            if (bestPair) {
+                bestPair[0].portalId = pid;
+                bestPair[1].portalId = pid;
+                usedPortalCells.add(bestPair[0]);
+                usedPortalCells.add(bestPair[1]);
+            }
+        }
+
+        // Seed 2 starter stacks on non-portal cells
+        const playableCells = Array.from(this.cells.values()).filter(c => c.portalId === null);
+        for (let i = 0; i < 2 && playableCells.length > 0; i++) {
+            const idx = Math.floor(Math.random() * playableCells.length);
+            const cell = playableCells.splice(idx, 1)[0];
+            cell.stack = this.generateStack(3, 4);
+        }
+    }
+
+    getActiveColorCount() {
+        if (this.level === 1) return 4;
+        if (this.level <= 3) return 5;
+        return TILE_PALETTE.length;
+    }
+
+    generateStack(minTiles = 3, maxTiles = 6) {
+        const activeColors = this.getActiveColorCount();
+        const totalTiles = minTiles + Math.floor(Math.random() * (maxTiles - minTiles + 1));
+        const numGroups = Math.min(totalTiles, 1 + Math.floor(Math.random() * 3));
+
+        const pool = Array.from({ length: activeColors }, (_, i) => i);
+        for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const chosenColors = pool.slice(0, numGroups);
+
+        const sizes = new Array(numGroups).fill(1);
+        let remaining = totalTiles - numGroups;
+        while (remaining > 0) {
+            sizes[Math.floor(Math.random() * numGroups)]++;
+            remaining--;
+        }
+
+        const stack = [];
+        for (let g = 0; g < numGroups; g++) {
+            for (let k = 0; k < sizes[g]; k++) {
+                stack.push(chosenColors[g]);
+            }
+        }
+        return stack;
+    }
+
+    spawnNewTrays() {
+        for (let i = 0; i < 3; i++) {
+            this.trays[i] = {
+                stack: this.generateStack(3, 6),
+                scale: 0.01
+            };
+        }
+    }
+
+    // Point-topped / flat-topped axial projection with 0.80 squash
+    axialToScreen(q, r) {
+        const x = this.boardCenter.x + this.hexRadius * Math.sqrt(3) * (q + r / 2);
+        const y = this.boardCenter.y + this.hexRadius * 1.5 * r * this.isoSquash;
+        return { x, y };
+    }
+
+    // Generous snap detection accounting for vertical squash
+    screenToBoardCell(px, py) {
+        let bestCell = null;
+        let bestDist = this.hexRadius * 1.12;
+
+        for (const cell of this.cells.values()) {
+            const pos = this.axialToScreen(cell.q, cell.r);
+            const dx = px - pos.x;
+            const dy = (py - pos.y) / this.isoSquash;
+            const dist = Math.hypot(dx, dy);
+            if (dist < bestDist) {
+                bestDist = dist;
+                bestCell = cell;
+            }
+        }
+        return bestCell;
+    }
+
+    // Direct 6-way hex neighbors
+    getDirectNeighbors(cell) {
+        const neighbors = [];
+        for (const dir of HEX_DIRECTIONS) {
+            const n = this.cells.get(hexKey(cell.q + dir.q, cell.r + dir.r));
+            if (n) neighbors.push(n);
+        }
+        return neighbors;
+    }
+
+    /**
+     * PORTAL ADJACENCY RULE:
+     * When a stack neighbors a portal tile, it also treats every valid playable
+     * neighbor of the linked destination portal as its own neighbor!
+     * Returns array of: { cell, viaPortal: null | { entry, exit } }
+     */
+    getEffectiveNeighbors(cell) {
+        const resultMap = new Map();
+
+        for (const dirNeighbor of this.getDirectNeighbors(cell)) {
+            if (dirNeighbor.portalId === null) {
+                resultMap.set(hexKey(dirNeighbor.q, dirNeighbor.r), {
+                    cell: dirNeighbor,
+                    viaPortal: null
+                });
+            } else {
+                // Find the linked partner portal tile on the board
+                const linkedPortal = Array.from(this.cells.values()).find(
+                    c => c.portalId === dirNeighbor.portalId && c !== dirNeighbor
+                );
+                if (linkedPortal) {
+                    for (const farNeighbor of this.getDirectNeighbors(linkedPortal)) {
+                        if (farNeighbor === cell || farNeighbor.portalId !== null) continue;
+                        const k = hexKey(farNeighbor.q, farNeighbor.r);
+                        if (!resultMap.has(k)) {
+                            resultMap.set(k, {
+                                cell: farNeighbor,
+                                viaPortal: { entry: dirNeighbor, exit: linkedPortal }
+                            });
+                        }
+                    }
+                }
+            }
+        }
+
+        return Array.from(resultMap.values());
+    }
+
+    // ========================================================================
+    // RESPONSIVE LAYOUT & RESIZE HANDLING
+    // ========================================================================
+    resize() {
+        this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.width = window.innerWidth;
+        this.height = window.innerHeight;
+
+        this.canvas.width = Math.floor(this.width * this.dpr);
+        this.canvas.height = Math.floor(this.height * this.dpr);
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+
+        const isMobile = this.width < 640;
+        const topSafe = isMobile ? 105 : 115;
+        const bottomSafe = isMobile ? 68 : 78;
+        const trayAreaHeight = isMobile ? 128 : 146;
+
+        const boardAreaTop = topSafe;
+        const boardAreaBottom = this.height - bottomSafe - trayAreaHeight;
+        const boardAreaHeight = Math.max(210, boardAreaBottom - boardAreaTop);
+
+        const maxRadiusByWidth = (this.width * 0.90) / (Math.sqrt(3) * 5.2);
+        const maxRadiusByHeight = (boardAreaHeight * 0.88) / (1.5 * 5.0 * this.isoSquash);
+        this.hexRadius = Math.max(28, Math.min(48, Math.min(maxRadiusByWidth, maxRadiusByHeight)));
+        this.tileHeight = Math.max(4.5, Math.min(5.6, this.hexRadius * 0.13));
+
+        this.boardCenter = {
+            x: this.width / 2,
+            y: boardAreaTop + boardAreaHeight * 0.50
+        };
+
+        const trayY = this.height - bottomSafe - trayAreaHeight * 0.42;
+        const traySpread = Math.min(this.width * 0.29, 140);
+        this.trayCenters = [
+            { x: this.width / 2 - traySpread, y: trayY },
+            { x: this.width / 2, y: trayY },
+            { x: this.width / 2 + traySpread, y: trayY }
+        ];
+    }
+
+    // ========================================================================
+    // RELIABLE POINTER CAPTURE INPUT HANDLING (MOUSE & TOUCH)
+    // ========================================================================
+    bindEvents() {
+        window.addEventListener('resize', () => this.resize());
+
+        const getCanvasCoords = (e) => {
+            const rect = this.canvas.getBoundingClientRect();
+            return {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+        };
+
+        const onPointerDown = (e) => {
+            if (this.isResolving) return;
+            if (this.activePointerId !== null) return;
+
+            this.sound.init();
+            const { x: px, y: py } = getCanvasCoords(e);
+
+            // Hammer power-up mode: smash any occupied non-portal stack
+            if (this.hammerMode) {
+                const cell = this.screenToBoardCell(px, py);
+                if (cell && cell.portalId === null && cell.stack.length > 0) {
+                    this.useHammerOnCell(cell);
+                } else {
+                    this.setHammerMode(false);
+                }
+                return;
+            }
+
+            // Generous hitbox for picking up any of the 3 bottom stacks
+            const grabRadius = this.hexRadius * 1.55;
+            for (let i = 0; i < 3; i++) {
+                const tray = this.trays[i];
+                if (!tray) continue;
+                const center = this.trayCenters[i];
+                const dist = Math.hypot(px - center.x, py - (center.y - 12));
+                if (dist <= grabRadius) {
+                    this.activePointerId = e.pointerId;
+                    try {
+                        this.canvas.setPointerCapture(e.pointerId);
+                    } catch (err) {}
+
+                    this.draggingTrayIndex = i;
+                    this.dragPointer = { x: px, y: py };
+                    const liftOffset = e.pointerType === 'touch' ? -52 : -22;
+                    this.dragOffset = { x: 0, y: liftOffset };
+                    this.sound.playPickup();
+                    this.updateHoverTarget();
+                    break;
+                }
+            }
+        };
+
+        const onPointerMove = (e) => {
+            const { x: px, y: py } = getCanvasCoords(e);
+
+            if (this.hammerMode) {
+                const cell = this.screenToBoardCell(px, py);
+                this.hoveredCellKey = (cell && cell.portalId === null && cell.stack.length > 0)
+                    ? hexKey(cell.q, cell.r)
+                    : null;
+                return;
+            }
+
+            if (this.draggingTrayIndex !== -1 && e.pointerId === this.activePointerId) {
+                this.dragPointer = { x: px, y: py };
+                this.updateHoverTarget();
+            }
+        };
+
+        const finishDrag = (e) => {
+            if (this.activePointerId !== null && e.pointerId !== this.activePointerId) return;
+
+            if (this.activePointerId !== null) {
+                try {
+                    if (this.canvas.hasPointerCapture(this.activePointerId)) {
+                        this.canvas.releasePointerCapture(this.activePointerId);
+                    }
+                } catch (err) {}
+                this.activePointerId = null;
+            }
+
+            if (this.draggingTrayIndex === -1) return;
+
+            const trayIdx = this.draggingTrayIndex;
+            const tray = this.trays[trayIdx];
+            const targetKey = this.hoveredCellKey;
+
+            this.draggingTrayIndex = -1;
+            this.hoveredCellKey = null;
+
+            if (tray && targetKey) {
+                const cell = this.cells.get(targetKey);
+                if (cell && cell.portalId === null && cell.stack.length === 0) {
+                    this.placeTrayOnCell(trayIdx, cell);
+                }
+            }
+        };
+
+        this.canvas.addEventListener('pointerdown', onPointerDown);
+        this.canvas.addEventListener('pointermove', onPointerMove);
+        this.canvas.addEventListener('pointerup', finishDrag);
+        this.canvas.addEventListener('pointercancel', finishDrag);
+
+        // HUD & Power-up buttons
+        document.getElementById('muteBtn').addEventListener('click', () => {
+            const muted = this.sound.toggleMute();
+            document.getElementById('iconSoundOn').classList.toggle('hidden', muted);
+            document.getElementById('iconSoundOff').classList.toggle('hidden', !muted);
+        });
+
+        document.getElementById('restartBtn').addEventListener('click', () => this.resetGame());
+        document.getElementById('playAgainBtn').addEventListener('click', () => this.resetGame());
+
+        document.getElementById('hammerBtn').addEventListener('click', () => {
+            if (this.isResolving || this.hammers <= 0) return;
+            const hasStacks = Array.from(this.cells.values()).some(c => c.portalId === null && c.stack.length > 0);
+            if (!hasStacks) return;
+            this.setHammerMode(!this.hammerMode);
+        });
+
+        document.getElementById('shuffleBtn').addEventListener('click', () => {
+            if (this.isResolving || this.shuffles <= 0) return;
+            this.setHammerMode(false);
+            this.shuffles--;
+            this.sound.playPickup();
+            for (let i = 0; i < 3; i++) {
+                if (this.trays[i]) {
+                    this.trays[i] = { stack: this.generateStack(3, 6), scale: 0.01 };
+                }
+            }
+            this.updateHUD();
+        });
+    }
+
+    updateHoverTarget() {
+        if (this.draggingTrayIndex === -1) {
+            this.hoveredCellKey = null;
+            return;
+        }
+        const targetX = this.dragPointer.x + this.dragOffset.x;
+        const targetY = this.dragPointer.y + this.dragOffset.y;
+        const cell = this.screenToBoardCell(targetX, targetY);
+        if (cell && cell.portalId === null && cell.stack.length === 0) {
+            this.hoveredCellKey = hexKey(cell.q, cell.r);
+        } else {
+            this.hoveredCellKey = null;
+        }
+    }
+
+    setHammerMode(active) {
+        this.hammerMode = active;
+        this.hoveredCellKey = null;
+        const btn = document.getElementById('hammerBtn');
+        const hint = document.getElementById('hammerHint');
+        if (active) {
+            btn.classList.add('btn-active-tool');
+            hint.classList.remove('hidden');
+        } else {
+            btn.classList.remove('btn-active-tool');
+            hint.classList.add('hidden');
+        }
+    }
+
+    useHammerOnCell(cell) {
+        this.setHammerMode(false);
+        this.hammers--;
+        this.sound.playSmash();
+
+        const pos = this.axialToScreen(cell.q, cell.r);
+        cell.stack.forEach((colorIdx, idx) => {
+            this.spawnBurstParticles(pos.x, pos.y - idx * this.tileHeight, TILE_PALETTE[colorIdx].top, 5);
+        });
+        cell.stack = [];
+        this.triggerCellPulse(hexKey(cell.q, cell.r));
+        this.updateHUD();
+    }
+
+    // ========================================================================
+    // CORE MERGING (WITH PORTAL WARPS) & 10+ CLEAR RESOLUTION
+    // ========================================================================
+    async placeTrayOnCell(trayIdx, targetCell) {
+        const tray = this.trays[trayIdx];
+        if (!tray) return;
+
+        targetCell.stack = [...tray.stack];
+        this.trays[trayIdx] = null;
+        this.sound.playPlace();
+        this.triggerCellPulse(hexKey(targetCell.q, targetCell.r));
+
+        if (this.trays.every(t => t === null)) {
+            this.spawnNewTrays();
+        }
+
+        this.isResolving = true;
+        this.combo = 0;
+        await this.resolveBoardChains([targetCell]);
+        this.isResolving = false;
+
+        setTimeout(() => {
+            if (!this.isResolving) {
+                document.getElementById('comboBadge').classList.add('hidden');
+            }
+        }, 950);
+
+        this.checkGameOver();
+    }
+
+    topColor(cell) {
+        if (!cell || cell.portalId !== null || cell.stack.length === 0) return null;
+        return cell.stack[cell.stack.length - 1];
+    }
+
+    topRunLength(cell) {
+        if (!cell || cell.portalId !== null || cell.stack.length === 0) return 0;
+        const color = this.topColor(cell);
+        let count = 0;
+        for (let i = cell.stack.length - 1; i >= 0; i--) {
+            if (cell.stack[i] === color) count++;
+            else break;
+        }
+        return count;
+    }
+
+    async resolveBoardChains(priorityCells = []) {
+        let priorityQueue = [...priorityCells];
+        let changed = true;
+
+        while (changed) {
+            changed = false;
+
+            const orderedCells = [];
+            const seen = new Set();
+            for (const c of priorityQueue) {
+                const k = hexKey(c.q, c.r);
+                if (!seen.has(k) && c.portalId === null && c.stack.length > 0) {
+                    seen.add(k);
+                    orderedCells.push(c);
+                }
+            }
+            for (const c of this.cells.values()) {
+                const k = hexKey(c.q, c.r);
+                if (!seen.has(k) && c.portalId === null && c.stack.length > 0) {
+                    seen.add(k);
+                    orderedCells.push(c);
+                }
+            }
+            priorityQueue = [];
+
+            // Step A: Find a valid direct or portal-linked neighbor merge pair
+            let mergeAction = null;
+            for (const cell of orderedCells) {
+                const color = this.topColor(cell);
+                if (color === null) continue;
+
+                const effectiveNeighbors = this.getEffectiveNeighbors(cell).filter(
+                    n => n.cell.stack.length > 0 && this.topColor(n.cell) === color
+                );
+
+                if (effectiveNeighbors.length > 0) {
+                    effectiveNeighbors.sort((a, b) => {
+                        const aPure = this.topRunLength(a.cell) === a.cell.stack.length ? 1 : 0;
+                        const bPure = this.topRunLength(b.cell) === b.cell.stack.length ? 1 : 0;
+                        if (bPure !== aPure) return bPure - aPure;
+                        return this.topRunLength(b.cell) - this.topRunLength(a.cell);
+                    });
+
+                    const partnerInfo = effectiveNeighbors[0];
+                    const partner = partnerInfo.cell;
+
+                    const cellPure = this.topRunLength(cell) === cell.stack.length;
+                    const partnerPure = this.topRunLength(partner) === partner.stack.length;
+
+                    if (cellPure && !partnerPure) {
+                        // Flip portal direction when donor/receiver swap
+                        const reversedPortal = partnerInfo.viaPortal
+                            ? { entry: partnerInfo.viaPortal.exit, exit: partnerInfo.viaPortal.entry }
+                            : null;
+                        mergeAction = { donor: partner, receiver: cell, color, viaPortal: reversedPortal };
+                    } else {
+                        mergeAction = { donor: cell, receiver: partner, color, viaPortal: partnerInfo.viaPortal };
+                    }
+                    break;
+                }
+            }
+
+            if (mergeAction) {
+                changed = true;
+                await this.animateTileTransfer(
+                    mergeAction.donor,
+                    mergeAction.receiver,
+                    mergeAction.color,
+                    mergeAction.viaPortal
+                );
+                priorityQueue.push(mergeAction.receiver, mergeAction.donor);
+
+                const cleared = await this.checkAndClearStacks([mergeAction.receiver]);
+                if (cleared) {
+                    priorityQueue.push(mergeAction.receiver);
+                }
+                continue;
+            }
+
+            // Step B: Sweep entire board for any stack with >= 10 consecutive top tiles
+            const anyCleared = await this.checkAndClearStacks(orderedCells);
+            if (anyCleared) {
+                changed = true;
+                priorityQueue.push(...orderedCells);
+            }
+        }
+    }
+
+    async animateTileTransfer(donor, receiver, colorIdx, viaPortal = null) {
+        const countToMove = this.topRunLength(donor);
+        if (countToMove <= 0) return;
+
+        const fromBase = this.axialToScreen(donor.q, donor.r);
+        const toBase = this.axialToScreen(receiver.q, receiver.r);
+
+        // Emit portal swirl particles when tiles warp through a portal
+        if (viaPortal) {
+            const pEntry = this.axialToScreen(viaPortal.entry.q, viaPortal.entry.r);
+            const pExit = this.axialToScreen(viaPortal.exit.q, viaPortal.exit.r);
+            const portalColor = PORTAL_THEMES[viaPortal.entry.portalId].core;
+            this.spawnBurstParticles(pEntry.x, pEntry.y, portalColor, 8);
+            this.spawnBurstParticles(pExit.x, pExit.y, portalColor, 8);
+        }
+
+        const staggerDelay = Math.max(40, 72 - countToMove * 4);
+        const flightDuration = viaPortal ? 270 : 210;
+
+        const promises = [];
+        for (let i = 0; i < countToMove; i++) {
+            const p = new Promise((resolve) => {
+                setTimeout(() => {
+                    if (donor.stack.length === 0 || this.topColor(donor) !== colorIdx) {
+                        resolve();
+                        return;
+                    }
+                    const donorIndex = donor.stack.length - 1;
+                    donor.stack.pop();
+
+                    const startY = fromBase.y - donorIndex * this.tileHeight;
+                    const destIndex = receiver.stack.length + i;
+                    const endY = toBase.y - destIndex * this.tileHeight;
+
+                    this.sound.playFlip(i, Math.max(1, this.combo), Boolean(viaPortal));
+
+                    this.flyingTiles.push({
+                        colorIdx,
+                        startX: fromBase.x,
+                        startY,
+                        endX: toBase.x,
+                        endY,
+                        viaPortal,
+                        arcHeight: Math.max(32, Math.hypot(toBase.x - fromBase.x, endY - startY) * 0.35),
+                        elapsed: 0,
+                        duration: flightDuration,
+                        onComplete: () => {
+                            receiver.stack.push(colorIdx);
+                            this.triggerCellPulse(hexKey(receiver.q, receiver.r));
+                            resolve();
+                        }
+                    });
+                }, i * staggerDelay);
+            });
+            promises.push(p);
+        }
+
+        await Promise.all(promises);
+        await this.sleep(50);
+    }
+
+    async checkAndClearStacks(cellsToCheck) {
+        let clearedAny = false;
+
+        for (const cell of cellsToCheck) {
+            if (cell.portalId !== null) continue;
+            const runLen = this.topRunLength(cell);
+            if (runLen >= 10) {
+                clearedAny = true;
+                this.combo++;
+                const colorIdx = this.topColor(cell);
+                const palette = TILE_PALETTE[colorIdx];
+                const pos = this.axialToScreen(cell.q, cell.r);
+
+                for (let i = 0; i < runLen; i++) {
+                    const topIdx = cell.stack.length - 1;
+                    cell.stack.pop();
+                    const tileY = pos.y - topIdx * this.tileHeight;
+                    this.spawnBurstParticles(pos.x, tileY, palette.top, 6);
+                    if (i % 2 === 0) {
+                        this.sound.playClear(this.combo);
+                    }
+                    await this.sleep(24);
+                }
+
+                this.triggerCellPulse(hexKey(cell.q, cell.r));
+
+                const pointsEarned = runLen * 10 * this.combo;
+                this.clearedInLevel += runLen;
+                this.addScore(pointsEarned);
+
+                const label = this.combo > 1 ? `+${pointsEarned} (x${this.combo}!)` : `+${pointsEarned}`;
+                this.floatingTexts.push({
+                    x: pos.x,
+                    y: pos.y - 30,
+                    text: label,
+                    color: palette.top,
+                    elapsed: 0,
+                    duration: 1050
+                });
+
+                if (this.combo > 1) {
+                    const badge = document.getElementById('comboBadge');
+                    badge.textContent = `🔥 COMBO x${this.combo}!`;
+                    badge.classList.remove('hidden');
+                    badge.classList.remove('combo-pop');
+                    void badge.offsetWidth;
+                    badge.classList.add('combo-pop');
+                }
+
+                await this.sleep(80);
+            }
+        }
+
+        return clearedAny;
+    }
+
+    addScore(pts) {
+        this.score += pts;
+        if (this.score > this.bestScore) {
+            this.bestScore = this.score;
+            localStorage.setItem('hexaSort_bestScore', String(this.bestScore));
+        }
+
+        while (this.clearedInLevel >= this.levelGoal) {
+            this.clearedInLevel -= this.levelGoal;
+            this.level++;
+            this.levelGoal = 20 + (this.level - 1) * 10;
+            this.hammers++;
+            this.shuffles++;
+            this.showLevelUpBanner();
+        }
+
+        this.updateHUD();
+    }
+
+    showLevelUpBanner() {
+        this.sound.playLevelUp();
+        const banner = document.getElementById('levelUpBanner');
+        const text = document.getElementById('levelUpText');
+        text.textContent = `Level ${this.level} • +1 Smash & Reroll!`;
+        banner.classList.remove('hidden');
+        setTimeout(() => {
+            banner.classList.add('hidden');
+        }, 2200);
+    }
+
+    updateHUD() {
+        document.getElementById('scoreDisplay').textContent = this.score.toLocaleString();
+        document.getElementById('bestDisplay').textContent = this.bestScore.toLocaleString();
+        document.getElementById('levelLabel').textContent = `LEVEL ${this.level}`;
+
+        const pct = Math.min(100, Math.round((this.clearedInLevel / this.levelGoal) * 100));
+        document.getElementById('goalLabel').textContent = `${this.clearedInLevel} / ${this.levelGoal}`;
+        document.getElementById('progressBar').style.width = `${pct}%`;
+
+        const hammerBtn = document.getElementById('hammerBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        document.getElementById('hammerCount').textContent = this.hammers;
+        document.getElementById('shuffleCount').textContent = this.shuffles;
+        hammerBtn.disabled = this.hammers <= 0;
+        shuffleBtn.disabled = this.shuffles <= 0;
+    }
+
+    checkGameOver() {
+        const hasEmptyPlayable = Array.from(this.cells.values()).some(
+            c => c.portalId === null && c.stack.length === 0
+        );
+        if (!hasEmptyPlayable && this.hammers <= 0) {
+            document.getElementById('finalScore').textContent = this.score.toLocaleString();
+            document.getElementById('finalBest').textContent = this.bestScore.toLocaleString();
+            document.getElementById('gameOverModal').classList.remove('hidden');
+        }
+    }
+
+    resetGame() {
+        document.getElementById('gameOverModal').classList.add('hidden');
+        this.setHammerMode(false);
+        this.score = 0;
+        this.level = 1;
+        this.clearedInLevel = 0;
+        this.levelGoal = 20;
+        this.combo = 0;
+        this.hammers = 2;
+        this.shuffles = 2;
+        this.flyingTiles = [];
+        this.particles = [];
+        this.floatingTexts = [];
+        this.initBoard();
+        this.spawnNewTrays();
+        this.updateHUD();
+    }
+
+    triggerCellPulse(key) {
+        this.cellPulse.set(key, 1.0);
+    }
+
+    spawnBurstParticles(x, y, color, count = 8) {
+        for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+            const speed = 65 + Math.random() * 130;
+            this.particles.push({
+                x,
+                y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 55,
+                size: 3.5 + Math.random() * 4,
+                color,
+                rotation: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 10,
+                elapsed: 0,
+                duration: 460 + Math.random() * 200
+            });
+        }
+    }
+
+    sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    // ========================================================================
+    // 4. 60FPS UPDATE & 2.5D RENDERER (CLEAR SOCKETS + PORTAL VORTICES)
+    // ========================================================================
+    loop(now) {
+        const dt = Math.min(50, now - this.lastTime);
+        this.lastTime = now;
+        this.animTime += dt / 1000;
+
+        this.update(dt);
+        this.render();
+
+        requestAnimationFrame((t) => this.loop(t));
+    }
+
+    update(dt) {
+        for (const tray of this.trays) {
+            if (tray && tray.scale < 1) {
+                tray.scale = Math.min(1, tray.scale + dt * 0.007);
+            }
+        }
+
+        for (const [key, val] of this.cellPulse.entries()) {
+            const next = val - dt * 0.0045;
+            if (next <= 0) this.cellPulse.delete(key);
+            else this.cellPulse.set(key, next);
+        }
+
+        for (let i = this.flyingTiles.length - 1; i >= 0; i--) {
+            const ft = this.flyingTiles[i];
+            ft.elapsed += dt;
+            if (ft.elapsed >= ft.duration) {
+                this.flyingTiles.splice(i, 1);
+                ft.onComplete();
+            }
+        }
+
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.elapsed += dt;
+            if (p.elapsed >= p.duration) {
+                this.particles.splice(i, 1);
+            } else {
+                const sec = dt / 1000;
+                p.x += p.vx * sec;
+                p.y += p.vy * sec;
+                p.vy += 360 * sec;
+                p.rotation += p.vRot * sec;
+            }
+        }
+
+        for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
+            const txt = this.floatingTexts[i];
+            txt.elapsed += dt;
+            if (txt.elapsed >= txt.duration) {
+                this.floatingTexts.splice(i, 1);
+            } else {
+                txt.y -= (dt / 1000) * 40;
+            }
+        }
+    }
+
+    render() {
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.width, this.height);
+
+        // Sort back-to-front by screen Y
+        const sortedCells = Array.from(this.cells.values()).sort((a, b) => a.r - b.r || a.q - b.q);
+
+        // Determine active portals & portal-linked cells when hovering an empty cell
+        const activePortalIds = new Set();
+        const portalLinkedKeys = new Set();
+
+        if (this.draggingTrayIndex !== -1 && this.hoveredCellKey) {
+            const hoverCell = this.cells.get(this.hoveredCellKey);
+            if (hoverCell && hoverCell.portalId === null) {
+                for (const dirN of this.getDirectNeighbors(hoverCell)) {
+                    if (dirN.portalId !== null) {
+                        activePortalIds.add(dirN.portalId);
+                        const linkedPortal = Array.from(this.cells.values()).find(
+                            c => c.portalId === dirN.portalId && c !== dirN
+                        );
+                        if (linkedPortal) {
+                            for (const farN of this.getDirectNeighbors(linkedPortal)) {
+                                if (farN !== hoverCell && farN.portalId === null) {
+                                    portalLinkedKeys.add(hexKey(farN.q, farN.r));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // 1. Render ALL empty sockets and portal tiles first so spaces are crisp & unmistakable
+        for (const cell of sortedCells) {
+            const key = hexKey(cell.q, cell.r);
+            if (cell.portalId !== null) {
+                this.drawPortalTile(ctx, cell, activePortalIds.has(cell.portalId));
+            } else {
+                const isHovered = this.hoveredCellKey === key && !this.hammerMode;
+                const isPortalLinked = portalLinkedKeys.has(key);
+                this.drawEmptySocket(ctx, cell, isHovered, isPortalLinked);
+            }
+        }
+
+        // 2. Render glowing animated energy tethers between active linked portals
+        for (const pid of activePortalIds) {
+            const pair = Array.from(this.cells.values()).filter(c => c.portalId === pid);
+            if (pair.length === 2) {
+                const p1 = this.axialToScreen(pair[0].q, pair[0].r);
+                const p2 = this.axialToScreen(pair[1].q, pair[1].r);
+                const theme = PORTAL_THEMES[pid % PORTAL_THEMES.length];
+
+                ctx.save();
+                ctx.strokeStyle = theme.core;
+                ctx.shadowColor = theme.core;
+                ctx.shadowBlur = 12;
+                ctx.lineWidth = 3;
+                ctx.setLineDash([7, 7]);
+                ctx.lineDashOffset = -this.animTime * 42;
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                const midX = (p1.x + p2.x) / 2;
+                const midY = Math.min(p1.y, p2.y) - 48;
+                ctx.quadraticCurveTo(midX, midY, p2.x, p2.y);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        // 3. Ghost landing preview on hovered empty socket
+        if (this.draggingTrayIndex !== -1 && this.hoveredCellKey && this.trays[this.draggingTrayIndex]) {
+            const hoverCell = this.cells.get(this.hoveredCellKey);
+            if (hoverCell) {
+                const pos = this.axialToScreen(hoverCell.q, hoverCell.r);
+                this.drawTileStack(ctx, pos.x, pos.y, this.trays[this.draggingTrayIndex].stack, 1.0, 0.45);
+            }
+        }
+
+        // 4. Render occupied stacks on board (slightly translucent when dragging so sockets behind stay visible)
+        const stackAlpha = this.draggingTrayIndex !== -1 ? 0.84 : 1.0;
+        for (const cell of sortedCells) {
+            if (cell.portalId !== null || cell.stack.length === 0) continue;
+            const pos = this.axialToScreen(cell.q, cell.r);
+            const key = hexKey(cell.q, cell.r);
+            const pulse = this.cellPulse.get(key) || 0;
+            const scale = 1 + Math.sin(pulse * Math.PI) * 0.08;
+            const isSmashTarget = this.hammerMode && this.hoveredCellKey === key;
+
+            this.drawTileStack(ctx, pos.x, pos.y, cell.stack, scale, stackAlpha, isSmashTarget);
+        }
+
+        // 5. Render mid-air flying / portal-warping tiles
+        for (const ft of this.flyingTiles) {
+            const t = easeInOutQuad(Math.min(1, ft.elapsed / ft.duration));
+            let x, y, scaleMod = 1.0;
+
+            if (ft.viaPortal) {
+                // Shrink into entry portal during first half, emerge from exit portal during second half
+                const pEntry = this.axialToScreen(ft.viaPortal.entry.q, ft.viaPortal.entry.r);
+                const pExit = this.axialToScreen(ft.viaPortal.exit.q, ft.viaPortal.exit.r);
+                if (t < 0.5) {
+                    const lt = t * 2;
+                    x = ft.startX + (pEntry.x - ft.startX) * lt;
+                    y = ft.startY + (pEntry.y - ft.startY) * lt - Math.sin(lt * Math.PI) * 22;
+                    scaleMod = Math.max(0.25, 1 - lt * 0.72);
+                } else {
+                    const lt = (t - 0.5) * 2;
+                    x = pExit.x + (ft.endX - pExit.x) * lt;
+                    y = pExit.y + (ft.endY - pExit.y) * lt - Math.sin(lt * Math.PI) * 22;
+                    scaleMod = Math.max(0.25, 0.28 + lt * 0.72);
+                }
+            } else {
+                x = ft.startX + (ft.endX - ft.startX) * t;
+                const linearY = ft.startY + (ft.endY - ft.startY) * t;
+                y = linearY - Math.sin(t * Math.PI) * ft.arcHeight;
+            }
+
+            this.drawSingleHexTile(
+                ctx,
+                x,
+                y,
+                this.hexRadius * 0.88 * scaleMod,
+                this.tileHeight * scaleMod,
+                TILE_PALETTE[ft.colorIdx],
+                1.0
+            );
+        }
+
+        // 6. Render bottom 3 spawn trays
+        this.drawSpawnTrays(ctx);
+
+        // 7. Render actively dragged stack under pointer
+        if (this.draggingTrayIndex !== -1 && this.trays[this.draggingTrayIndex]) {
+            const tray = this.trays[this.draggingTrayIndex];
+            const x = this.dragPointer.x + this.dragOffset.x;
+            const y = this.dragPointer.y + this.dragOffset.y;
+            this.drawTileStack(ctx, x, y, tray.stack, 1.04, 0.96, false, true);
+        }
+
+        // 8. Render celebration particles
+        for (const p of this.particles) {
+            const alpha = 1 - p.elapsed / p.duration;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.globalAlpha = Math.max(0, alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.roundRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.75, 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // 9. Render floating score popups
+        for (const txt of this.floatingTexts) {
+            const progress = txt.elapsed / txt.duration;
+            const alpha = progress < 0.7 ? 1 : 1 - (progress - 0.7) / 0.3;
+            const scale = 0.85 + Math.sin(Math.min(1, progress * 3) * (Math.PI / 2)) * 0.22;
+            ctx.save();
+            ctx.translate(txt.x, txt.y);
+            ctx.scale(scale, scale);
+            ctx.globalAlpha = Math.max(0, alpha);
+            ctx.font = '700 21px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.lineWidth = 4.5;
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.95)';
+            ctx.strokeText(txt.text, 0, 0);
+            ctx.fillStyle = txt.color;
+            ctx.fillText(txt.text, 0, 0);
+            ctx.restore();
+        }
+    }
+
+    drawEmptySocket(ctx, cell, isHovered, isPortalLinked) {
+        const pos = this.axialToScreen(cell.q, cell.r);
+        const r = this.hexRadius * 0.92;
+
+        ctx.save();
+        // Socket 3D depth rim
+        ctx.fillStyle = 'rgba(9, 13, 24, 0.85)';
+        this.traceHexPath(ctx, pos.x, pos.y + 3.5, r, this.isoSquash);
+        ctx.fill();
+
+        // Main socket surface
+        this.traceHexPath(ctx, pos.x, pos.y, r, this.isoSquash);
+        if (isHovered) {
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.28)';
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2.6;
+        } else if (isPortalLinked) {
+            ctx.fillStyle = 'rgba(232, 121, 249, 0.18)';
+            ctx.strokeStyle = '#e879f9';
+            ctx.lineWidth = 2.2;
+        } else {
+            ctx.fillStyle = 'rgba(30, 41, 59, 0.72)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.34)';
+            ctx.lineWidth = 1.6;
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        // Inner recessed ring so empty spaces are clearly readable even behind stacks
+        this.traceHexPath(ctx, pos.x, pos.y, r * 0.66, this.isoSquash);
+        ctx.strokeStyle = isHovered
+            ? 'rgba(125, 211, 252, 0.75)'
+            : isPortalLinked
+                ? 'rgba(245, 208, 254, 0.65)'
+                : 'rgba(148, 163, 184, 0.18)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    drawPortalTile(ctx, cell, isActive) {
+        const pos = this.axialToScreen(cell.q, cell.r);
+        const r = this.hexRadius * 0.92;
+        const theme = PORTAL_THEMES[cell.portalId % PORTAL_THEMES.length];
+
+        ctx.save();
+        // Dark pedestal
+        ctx.fillStyle = '#070a14';
+        this.traceHexPath(ctx, pos.x, pos.y + 3.5, r, this.isoSquash);
+        ctx.fill();
+
+        // Portal hex frame
+        this.traceHexPath(ctx, pos.x, pos.y, r, this.isoSquash);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+        ctx.lineWidth = isActive ? 3.2 : 2.2;
+        ctx.strokeStyle = theme.core;
+        if (isActive) {
+            ctx.shadowColor = theme.core;
+            ctx.shadowBlur = 14;
+        }
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Rotating vortex core
+        ctx.translate(pos.x, pos.y);
+        ctx.scale(1, this.isoSquash);
+
+        const pulse = 0.86 + Math.sin(this.animTime * 4.2 + cell.portalId) * 0.12;
+        const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, r * 0.78 * pulse);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.32, theme.core);
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.78 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Spinning orbital arcs
+        ctx.rotate(this.animTime * 2.5 * (cell.portalId === 0 ? 1 : -1));
+        ctx.strokeStyle = theme.ring;
+        ctx.lineWidth = 2;
+        for (let a = 0; a < 2; a++) {
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.48, a * Math.PI, a * Math.PI + 1.85);
+            ctx.stroke();
+        }
+
+        ctx.restore();
+    }
+
+    drawSpawnTrays(ctx) {
+        for (let i = 0; i < 3; i++) {
+            const center = this.trayCenters[i];
+            const tray = this.trays[i];
+
+            ctx.save();
+            ctx.fillStyle = 'rgba(30, 41, 59, 0.55)';
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.ellipse(
+                center.x,
+                center.y + 4,
+                this.hexRadius * 1.15,
+                this.hexRadius * 1.15 * this.isoSquash,
+                0,
+                0,
+                Math.PI * 2
+            );
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+
+            if (!tray || this.draggingTrayIndex === i) continue;
+
+            const popScale = Math.max(0.01, easeOutCubic(Math.max(0, Math.min(1, tray.scale)))) * 0.86;
+            this.drawTileStack(ctx, center.x, center.y, tray.stack, popScale, 1.0);
+        }
+    }
+
+    drawTileStack(ctx, baseX, baseY, stack, scale = 1.0, alpha = 1.0, highlightDanger = false, elevatedShadow = false) {
+        if (!stack || stack.length === 0 || scale <= 0) return;
+
+        const r = Math.max(0.1, this.hexRadius * 0.86 * scale);
+        const h = Math.max(0.1, this.tileHeight * scale);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Soft drop shadow
+        ctx.fillStyle = elevatedShadow ? 'rgba(0, 0, 0, 0.45)' : 'rgba(0, 0, 0, 0.28)';
+        this.traceHexPath(
+            ctx,
+            baseX + (elevatedShadow ? 5 : 0),
+            baseY + (elevatedShadow ? 15 : 2.5),
+            r * 1.01,
+            this.isoSquash
+        );
+        ctx.fill();
+
+        // Draw bottom-to-top layers
+        for (let i = 0; i < stack.length; i++) {
+            const palette = TILE_PALETTE[stack[i]];
+            const tileY = baseY - i * h;
+            this.drawSingleHexTile(
+                ctx,
+                baseX,
+                tileY,
+                r,
+                h,
+                palette,
+                1.0,
+                i === stack.length - 1 && highlightDanger
+            );
+        }
+
+        // Top color run counter badge for clarity
+        const topRun = this.topRunLength({ stack, portalId: null });
+        if (topRun >= 2 && alpha > 0.7 && scale > 0.25) {
+            const topY = baseY - (stack.length - 1) * h;
+            const badgeRadius = Math.max(0.1, 9.5 * scale);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+            ctx.beginPath();
+            ctx.arc(baseX, topY, badgeRadius, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.font = `700 ${Math.max(1, Math.round(11 * scale))}px Fredoka, sans-serif`;
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(String(topRun), baseX, topY + 0.5);
+        }
+
+        ctx.restore();
+    }
+
+    drawSingleHexTile(ctx, cx, cy, radius, thickness, palette, squashMod = 1.0, dangerOutline = false) {
+        const squash = this.isoSquash * squashMod;
+        const vertsTop = this.getHexVertices(cx, cy, radius, squash);
+        const vertsBot = this.getHexVertices(cx, cy + thickness, radius, squash);
+
+        // Pointy-topped hex visible bottom faces:
+        // Vertices: 0(30° bottom-right), 1(90° bottom), 2(150° bottom-left), 3(210° top-left), 4(270° top), 5(330° top-right)
+        const visibleFaces = [
+            { a: 1, b: 2, color: palette.dark }, // Bottom-left shaded wall
+            { a: 0, b: 1, color: palette.side }  // Bottom-right lit wall
+        ];
+
+        for (const face of visibleFaces) {
+            ctx.beginPath();
+            ctx.moveTo(vertsTop[face.a].x, vertsTop[face.a].y);
+            ctx.lineTo(vertsTop[face.b].x, vertsTop[face.b].y);
+            ctx.lineTo(vertsBot[face.b].x, vertsBot[face.b].y);
+            ctx.lineTo(vertsBot[face.a].x, vertsBot[face.a].y);
+            ctx.closePath();
+            ctx.fillStyle = face.color;
+            ctx.fill();
+        }
+
+        // Top face
+        ctx.beginPath();
+        ctx.moveTo(vertsTop[0].x, vertsTop[0].y);
+        for (let i = 1; i < 6; i++) {
+            ctx.lineTo(vertsTop[i].x, vertsTop[i].y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = palette.top;
+        ctx.fill();
+
+        // Crisp inner bevel rim
+        ctx.lineWidth = dangerOutline ? 2.8 : 1.2;
+        ctx.strokeStyle = dangerOutline ? '#ff2a2a' : palette.light;
+        ctx.stroke();
+    }
+
+    getHexVertices(cx, cy, radius, squash) {
+        const verts = [];
+        for (let i = 0; i < 6; i++) {
+            const angle = (Math.PI / 180) * (60 * i + 30); // Pointy-topped hexes
+            verts.push({
+                x: cx + radius * Math.cos(angle),
+                y: cy + radius * Math.sin(angle) * squash
+            });
+        }
+        return verts;
+    }
+
+    traceHexPath(ctx, cx, cy, radius, squash) {
+        const verts = this.getHexVertices(cx, cy, radius, squash);
+        ctx.beginPath();
+        ctx.moveTo(verts[0].x, verts[0].y);
+        for (let i = 1; i < 6; i++) {
+            ctx.lineTo(verts[i].x, verts[i].y);
+        }
+        ctx.closePath();
+    }
+}
+
+window.onload = () => {
+    window.game = new HexaSortGame();
+};
+</script>
+</body>
+</html>
