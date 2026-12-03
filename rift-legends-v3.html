@@ -167,7 +167,7 @@ function start(id,mp){
  if(G.guest){P=champ(id,1);E=champ(mp.opp,0);G.u.push(E,P)}
  else{P=champ(id,0);const ids=Object.keys(CH);E=champ(mp?mp.opp:ids[Math.floor(Math.random()*ids.length)],1);E.gold=mp?500:0;E.hum=!!mp;G.u.push(P,E)}
  if(G.guest)setTeams(mp.oppCol,myCol);else setTeams(myCol,mp?mp.oppCol:'');
- const tw=(tm,ln,f,req)=>{const q=pointAt(PATH[ln],f,tm);return mk({k:'tower',team:tm,x:q.x,y:q.y,r:20,mh:1800,hp:1800,atk:80,rng:300,as:.85,req})};
+ const tw=(tm,ln,f,req)=>{const q=pointAt(PATH[ln],f,tm);return mk({k:'tower',team:tm,x:q.x,y:q.y,r:20,mh:1800,hp:1800,atk:80,rng:410,as:.85,req})};
  if(!G.guest)for(const tm of[0,1]){const inn=[];for(const ln in PATH){const o=tw(tm,ln,.34,null),i=tw(tm,ln,.17,[o]);inn.push(i);G.u.push(o,i)}
   G.u.push(mk({k:'nexus',team:tm,x:base(tm).x,y:base(tm).y,r:30,mh:2600,hp:2600,req:inn}))}
  $('menu').classList.add('h');$('end').classList.add('h');
