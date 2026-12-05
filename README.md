@@ -2,7 +2,7 @@ Hello this is my site
 
 # Tools
 
-Pdf translator (newest, v2): www.ycn-learning.cn/pdf-translate/v2.html
+Pdf translator (newest, v2): www.ycn-learning.cn/pdf-translate
 
 Sentence factory (newest, v1.5 Deco Update): www.ycn-learning.cn/sentence-factory/v1-5 (fun dutch learning tool!)
 
