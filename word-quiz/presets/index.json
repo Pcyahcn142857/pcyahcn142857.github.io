@@ -1,5 +1,6 @@
 {
   "quizzes": [
-    { "file": "tkam-chapters-1-and-2-key-vocabulary.cloze.json", "title": "TKaM Chapters 1 and 2 Key Vocabulary", "description": "Ten minute timed trial consisting of words from chapters 1 and 2." }
+    { "file": "tkam-chapters-1-and-2-key-vocabulary.cloze.json", "title": "TKaM Chapters 1 and 2 Key Vocabulary", "description": "Ten minute timed trial consisting of words from chapters 1 and 2." },
+    { "file": "tkam-chapters-3-and-4-key-vocabulary.cloze.json", "title": "TKaM Chapters 3 and 4 Key Vocabulary", "description": "Ten minute timed trial consisting of words from chapters 3 and 4." }
   ]
 }
