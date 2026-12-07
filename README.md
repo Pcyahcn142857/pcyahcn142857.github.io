@@ -6,7 +6,7 @@ Pdf translator (newest, v2): www.ycn-learning.cn/pdf-translate
 
 Sentence factory (newest, v1.6 Gamer Update II): www.ycn-learning.cn/sentence-factory/v1-6 (fun dutch learning tool!)
 
-Word Quiz: www.ycn-learning.cn/word-quiz
+Word Quiz (newest, v2): www.ycn-learning.cn/word-quiz
 
 # Other Projects
 
@@ -40,3 +40,5 @@ Rift Legends v3: www.ycn-learning.cn/rift-legends-v3.html
 Rift Legends v2: www.ycn-learning.cn/rift-legends-v2.html
 
 Rift Legends v1: www.ycn-learning.cn/rift-legends.html
+
+Word Quiz v1: www.ycn-learning.cn/word-quiz/v1.html
