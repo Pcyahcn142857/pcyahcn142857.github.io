@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book Cloze – English practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1f3b;--muted:#586079;--surface:rgba(255,255,255,.88);--line:rgba(27,31,59,.16);--accent:#3b3fd8;--accent-ink:#fff;--ok:#16785f;--okbg:#d9f3ea;--bad:#b42318;--badbg:#fde4e1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eceefb;--muted:#a7aecb;--surface:rgba(16,18,38,.86);--line:rgba(236,238,251,.18);--accent:#9aa0ff;--accent-ink:#10122a;--ok:#6fe0bb;--okbg:#10362c;--bad:#ff9a8f;--badbg:#431511}}
+:root[data-theme="dark"]{--ink:#eceefb;--muted:#a7aecb;--surface:rgba(16,18,38,.86);--line:rgba(236,238,251,.18);--accent:#9aa0ff;--accent-ink:#10122a;--ok:#6fe0bb;--okbg:#10362c;--bad:#ff9a8f;--badbg:#431511}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#e9e4f7;color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+#bg{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center}
+main{max-width:680px;margin:0 auto;padding:28px 16px 48px}
+.card{background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:26px}
+h1{font:600 clamp(28px,6vw,40px)/1.1 Literata,Georgia,serif;margin:0 0 8px}
+p.lead{color:var(--muted);margin:0 0 22px;max-width:52ch}
+label{display:block;font-weight:600;margin:18px 0 6px}
+input[type=file],input[type=text],input[type=number],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.hint{color:var(--muted);font-size:14px;margin-top:4px}
+button{font:inherit;cursor:pointer}
+.primary{margin-top:22px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 22px;font-weight:700}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 18px;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:10px 14px;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.coins{margin-left:auto;align-self:center;font-weight:700;display:flex;gap:14px}
+.refill{margin-top:18px;padding:16px;border:1px solid var(--bad);border-radius:12px}
+.refill p{margin:0 0 4px}.refill .row{margin-top:10px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.cbox{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border:1px solid var(--line);border-radius:14px;text-align:center;font-size:14px}
+.cbox.rare{border-color:#5a8ed8}.cbox.legendary{border-color:#f0c24a;box-shadow:0 0 14px rgba(240,194,74,.35)}
+.cnt{font:600 22px Literata,Georgia,serif}
+.qtitle{font:600 18px Literata,Georgia,serif;margin:18px 0 0}
+.quest{display:flex;align-items:center;gap:12px;padding:12px;margin-top:10px;border:1px solid var(--line);border-left:5px solid #b98550;border-radius:14px}
+.quest.rare{border-left-color:#5a8ed8}.quest.done{background:rgba(240,194,74,.16)}
+.qicon{flex:none}.qmain{flex:1;min-width:0}
+.qrew{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
+.pips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.pips i{width:14px;height:14px;border-radius:50%;background:var(--line)}.pips i.on{background:#f08a3c}
+.reveal{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px;margin:8px 0;border:1px solid var(--line);border-radius:14px}
+.reveal.rare{border-color:#5a8ed8}.reveal.legendary{border-color:#f0c24a;box-shadow:0 0 18px rgba(240,194,74,.4)}
+.rres{display:flex;align-items:center;gap:12px}.rres svg{width:56px;height:56px}
+@media (prefers-reduced-motion:no-preference){
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 2px #f0c24a)}50%{filter:drop-shadow(0 0 8px #f0c24a)}}
+.rchest svg{animation:shake .7s}.rres{animation:rise .5s .6s both}
+.quest.done .chest{animation:bob 1s infinite}.chest.legendary{animation:glow 2s infinite}
+}
+.qbar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--accent)}
+.primary.sm{margin-top:0;padding:8px 14px}
+#room{width:100%;display:block;border-radius:12px;border:1px solid var(--line);touch-action:none;user-select:none}
+.swrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font-weight:600}
+.sws{display:inline-flex;gap:6px}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:1px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:16px}
+.shopc{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:14px}
+.shopc svg{width:100%;height:72px;margin-bottom:6px}
+.ghost.sm{padding:6px 10px;font-size:14px;margin-top:6px}
+.ghost:disabled{opacity:.45;cursor:not-allowed}
+.pctl{margin-top:8px;text-align:left}.pctl input[type=text]{padding:7px 8px;font-size:13px}
+.prow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.filebtn{display:inline-block;cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:10px;font-weight:700;z-index:5}
+.psz{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600}.psz input{flex:1;padding:0}
+.libitem{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-top:8px;border:1px solid var(--line);border-radius:12px}
+.libitem.sel{border-color:var(--accent);background:rgba(120,125,255,.1)}
+.libinfo{flex:1;min-width:0}.libinfo b{overflow-wrap:anywhere}
+.libitem .ghost.sm{margin-top:0}.ghost.danger{border-color:var(--bad);color:var(--bad)}
+#lib{margin-bottom:6px}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.adov{position:fixed;inset:0;background:rgba(10,12,30,.72);display:grid;place-items:center;z-index:10;padding:16px}
+.adbox{width:100%;max-width:420px;background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:18px}
+.adtop{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+.adart{position:relative;border-radius:12px;overflow:hidden;min-height:170px;padding:14px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.adart svg{width:100%;height:auto;display:block}
+.adname{font:600 26px Literata,Georgia,serif}
+.adtag{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:6px;font-size:12px;font-weight:700}
+.adbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:12px 0}.adbar i{display:block;height:100%;width:0;background:var(--accent)}
+.coins .ghost.sm{margin-top:0}
+.dvdscr{position:relative;aspect-ratio:480/300;background:#000;border-radius:10px;overflow:hidden}
+.dvdlogo{position:absolute;left:0;top:0;width:18.333%;height:14.667%}
+.dvdmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;color:#fff;font:700 22px Schibsted Grotesk,system-ui,sans-serif;background:rgba(255,255,255,.12);opacity:0;pointer-events:none;transition:opacity .25s}
+.dvdmsg.show{opacity:1}
+select option{color:#1b1f3b;background:#fff}
+.err{color:var(--bad);margin-top:14px;font-weight:600}
+.seed{margin-top:18px;font-size:13px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.sent{font:400 clamp(20px,4.5vw,26px)/1.55 Literata,Georgia,serif;margin:0 0 26px}
+.blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--accent);text-align:center;padding:0 4px}
+.blank.ok{color:var(--ok);border-color:var(--ok);font-weight:600}
+.blank.bad{color:var(--bad);border-color:var(--bad)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{min-height:28px;margin:16px 0 0;font-weight:600}
+.big{font:600 64px/1 Literata,Georgia,serif;margin:8px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.miss{border-top:1px solid var(--line);padding:12px 0;font-size:15px}
+.miss b{color:var(--ok)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main>
+<section id="setup" class="card">
+  <h1>Book cloze</h1>
+  <div class="tabs" role="tablist">
+    <button id="tabPlay" role="tab" aria-selected="true">Play</button>
+    <button id="tabShop" role="tab" aria-selected="false">Workshop</button>
+    <button id="tabRoom" role="tab" aria-selected="false">Room</button>
+    <button id="tabQuests" role="tab" aria-selected="false">Quests</button>
+    <button id="tabSave" role="tab" aria-selected="false">Save</button>
+    <span class="coins"><span id="energy"></span><span id="coins" aria-live="polite"></span><button id="sndBtn" class="ghost sm" aria-label="Toggle sound"></button></span>
+  </div>
+
+  <div id="panePlay">
+    <p class="lead">Add quiz files made in the Workshop to your library, then pick one to play. The library is kept in this browser, so you only add each file once. Each file has its own mode: a set number of fill-in-the-blank questions, or a time trial where you answer as many as you can before the clock runs out. A time trial costs 5 energy per minute, paid when you start.</p>
+    <label for="qfile">Add quiz files (.cloze.json)</label>
+    <input id="qfile" type="file" accept=".json,application/json" multiple>
+    <div id="presetBox" class="hide"><div class="qtitle">Preset quizzes</div><div id="presets"></div></div>
+    <div class="qtitle">Your library</div>
+    <div id="lib"></div>
+    <div id="info" class="hint"></div>
+    <button id="start" class="primary" disabled>Start quiz</button>
+    <div id="msg" class="err hide" role="alert"></div>
+  </div>
+
+  <div id="paneShop" class="hide">
+    <p class="lead">Combine an ebook and a word list into one quiz file. Share the file with anyone, and they can add it to their library on the Play tab.</p>
+    <label for="title">Title (optional)</label>
+    <input id="title" type="text" placeholder="Pride and Prejudice, chapter 1–5">
+    <label for="pdf">Ebook (PDF)</label>
+    <input id="pdf" type="file" accept="application/pdf,.pdf">
+    <label for="words">Words to practice</label>
+    <textarea id="words" placeholder="ephemeral, candid, resilient, scarce, wander"></textarea>
+    <div class="hint">Separate words with commas or new lines. Enter at least 4.</div>
+    <label for="modeSel">Mode</label>
+    <select id="modeSel"><option value="normal">Normal: a set number of questions</option><option value="trial">Time trial: answer as many as you can</option></select>
+    <div id="rowQ"><label for="qCount">Number of questions</label><input id="qCount" type="number" min="5" max="100" value="20"></div>
+    <div id="rowM" class="hide"><label for="minCount">Minutes</label><input id="minCount" type="number" min="1" max="20" value="3"><div class="hint" id="trialCost"></div></div>
+    <button id="make" class="primary" disabled>Create quiz file</button>
+    <div id="shopmsg" class="err hide" role="status"></div>
+  </div>
+
+  <div id="paneRoom" class="hide">
+    <p class="lead">Earn coins from quizzes: your final score is added after each one, and a score below 0 adds nothing. Spend them on furniture, drag pieces to move them, and double-click a piece to put it away. You can buy as many copies of each piece as you like. Click a poster or carpet to choose its image and resize it (drag the dot in its corner, or use the size slider).</p>
+    <svg id="room" viewBox="0 0 600 400" role="img" aria-label="Your room"></svg>
+    <div id="ppanel"></div>
+    <div class="swrow"><span>Wall</span><span id="walls" class="sws"></span><span>Floor</span><span id="floors" class="sws"></span></div>
+    <div id="shopgrid" class="shop"></div>
+    <div class="hint">Your room is saved in this browser only.</div>
+  </div>
+
+  <div id="paneQuests" class="hide">
+    <p class="lead">Every question you answer costs 1 energy, and a wrong answer costs 1 more. When you run out, pay coins to keep going, watch a 10-second (pretend) ad for 5 energy, or finish quests to earn chests. Chests come in three rarities: common chests hold energy, rare chests hold energy or coins, and legendary chests hold furniture, coins or energy. Trade in 5 chests for 1 of the next rarity. Energy is capped at 100, and any excess is converted to coins at 8 energy per coin.</p>
+    <div class="qhead"><b id="qpEnergy"></b><span class="qbtns"><button id="adNow" class="ghost sm">Watch an ad: +5 energy</button><button id="refillNow" class="ghost sm"></button></span></div>
+    <div id="chestShelf" class="shelf"></div>
+    <div id="reveal" aria-live="polite"></div>
+    <h3 class="qtitle">Quests</h3>
+    <div id="questList"></div>
+    <div id="qmsg" class="hint" role="status"></div>
+  </div>
+
+  <div id="paneSave" class="hide">
+    <p class="lead">Your progress is already saved automatically in this browser. A save file lets you back it up, move it to another device or browser, or restore it later. It holds your coins, energy, chests, quests, furniture, posters and room colors, but not your quiz files.</p>
+    <button id="saveBtn" class="primary">Save progress to a file</button>
+    <label for="loadFile">Load a save file</label>
+    <input id="loadFile" type="file" accept=".json,application/json">
+    <div id="loadInfo" class="hint"></div>
+    <div id="loadBtns" class="row hide"><button id="loadGo" class="primary">Load this save</button><button id="loadNo" class="ghost">Cancel</button></div>
+    <div id="saveMsg" class="hint" role="status"></div>
+  </div>
+
+  <div id="seed" class="seed hide"></div>
+</section>
+
+<section id="quiz" class="card hide">
+  <div class="top"><span id="qn"></span><span id="qenergy"></span><span id="score"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <p id="sent" class="sent"></p>
+  <div id="opts" class="opts"></div>
+  <p id="fb" class="fb" aria-live="polite"></p>
+  <div id="refill" class="refill hide"><p><b>You’re out of energy.</b> <span id="refillText"></span></p><div class="row"><button id="payBtn" class="primary"></button><button id="adBtn" class="ghost">Watch an ad for 5 energy</button><button id="endBtn" class="ghost">End quiz</button></div></div>
+  <button id="next" class="primary hide">Next question</button>
+</section>
+
+<section id="result" class="card hide">
+  <h1>Quiz complete</h1>
+  <div class="big" id="final"></div>
+  <p id="detail" class="lead"></p>
+  <div id="misses"></div>
+  <div class="row">
+    <button id="again" class="primary">New quiz, same book</button>
+    <button id="reset" class="ghost">Choose another file</button>
+  </div>
+</section>
+</main>
+
+<div id="adOv" class="adov hide" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+  <div class="adbox">
+    <div class="adtop"><span id="adTitle">Ad</span><span id="adTime"></span></div>
+    <div id="adArt"></div>
+    <div class="adbar"><i id="adProg"></i></div>
+    <div class="row"><button id="adGo" class="primary" disabled>Collect +5 energy</button><button id="adCancel" class="ghost">Close without reward</button></div>
+    <div class="hint">This is a pretend ad, made just for the game.</div>
+  </div>
+</div>
+<div id="dvdOv" class="adov hide" role="dialog" aria-modal="true" aria-label="Desk computer">
+  <div class="adbox">
+    <div class="adtop"><span>Desk computer</span><span id="dvdInfo"></span></div>
+    <div class="dvdscr"><div id="dvdLogo" class="dvdlogo" style="color:hsl(200 90% 60%)"><svg viewBox="0 0 88 44" width="100%" height="100%" aria-hidden="true"><text x="44" y="26" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="28" fill="currentColor">DVD</text><ellipse cx="44" cy="36" rx="30" ry="5" fill="currentColor"/><ellipse cx="44" cy="36" rx="7" ry="1.8" fill="#000"/></svg></div><div id="dvdMsg" class="dvdmsg"></div></div>
+    <div class="row"><button id="dvdClose" class="ghost">Turn off</button></div>
+  </div>
+</div>
+<div id="toast" class="toast hide" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const enc = new TextEncoder();
+const SAMPLE = 512, TOTAL = 20;
+let trial = false, trialEnd = 0, trialTotal = 0, trialT = 0, advT = 0; // time trial state
+function fmt(ms){ const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+let sentences = null, wordList = [], questions = [], qi = 0, score = 0, right = 0, missed = [];
+
+/* ---------- Background from SHA-256 of the first bytes of each input ---------- */
+function sha256js(m){ // fallback for pages served without crypto.subtle (plain http)
+  const rr = (x, n) => x >>> n | x << 32 - n, K = [], H = [];
+  for (let c = 2, n = 0; n < 64; c++) { let p = 1; for (let d = 2; d * d <= c; d++) if (c % d == 0) p = 0;
+    if (p) { if (n < 8) H[n] = Math.pow(c, .5) % 1 * 4294967296 | 0; K[n++] = Math.pow(c, 1 / 3) % 1 * 4294967296 | 0; } }
+  const l = m.length, pad = new Uint8Array((l + 9 + 63) & ~63); pad.set(m); pad[l] = 128;
+  const dv = new DataView(pad.buffer); dv.setUint32(pad.length - 4, (l * 8) >>> 0); dv.setUint32(pad.length - 8, Math.floor(l * 8 / 4294967296));
+  const w = [];
+  for (let o = 0; o < pad.length; o += 64) {
+    for (let i = 0; i < 64; i++) w[i] = i < 16 ? dv.getUint32(o + i * 4) | 0 : (w[i-16] + (rr(w[i-15],7) ^ rr(w[i-15],18) ^ w[i-15] >>> 3) + w[i-7] + (rr(w[i-2],17) ^ rr(w[i-2],19) ^ w[i-2] >>> 10)) | 0;
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = h + (rr(e,6) ^ rr(e,11) ^ rr(e,25)) + ((e & f) ^ (~e & g)) + K[i] + w[i] | 0, t2 = (rr(a,2) ^ rr(a,13) ^ rr(a,22)) + ((a & b) ^ (a & c) ^ (b & c)) | 0;
+      h = g; g = f; f = e; e = d + t1 | 0; d = c; c = b; b = a; a = t1 + t2 | 0;
+    }
+    [a, b, c, d, e, f, g, h].forEach((v, i) => H[i] = H[i] + v | 0);
+  }
+  const out = new Uint8Array(32), ov = new DataView(out.buffer); H.forEach((v, i) => ov.setUint32(i * 4, v >>> 0)); return out;
+}
+async function sha256(bytes){
+  if (window.crypto && crypto.subtle) return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return sha256js(bytes);
+}
+const hex = u => [...u].map(b => b.toString(16).padStart(2,'0')).join('');
+
+function drawBackground(h){ // h: 64 bytes (book hash + words hash). Pastel abstract shapes.
+  const hue = h[0] / 255 * 360, sp = 35 + h[1] % 40, dir = h[2] % 2 ? 1 : -1;
+  const H = [0, 1, 2, 3].map(i => ((hue + dir * sp * i) % 360 + 360) % 360 | 0);
+  H[4] = (H[0] + 170 + h[3] % 40) % 360 | 0; // soft complementary accent
+  let seed = (h[4] << 24 | h[5] << 16 | h[6] << 8 | h[7]) >>> 0;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pastel = (i, l) => `hsl(${H[i % 5]} ${68 + h[20 + i] % 14}% ${l}%)`;
+  const blob = (cx, cy, r) => { // smooth closed organic shape (Catmull-Rom to Bezier)
+    const n = 7, p = [];
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + rnd(), rr = r * (.7 + rnd() * .5); p.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
+    let d = `M${p[0][0].toFixed(0)} ${p[0][1].toFixed(0)}`;
+    for (let i = 0; i < n; i++) {
+      const a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n], e = p[(i + 2) % n];
+      d += ` C${(b[0] + (c[0] - a[0]) / 6).toFixed(0)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(0)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(0)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(0)} ${c[0].toFixed(0)} ${c[1].toFixed(0)}`;
+    }
+    return d + 'Z';
+  };
+  const X = i => 80 + h[(i * 3) % 64] / 255 * 840, Y = i => 80 + h[(i * 3 + 1) % 64] / 255 * 840;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${H[0]} 80% 95%)"/><stop offset="1" stop-color="hsl(${H[1]} 75% 89%)"/></linearGradient>
+  <filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="45"/></filter>
+  <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${h[8]}"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+  <rect width="1000" height="1000" fill="url(#g)"/><g filter="url(#bl)">`;
+  for (let i = 0; i < 3; i++) s += `<path d="${blob(X(i), Y(i), 300 + h[30 + i] % 120)}" fill="${pastel(i + 1, 80)}" opacity=".85"/>`;
+  s += `</g>`;
+  for (let i = 3; i < 7; i++) s += `<path d="${blob(X(i), Y(i), 140 + h[30 + i] % 110)}" fill="${pastel(i, 82 + i % 3 * 3)}" opacity="${(.6 + h[40 + i] % 30 / 100).toFixed(2)}"/>`;
+  for (let i = 0; i < 2; i++) s += `<circle cx="${X(i + 9) | 0}" cy="${Y(i + 9) | 0}" r="${90 + h[50 + i] % 120}" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>`;
+  const ax = X(12), ay = Y(12), ar = 120 + h[55] % 100;
+  s += `<path d="M${ax | 0} ${ay | 0} a${ar} ${ar} 0 0 1 ${ar} ${ar}" fill="none" stroke="${pastel(4, 70)}" stroke-width="14" stroke-linecap="round" opacity=".8"/>`;
+  for (let i = 0; i < 16; i++) s += `<circle cx="${(rnd() * 1000) | 0}" cy="${(rnd() * 1000) | 0}" r="${(4 + rnd() * 10).toFixed(0)}" fill="${rnd() > .5 ? '#fff' : pastel(i, 76)}" opacity="${(.55 + rnd() * .35).toFixed(2)}"/>`;
+  s += `<rect width="1000" height="1000" filter="url(#gr)" opacity=".06"/></svg>`;
+  $('#bg').style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(s)}")`;
+}
+
+async function setBg(pdfHead, words){ // same book bytes + same words => same background
+  const a = await sha256(pdfHead), b = await sha256(enc.encode(words.join('\n')).slice(0, SAMPLE));
+  drawBackground(new Uint8Array([...a, ...b]));
+  $('#seed').textContent = `Background seed: ${hex(a).slice(0,8)}-${hex(b).slice(0,8)}`;
+  $('#seed').classList.remove('hide');
+}
+
+/* ---------- Tabs ---------- */
+function tab(w){
+  cheat(w === 'shop' ? 'workshop' : w);
+  for (const [k, id] of [['play','Play'],['shop','Shop'],['room','Room'],['quests','Quests'],['save','Save']]) {
+    $('#pane' + id).classList.toggle('hide', w !== k);
+    $('#tab' + id).setAttribute('aria-selected', w === k);
+  }
+}
+$('#tabPlay').onclick = () => tab('play'); $('#tabShop').onclick = () => tab('shop');
+$('#tabRoom').onclick = () => { tab('room'); renderRoom(); };
+$('#tabQuests').onclick = () => { tab('quests'); renderQuests(); };
+$('#tabSave').onclick = () => tab('save');
+
+/* ---------- Workshop: build the quiz file ---------- */
+function syncMode(){
+  const tr = $('#modeSel').value === 'trial'; $('#rowQ').classList.toggle('hide', tr); $('#rowM').classList.toggle('hide', !tr);
+  $('#trialCost').textContent = `Each trial costs ${5 * Math.min(20, Math.max(1, Math.round(+$('#minCount').value) || 1))} energy to start (5 per minute).`;
+}
+$('#modeSel').addEventListener('input', syncMode); $('#minCount').addEventListener('input', syncMode); syncMode();
+function saveBlob(blob, name){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function shopRefresh(){
+  const f = $('#pdf').files[0], w = parseWords($('#words').value);
+  $('#make').disabled = !(f && w.length >= 4);
+  if (f && w.length) setBg(new Uint8Array(await f.slice(0, SAMPLE).arrayBuffer()), w);
+}
+$('#pdf').addEventListener('change', shopRefresh);
+$('#words').addEventListener('input', shopRefresh);
+
+$('#make').addEventListener('click', async () => {
+  const m = $('#shopmsg'); m.classList.remove('hide'); m.style.color = 'var(--muted)'; m.textContent = 'Packing the file…';
+  try {
+    const f = $('#pdf').files[0], words = parseWords($('#words').value);
+    const b64 = await new Promise((res, rej) => {
+      const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]);
+      r.onerror = () => rej(new Error('Couldn’t read that PDF.')); r.readAsDataURL(f);
+    });
+    const title = $('#title').value.trim() || f.name.replace(/\.pdf$/i, '');
+    const mode = $('#modeSel').value === 'trial' ? 'trial' : 'normal';
+    const questionsN = Math.min(100, Math.max(5, Math.round(+$('#qCount').value) || 20)), minutes = Math.min(20, Math.max(1, Math.round(+$('#minCount').value) || 3));
+    const data = JSON.stringify({ format: 'bookcloze', version: 1, title, words, pdf: b64, mode, questions: questionsN, minutes });
+    let dl = null; try { dl = window.claude ? await window.claude.use('downloads') : null; } catch {}
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'quiz';
+    const blob = new Blob([data], { type: 'application/json' }), name = `${slug}.cloze.json`;
+    if (dl) await dl.save({ filename: name, data: blob }); else saveBlob(blob, name); // plain browser download elsewhere
+    m.style.color = 'var(--ok)'; m.textContent = 'Quiz file saved. Add it to your library on the Play tab.';
+  } catch (e) {
+    m.style.color = 'var(--bad)';
+    m.textContent = e && e.code === 'declined' ? 'Save cancelled.' : (e && e.message) || 'Couldn’t create the file.';
+  }
+});
+
+/* ---------- Play: quiz library (kept in this browser with IndexedDB) ---------- */
+let bundle = null, libSel = null, delPending = null, delT = 0, memMode = false, dbp = null;
+const memLib = new Map(); // fallback if IndexedDB is unavailable (the library then lasts until you close the page)
+const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function idb(stores, mode, fn){
+  dbp = dbp || new Promise((res, rej) => {
+    try { const r = indexedDB.open('cloze-lib', 1); r.onupgradeneeded = () => { r.result.createObjectStore('quizzes', { keyPath: 'id' }); r.result.createObjectStore('pdfs', { keyPath: 'id' }); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); }
+  });
+  return dbp.then(db => new Promise((res, rej) => { const t = db.transaction(stores, mode), out = fn(...stores.map(n => t.objectStore(n))); t.oncomplete = () => res(out && out.result); t.onerror = t.onabort = () => rej(t.error); }));
+}
+async function lib(op, a){
+  if (!memMode) try {
+    if (op === 'list') return await idb(['quizzes'], 'readonly', s => s.getAll());
+    if (op === 'bytes') { const r = await idb(['pdfs'], 'readonly', s => s.get(a)); return r && r.bytes; }
+    if (op === 'put') return await idb(['quizzes', 'pdfs'], 'readwrite', (q, p) => { q.put(a.meta); p.put({ id: a.meta.id, bytes: a.bytes }); });
+    if (op === 'del') return await idb(['quizzes', 'pdfs'], 'readwrite', (q, p) => { q.delete(a); p.delete(a); });
+  } catch { memMode = true; }
+  if (op === 'list') return [...memLib.values()].map(v => v.meta);
+  if (op === 'bytes') return memLib.get(a) && memLib.get(a).bytes;
+  if (op === 'put') memLib.set(a.meta.id, a);
+  if (op === 'del') memLib.delete(a);
+}
+async function addQuiz(f){
+  const j = JSON.parse(await f.text());
+  if (j.format !== 'bookcloze' || !Array.isArray(j.words) || typeof j.pdf !== 'string') throw 0;
+  const bin = atob(j.pdf), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const words = j.words.map(String), mode = j.mode === 'trial' ? 'trial' : 'normal';
+  const questions = Math.min(100, Math.max(5, Math.round(+j.questions) || 20)), minutes = Math.min(20, Math.max(1, Math.round(+j.minutes) || 3));
+  const id = hex(await sha256(new Uint8Array([...bytes.slice(0, SAMPLE), ...enc.encode(words.join('\n') + '|' + bytes.length + '|' + mode + questions + minutes)]))).slice(0, 16); // same quiz added twice = one entry
+  await lib('put', { meta: { id, title: String(j.title || 'Untitled').slice(0, 120), words, mode, questions, minutes, size: bytes.length, added: Date.now() }, bytes });
+  return id;
+}
+const modeText = q => q.mode === 'trial' ? `Time trial, ${q.minutes} min (${5 * q.minutes} energy)` : `${q.questions || 20} questions`;
+async function refreshLib(){
+  const list = ((await lib('list')) || []).sort((a, b) => b.added - a.added);
+  $('#lib').innerHTML = list.length ? list.map(q => `<div class="libitem${q.id === libSel ? ' sel' : ''}"><div class="libinfo"><b>${escH(q.title)}</b><div class="hint">${modeText(q)} · ${q.words.length} words · ${(q.size / 1048576).toFixed(1)} MB · added ${new Date(q.added).toLocaleDateString()}</div></div><button class="ghost sm" data-pick="${q.id}">${q.id === libSel ? 'Selected' : 'Select'}</button><button class="ghost sm${delPending === q.id ? ' danger' : ''}" data-del="${q.id}">${delPending === q.id ? 'Confirm delete' : 'Delete'}</button></div>`).join('')
+    : '<div class="hint">Your library is empty. Add a quiz file above.</div>';
+}
+async function selectQuiz(id){
+  const meta = ((await lib('list')) || []).find(q => q.id === id), bytes = await lib('bytes', id);
+  if (!meta || !bytes) return refreshLib();
+  bundle = { title: meta.title, words: meta.words, bytes, mode: meta.mode || 'normal', questions: meta.questions || 20, minutes: meta.minutes || 3 }; sentences = null; libSel = id;
+  try { localStorage.setItem('cloze-lib-sel', id); } catch {}
+  $('#info').textContent = `Selected: ${meta.title} (${modeText(meta)})`; $('#start').disabled = false; $('#msg').classList.add('hide');
+  setBg(bytes.slice(0, SAMPLE), meta.words); refreshLib();
+}
+$('#lib').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.pick) return selectQuiz(b.dataset.pick);
+  const id = b.dataset.del; if (!id) return;
+  if (delPending !== id) { delPending = id; clearTimeout(delT); delT = setTimeout(() => { delPending = null; refreshLib(); }, 3000); return refreshLib(); } // click twice to delete
+  clearTimeout(delT); delPending = null; await lib('del', id);
+  if (libSel === id) { libSel = null; bundle = null; sentences = null; $('#start').disabled = true; $('#info').textContent = ''; try { localStorage.removeItem('cloze-lib-sel'); } catch {} }
+  refreshLib();
+});
+$('#qfile').addEventListener('change', async () => {
+  const files = [...$('#qfile').files], m = $('#msg'); if (!files.length) return;
+  let last = null, bad = 0;
+  for (const f of files) { try { last = await addQuiz(f); } catch { bad++; } }
+  $('#qfile').value = '';
+  if (last) await selectQuiz(last); else await refreshLib();
+  if (bad) { m.classList.remove('hide'); m.style.color = 'var(--bad)'; m.textContent = bad === files.length ? 'That doesn’t look like a quiz file. Create one in the Workshop tab.' : `${bad} file${bad > 1 ? 's' : ''} weren’t quiz files and were skipped.`; }
+});
+(async () => {
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch {}
+  try { await refreshLib(); const id = localStorage.getItem('cloze-lib-sel'); if (id && ((await lib('list')) || []).some(q => q.id === id)) selectQuiz(id); } catch {}
+})();
+
+/* ---------- Preset quizzes: files in a folder next to this page, listed in presets/index.json ---------- */
+const PRESET_DIR = 'presets/';
+let presetList = [];
+async function loadPresets(){
+  try {
+    const r = await fetch(PRESET_DIR + 'index.json', { cache: 'no-cache' }); if (!r.ok) return;
+    const j = await r.json();
+    presetList = (Array.isArray(j) ? j : j.quizzes || []).filter(p => p && typeof p.file === 'string' && /^[^\/\\]+\.json$/i.test(p.file));
+    if (!presetList.length) return;
+    $('#presets').innerHTML = presetList.map((p, i) => `<div class="libitem"><div class="libinfo"><b>${escH(p.title || p.file)}</b>${p.description ? `<div class="hint">${escH(p.description)}</div>` : ''}</div><button class="ghost sm" data-preset="${i}">Add to library</button></div>`).join('');
+    $('#presetBox').classList.remove('hide');
+  } catch {} // no presets folder, or this page can’t reach it: the section just stays hidden
+}
+$('#presets').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.preset === undefined) return;
+  const p = presetList[+b.dataset.preset], m = $('#msg'); b.disabled = true; b.textContent = 'Adding…';
+  try { const r = await fetch(PRESET_DIR + encodeURIComponent(p.file)); if (!r.ok) throw 0; await selectQuiz(await addQuiz(r)); b.textContent = 'Added'; }
+  catch { b.disabled = false; b.textContent = 'Add to library'; m.classList.remove('hide'); m.style.color = 'var(--bad)'; m.textContent = `Couldn’t load “${p.title || p.file}”.`; }
+});
+loadPresets();
+
+/* ---------- Room: furniture bought with quiz coins ---------- */
+const ITEMS = [
+ {id:'plant',n:'Potted plant',p:8,w:60,h:90,t:'f',d:`<path d="M-17 0 L-13 -26 H13 L17 0Z" fill="#c8825a"/><ellipse cx="0" cy="-54" rx="10" ry="28" fill="#4c9a66"/><ellipse cx="-17" cy="-46" rx="9" ry="22" fill="#69b87e" transform="rotate(-32 -17 -46)"/><ellipse cx="17" cy="-46" rx="9" ry="22" fill="#5aa974" transform="rotate(32 17 -46)"/>`},
+ {id:'lamp',n:'Floor lamp',p:10,w:44,h:112,t:'f',d:`<ellipse cx="0" cy="-3" rx="16" ry="4" fill="#4a4a5a"/><rect x="-2" y="-84" width="4" height="82" fill="#4a4a5a"/><path d="M-20 -80 L-11 -110 H11 L20 -80Z" fill="#f3c969"/>`},
+ {id:'rug',n:'Round rug',p:12,w:170,h:44,t:'r',d:`<ellipse cx="0" cy="-22" rx="85" ry="20" fill="#e68aa5"/><ellipse cx="0" cy="-22" rx="58" ry="13" fill="#f8c9d6"/><ellipse cx="0" cy="-22" rx="28" ry="6" fill="#e68aa5"/>`},
+ {id:'clock',n:'Wall clock',p:6,w:46,h:46,t:'w',d:`<circle cx="0" cy="-23" r="22" fill="#fff" stroke="#4a4a5a" stroke-width="3"/><path d="M0 -23 V-36 M0 -23 L9 -18" stroke="#4a4a5a" stroke-width="3" stroke-linecap="round"/>`},
+ {id:'picture',n:'Painting',p:8,w:64,h:76,t:'w',d:`<rect x="-32" y="-76" width="64" height="76" rx="3" fill="#7a5a3e"/><rect x="-27" y="-71" width="54" height="66" fill="#f4eefc"/><circle cx="-4" cy="-44" r="14" fill="#f2a6b8"/><path d="M-27 -5 L-6 -30 L8 -16 L16 -26 L27 -5Z" fill="#7fc4a8"/>`},
+ {id:'shelf',n:'Wall shelf',p:12,w:104,h:44,t:'w',d:`<rect x="-52" y="-6" width="104" height="6" rx="2" fill="#a07a56"/><rect x="-40" y="-26" width="14" height="20" fill="#d9626b"/><rect x="-24" y="-30" width="12" height="24" fill="#5b8fd9"/><path d="M14 -6 L18 -22 H32 L36 -6Z" fill="#c8825a"/><circle cx="25" cy="-30" r="9" fill="#4c9a66"/>`},
+ {id:'window',n:'Window',p:15,w:96,h:104,t:'w',d:`<rect x="-48" y="-104" width="96" height="104" rx="4" fill="#fff"/><rect x="-42" y="-98" width="84" height="92" fill="#bfe3f7"/><circle cx="18" cy="-76" r="10" fill="#fff3b0"/><path d="M-42 -6 V-30 Q-20 -46 4 -30 T42 -34 V-6Z" fill="#9bd1a8"/><rect x="-2" y="-98" width="4" height="92" fill="#fff"/><rect x="-42" y="-54" width="84" height="4" fill="#fff"/>`},
+ {id:'bookshelf',n:'Bookshelf',p:24,w:84,h:132,t:'f',d:`<rect x="-40" y="-130" width="80" height="130" rx="3" fill="#a07a56"/><rect x="-35" y="-125" width="70" height="38" fill="#e9d9c3"/><rect x="-35" y="-82" width="70" height="38" fill="#e9d9c3"/><rect x="-35" y="-39" width="70" height="34" fill="#e9d9c3"/><rect x="-32" y="-115" width="8" height="28" fill="#d9626b"/><rect x="-22" y="-120" width="8" height="33" fill="#5b8fd9"/><rect x="-12" y="-112" width="8" height="25" fill="#6bbf8a"/><rect x="0" y="-118" width="9" height="31" fill="#f0b24a"/><rect x="-30" y="-74" width="9" height="30" fill="#8e6bd9"/><rect x="-19" y="-70" width="8" height="26" fill="#d9626b"/><rect x="14" y="-72" width="10" height="28" fill="#5b8fd9"/>`},
+ {id:'desk',n:'Desk',p:26,w:130,h:84,t:'f',d:`<rect x="-62" y="-50" width="124" height="8" rx="2" fill="#b78d66"/><rect x="-58" y="-42" width="7" height="42" fill="#8d6a49"/><rect x="51" y="-42" width="7" height="42" fill="#8d6a49"/><rect class="pc" style="cursor:pointer" x="-14" y="-82" width="36" height="24" rx="3" fill="#3b4058"/><rect class="pc" style="cursor:pointer" x="-10" y="-78" width="28" height="16" fill="#9fd3f2"/><rect x="2" y="-58" width="4" height="8" fill="#3b4058"/>`},
+ {id:'sofa',n:'Sofa',p:30,w:150,h:72,t:'f',d:`<rect x="-70" y="-70" width="140" height="44" rx="14" fill="#7b86d9"/><rect x="-75" y="-42" width="26" height="40" rx="10" fill="#6a75c9"/><rect x="49" y="-42" width="26" height="40" rx="10" fill="#6a75c9"/><rect x="-52" y="-36" width="104" height="32" rx="8" fill="#8f99e6"/><rect x="-60" y="-4" width="8" height="4" fill="#44456b"/><rect x="52" y="-4" width="8" height="4" fill="#44456b"/>`},
+ {id:'bed',n:'Bed',p:35,w:170,h:84,t:'f',d:`<rect x="-84" y="-80" width="14" height="80" rx="4" fill="#9a7452"/><rect x="-84" y="-34" width="168" height="26" rx="5" fill="#b78d66"/><rect x="-80" y="-48" width="160" height="22" rx="8" fill="#f2f0fb"/><rect x="-30" y="-48" width="110" height="22" rx="8" fill="#8fc7e8"/><rect x="-74" y="-56" width="38" height="12" rx="6" fill="#fff"/><rect x="-84" y="-8" width="8" height="8" fill="#7a5a3e"/><rect x="76" y="-8" width="8" height="8" fill="#7a5a3e"/>`},
+ {id:'cat',n:'Cat',p:40,w:64,h:46,t:'f',d:`<ellipse cx="0" cy="-14" rx="18" ry="13" fill="#e8995a"/><circle cx="14" cy="-26" r="10" fill="#e8995a"/><path d="M7 -33 L9 -44 L15 -35Z M16 -35 L21 -44 L23 -32Z" fill="#e8995a"/><path d="M-17 -10 Q-34 -12 -30 -28" stroke="#e8995a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="12" cy="-27" r="1.5" fill="#222"/><circle cx="18" cy="-27" r="1.5" fill="#222"/>`}
+];
+/* posters: two catalog entries; every copy keeps its own image */
+for (const [id, n, p, border] of [['poster', 'Poster', 60, false], ['framedposter', 'Bordered poster', 70, true]]) ITEMS.push({ id, n, p, t: 'w', poster: true, border });
+ITEMS.push({ id: 'carpet', n: 'Carpet', p: 50, t: 'r', poster: true, carpet: true, border: false });
+const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const WALLS = ['#f3e6ff','#e3f1fb','#ffe9e1','#e6f6ea','#fff6d9','#f7e1ee'], FLOORS = ['#d9bf9a','#c6a98a','#e8d9c3','#b9c4d4','#cfd9c2'];
+const RK = 'cloze-room-v1';
+const newUid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+let room = { coins: 0, items: [], wall: WALLS[0], floor: FLOORS[0] }; // items: one entry per copy {uid, id, x, y, on, img}
+let migrated = false;
+try {
+  const r = JSON.parse(localStorage.getItem(RK)); if (r && typeof r === 'object') room = { ...room, ...r };
+  if (r && !Array.isArray(r.items)) { // convert the old one-copy-per-item format
+    room.items = (r && r.owned || []).map(id => { const p = (r.placed || {})[id]; return { uid: newUid(), id, x: p ? p.x : 0, y: p ? p.y : 0, on: !!p, img: (r.posters || {})[id] }; });
+    delete room.owned; delete room.placed; delete room.posters;
+  }
+  for (const k of ['cloze-room-v3', 'cloze-room-v2']) { const n = JSON.parse(localStorage.getItem(k)); if (n) { room.coins = n.coins || 0; (n.owned || []).forEach(id => { if (!room.items.some(i => i.id === id)) room.items.push({ uid: newUid(), id, x: 0, y: 0, on: false }); }); migrated = true; break; } } // keep coins from later versions
+} catch {}
+const saveRoom = () => { try { localStorage.setItem(RK, JSON.stringify(room)); } catch {} };
+room.items = (room.items || []).map(i => i.id === 'borderedcarpet' ? { ...i, id: 'carpet' } : i).filter(i => byId[i.id]); // bordered carpets became plain carpets
+if (migrated) { saveRoom(); try { ['cloze-room-v3', 'cloze-room-v2'].forEach(k => localStorage.removeItem(k)); } catch {} } // one-time merge, so old saves can’t overwrite new coins
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const updCoins = () => { $('#coins').textContent = `Coins: ${room.coins}`; };
+const layer = it => it.t === 'w' ? 0 : it.t === 'r' ? 1 : 2;
+
+const escA = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const SQ = .35; // carpets are squished vertically to look like they lie flat on the floor
+const rawDims = (img, L, def) => { const ar = (img && img.ar) || def; return { w: Math.max(40, Math.round(ar >= 1 ? L : L * ar)), h: Math.max(40, Math.round(ar >= 1 ? L / ar : L)) }; };
+const posterDims = img => rawDims(img, 150, .75);
+const carpetDims = img => { const r = rawDims(img, 200, 1.5); return { w: r.w, h: Math.max(14, Math.round(r.h * SQ)) }; };
+const dimsOf = (it, img) => it.carpet ? carpetDims(img) : posterDims(img);
+function posterD(it, img){
+  const { w, h } = posterDims(img), b = it.border ? 7 : 0, x = -w / 2 + b, y = -h + b, iw = w - 2 * b, ih = h - 2 * b;
+  let s = it.border ? `<rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="#5a4636"/><rect x="${-w / 2 + 1.5}" y="${-h + 1.5}" width="${w - 3}" height="${h - 3}" fill="none" stroke="#8a6b52" stroke-width="1.5"/>` : '';
+  s += `<rect x="${x}" y="${y}" width="${iw}" height="${ih}" fill="#efeaf9"/><circle cx="${x + iw * .7}" cy="${y + ih * .3}" r="${Math.min(iw, ih) * .1}" fill="#f2c0cf"/><path d="M${x} ${y + ih} L${x + iw * .35} ${y + ih * .55} L${x + iw * .55} ${y + ih * .75} L${x + iw * .75} ${y + ih * .5} L${x + iw} ${y + ih}Z" fill="#b8c4ee"/>`;
+  if (img && img.src) s += `<image href="${escA(img.src)}" x="${x}" y="${y}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>`;
+  return s;
+}
+function carpetD(it, img){
+  const { w, h } = rawDims(img, 200, 1.5), b = it.border ? 8 : 0, x = -w / 2 + b, y = -h + b, iw = w - 2 * b, ih = h - 2 * b;
+  let s = it.border ? `<rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" rx="8" fill="#8a3f46"/><rect x="${-w / 2 + 3}" y="${-h + 3}" width="${w - 6}" height="${h - 6}" rx="6" fill="none" stroke="#e7b86a" stroke-width="2"/>` : '';
+  s += `<rect x="${x}" y="${y}" width="${iw}" height="${ih}" fill="#f0d9e2"/><path d="M0 ${y + ih * .15}L${iw * .28} ${y + ih / 2}L0 ${y + ih * .85}L${-iw * .28} ${y + ih / 2}Z" fill="#e68aa5"/><rect x="${x + ih * .08}" y="${y + ih * .08}" width="${iw - ih * .16}" height="${ih - ih * .16}" rx="6" fill="none" stroke="#e68aa5" stroke-width="3"/>`;
+  if (img && img.src) s += `<image href="${escA(img.src)}" x="${x}" y="${y}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice"/>`;
+  return `<g transform="scale(1 ${SQ})">${s}</g>`;
+}
+const artOf = (it, img) => it.carpet ? carpetD(it, img) : posterD(it, img);
+const maxScale = inst => { const it = byId[inst.id], d = dimsOf(it, inst.img); return it.carpet ? Math.min(3, 590 / d.w) : Math.min(3, 590 / d.w, 226 / d.h); }; // largest size that still fits on the wall
+const base = it => it.poster ? { ...dimsOf(it), d: artOf(it) } : it;          // default look, for shop previews
+const geom = inst => { const it = byId[inst.id]; if (!it.poster) return it; const s = inst.scale || 1, d = dimsOf(it, inst.img); return { w: d.w * s, h: d.h * s, d: `<g transform="scale(${s})">${artOf(it, inst.img)}</g>` }; }; // size and art of one copy
+const bounds = (it, g) => ({ x: [g.w / 2, 600 - g.w / 2], y: it.t === 'w' ? [g.h + 24, 250] : [it.t === 'r' ? 310 : 280, 396] });
+let sel = null; // selected poster copy
+
+function place(inst){
+  const it = byId[inst.id], g = geom(inst), n = room.items.filter(i => i.on).length, b = bounds(it, g);
+  inst.x = Math.round(clamp(110 + (n * 97) % 380, ...b.x)); inst.y = it.t === 'w' ? Math.round(clamp(g.h + 50, ...b.y)) : 340; inst.on = true;
+  if (it.poster) sel = inst.uid;
+}
+function renderScene(){
+  if (!room.items.some(i => i.uid === sel)) sel = null;
+  let s = `<rect width="600" height="400" fill="${room.wall}"/><rect y="262" width="600" height="138" fill="${room.floor}"/><rect y="256" width="600" height="8" fill="rgba(0,0,0,.14)"/>`;
+  room.items.filter(i => i.on).sort((a, b) => layer(byId[a.id]) - layer(byId[b.id]) || a.y - b.y).forEach(inst => {
+    const g = geom(inst);
+    s += `<g class="it" data-uid="${inst.uid}" transform="translate(${inst.x} ${inst.y})" style="cursor:grab">${g.d}${inst.uid === sel ? `<rect x="${-g.w / 2 - 3}" y="${-g.h - 3}" width="${g.w + 6}" height="${g.h + 6}" fill="none" stroke="#3b3fd8" stroke-width="2" stroke-dasharray="5 4" pointer-events="none"/><circle class="rz" cx="${g.w / 2}" cy="0" r="8" fill="#3b3fd8" stroke="#fff" stroke-width="2" style="cursor:ew-resize"/>` : ''}</g>`;
+  });
+  $('#room').innerHTML = s;
+}
+function renderRoom(){
+  updCoins(); renderScene();
+  const si = room.items.find(i => i.uid === sel);
+  $('#ppanel').innerHTML = si ? `<div class="pctl"><b>${byId[si.id].n}: choose its image</b><input type="text" id="url-img" placeholder="Image link (https://…)" aria-label="Image link"><div class="prow"><button class="ghost sm" data-seturl="1">Show image</button><label class="ghost sm filebtn">Choose file<input type="file" id="pfile" accept="image/*" hidden></label></div><label class="psz">Size <input type="range" id="psize" min="30" max="${Math.floor(maxScale(si) * 100)}" value="${Math.round((si.scale || 1) * 100)}" aria-label="Poster size"></label><div class="hint" id="pmsg"></div></div>` : '';
+  const sw = (list, key) => list.map(c => `<button class="sw" style="background:${c}" data-${key}="${c}" aria-pressed="${room[key] === c}" aria-label="${key} color ${c}"></button>`).join('');
+  $('#walls').innerHTML = sw(WALLS, 'wall'); $('#floors').innerHTML = sw(FLOORS, 'floor');
+  $('#shopgrid').innerHTML = ITEMS.map(it => {
+    const mine = room.items.filter(i => i.id === it.id), on = mine.filter(i => i.on).length, off = mine.length - on, g = base(it);
+    return `<div class="shopc"><svg viewBox="${-g.w / 2 - 4} ${-g.h - 4} ${g.w + 8} ${g.h + 8}" aria-hidden="true">${g.d}</svg><div><b>${it.n}</b></div>${mine.length ? `<div class="hint">Owned ${mine.length}${on ? `, ${on} placed` : ''}</div>` : ''}`
+      + `<button class="ghost sm" data-buy="${it.id}" ${room.coins < it.p ? 'disabled' : ''}>${mine.length ? 'Buy another' : 'Buy'} for ${it.p}</button>`
+      + (off ? ` <button class="ghost sm" data-place="${it.id}">Place (${off})</button>` : '') + (on ? ` <button class="ghost sm" data-away="${it.id}">Put away 1</button>` : '') + `</div>`;
+  }).join('');
+}
+$('#paneRoom').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.buy) { const it = byId[d.buy]; if (room.coins < it.p) return; room.coins -= it.p; sfx('buy'); const inst = { uid: newUid(), id: it.id, x: 0, y: 0, on: false }; room.items.push(inst); place(inst); }
+  else if (d.place) { const inst = room.items.find(i => i.id === d.place && !i.on); if (inst) place(inst); }
+  else if (d.away) { const inst = [...room.items].reverse().find(i => i.id === d.away && i.on); if (inst) inst.on = false; }
+  else if (d.wall) room.wall = d.wall; else if (d.floor) room.floor = d.floor; else if (d.seturl) { loadPosterUrl(); return; } else return;
+  saveRoom(); renderRoom();
+});
+let drag = null, resize = null;
+const svgPt = e => { const s = $('#room'), p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
+$('#room').addEventListener('pointerdown', e => {
+  if (e.target.classList && e.target.classList.contains('rz')) { // drag the corner dot to resize the selected poster
+    const inst = room.items.find(i => i.uid === sel);
+    if (inst) { resize = { inst }; $('#room').setPointerCapture(e.pointerId); e.preventDefault(); return; }
+  }
+  const g = e.target.closest('.it');
+  if (!g) { if (sel) { sel = null; renderRoom(); } return; }
+  const inst = room.items.find(i => i.uid === g.dataset.uid), q = svgPt(e);
+  drag = { inst, g, dx: inst.x - q.x, dy: inst.y - q.y, moved: false, pc: !!(e.target.classList && e.target.classList.contains('pc')) };
+  $('#room').setPointerCapture(e.pointerId); e.preventDefault();
+});
+$('#room').addEventListener('pointermove', e => {
+  if (resize) {
+    const i = resize.inst, q = svgPt(e);
+    i.scale = clamp(2 * (q.x - i.x) / dimsOf(byId[i.id], i.img).w, .3, maxScale(i));
+    const b = bounds(byId[i.id], geom(i)); i.x = clamp(i.x, ...b.x); i.y = clamp(i.y, ...b.y); renderScene();
+    const sl = $('#psize'); if (sl) sl.value = Math.round(i.scale * 100);
+    return;
+  }
+  if (!drag) return;
+  const i = drag.inst, b = bounds(byId[i.id], geom(i)), q = svgPt(e);
+  i.x = Math.round(clamp(q.x + drag.dx, ...b.x)); i.y = Math.round(clamp(q.y + drag.dy, ...b.y)); drag.moved = true;
+  drag.g.setAttribute('transform', `translate(${i.x} ${i.y})`);
+});
+const endDrag = () => {
+  if (resize) { resize = null; saveRoom(); renderRoom(); return; }
+  if (!drag) return;
+  const ns = byId[drag.inst.id].poster ? drag.inst.uid : null, wasPc = drag.pc && !drag.moved;
+  if (drag.moved) saveRoom();
+  if (drag.moved || ns !== sel) { sel = ns; renderRoom(); }
+  drag = null;
+  if (wasPc) openDvd();
+};
+$('#room').addEventListener('pointerup', endDrag); $('#room').addEventListener('pointercancel', endDrag);
+$('#room').addEventListener('dblclick', e => { const g = e.target.closest('.it'); const inst = g && room.items.find(i => i.uid === g.dataset.uid); if (inst) { inst.on = false; saveRoom(); renderRoom(); } });
+updCoins();
+
+/* ---------- Posters: show any image from a link (or a chosen file) on the selected poster ---------- */
+const pmsg = m => { const e = $('#pmsg'); if (e) e.textContent = m; };
+function setPoster(uid, src, ar){
+  const inst = room.items.find(i => i.uid === uid); if (!inst) return;
+  inst.img = { src, ar }; inst.scale = Math.min(inst.scale || 1, maxScale(inst)); const b = bounds(byId[inst.id], geom(inst)); inst.x = clamp(inst.x, ...b.x); inst.y = clamp(inst.y, ...b.y);
+  saveRoom(); renderRoom();
+}
+function resetPoster(uid, msg = 'Back to the default image.'){
+  const inst = room.items.find(i => i.uid === uid); if (!inst) return;
+  delete inst.img; inst.scale = Math.min(inst.scale || 1, maxScale(inst)); const b = bounds(byId[inst.id], geom(inst)); inst.x = clamp(inst.x, ...b.x); inst.y = clamp(inst.y, ...b.y);
+  saveRoom(); renderRoom(); pmsg(msg);
+}
+function loadPosterUrl(){
+  const uid = sel, url = $('#url-img').value.trim();
+  if (!/^https?:\/\//i.test(url)) return resetPoster(uid, 'That isn’t a valid image link, so the poster shows the default image.');
+  pmsg('Loading…');
+  const im = new Image();
+  im.onload = () => setPoster(uid, url, im.naturalWidth / im.naturalHeight);
+  im.onerror = () => resetPoster(uid, 'That isn’t a valid image link, so the poster shows the default image. If it is a real image, this page may be blocking remote images, so try “Choose file”.');
+  im.src = url;
+}
+function loadPosterFile(f){
+  const uid = sel; if (!f || !uid) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => { // shrink so it fits in browser storage
+      const sc = Math.min(1, 640 / Math.max(im.naturalWidth, im.naturalHeight)), cw = Math.round(im.naturalWidth * sc), ch = Math.round(im.naturalHeight * sc);
+      const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+      const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch); g.drawImage(im, 0, 0, cw, ch);
+      setPoster(uid, cv.toDataURL('image/jpeg', .85), cw / ch);
+    };
+    im.onerror = () => pmsg('That file isn’t an image I can read.');
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+$('#paneRoom').addEventListener('change', e => { if (e.target.id === 'pfile') loadPosterFile(e.target.files[0]); else if (e.target.id === 'psize') saveRoom(); });
+$('#paneRoom').addEventListener('input', e => {
+  if (e.target.id !== 'psize') return;
+  const i = room.items.find(x => x.uid === sel); if (!i) return;
+  i.scale = e.target.value / 100; const b = bounds(byId[i.id], geom(i)); i.x = clamp(i.x, ...b.x); i.y = clamp(i.y, ...b.y); renderScene();
+});
+
+/* ---------- Energy and quests ---------- */
+const GK = 'cloze-game-v1', REFILL_COST = 5, REFILL_AMT = 20, QUESTS = 3;
+const ENERGY_MAX = 100;
+function normChests(c){ // accepts the old list format or {common, rare, legendary}
+  const o = { common: 0, rare: 0, legendary: 0 };
+  if (Array.isArray(c)) o.common = Math.min(500, c.length);
+  else if (c && typeof c === 'object') Object.keys(o).forEach(r => { o[r] = clamp(Math.floor(+c[r]) || 0, 0, 500); });
+  return o;
+}
+let game = { energy: 50, quests: [], chests: { common: 0, rare: 0, legendary: 0 } }, endedEarly = false;
+try { const g = JSON.parse(localStorage.getItem(GK)); if (g && typeof g === 'object') game = { ...game, ...g }; } catch {}
+const saveGame = () => { try { localStorage.setItem(GK, JSON.stringify(game)); } catch {} };
+const pick = a => a[Math.random() * a.length | 0];
+const newQuest = () => { const type = Math.random() < .5 ? 'row' : 'total'; return { type, n: pick(type === 'row' ? [3, 4, 5, 7, 10] : [5, 8, 10, 15, 20]), progress: 0, done: false }; };
+const reward = q => q.type === 'row' ? 2 * q.n : q.n;
+const qText = q => q.type === 'row' ? `Get ${q.n} questions correct in a row` : `Get ${q.n} questions correct`;
+game.energy = Math.min(ENERGY_MAX, game.energy); game.chests = normChests(game.chests);
+while (game.quests.length < QUESTS) game.quests.push(newQuest());
+function updEnergy(){
+  const t = `Energy: ${game.energy} / ${ENERGY_MAX}`;
+  $('#energy').textContent = t; $('#qenergy').textContent = trial ? `Time ${fmt(trialEnd - Date.now())}` : t; $('#qpEnergy').textContent = t;
+}
+function onAnswer(good){ // returns true if a quest was just completed
+  let finished = false;
+  game.quests.forEach(q => {
+    if (q.done) return;
+    if (q.type === 'row') q.progress = good ? q.progress + 1 : 0; else if (good) q.progress++;
+    if (q.progress >= q.n) { q.done = true; finished = true; }
+  });
+  saveGame(); updEnergy(); return finished;
+}
+const ENERGY_PER_COIN = 8; // half of the shop rate (20 energy for 5 coins = 4 per coin)
+function addEnergy(n){ // adds energy; anything past the cap becomes coins, with leftovers carried over
+  const total = game.energy + n;
+  if (total <= ENERGY_MAX) { game.energy = total; return { gained: n, coins: 0 }; }
+  const excess = total - ENERGY_MAX, pool = (game.overflow || 0) + excess, coins = Math.floor(pool / ENERGY_PER_COIN);
+  game.energy = ENERGY_MAX; game.overflow = pool % ENERGY_PER_COIN; room.coins += coins; saveRoom(); updCoins();
+  return { gained: n - excess, coins };
+}
+function payRefill(){
+  if (room.coins < REFILL_COST || game.energy >= ENERGY_MAX) return false;
+  room.coins -= REFILL_COST; addEnergy(REFILL_AMT); sfx('energy'); saveRoom(); saveGame(); updCoins(); updEnergy(); return true;
+}
+/* ---------- Chests and quests ---------- */
+const RAR = ['common', 'rare', 'legendary'];
+const CHEST = {
+  common: { name: 'Common', blurb: 'Energy', body: '#9c6b3c', lid: '#b98550', band: '#5e4125', lock: '#e2c779' },
+  rare: { name: 'Rare', blurb: 'Energy or coins', body: '#3a64a8', lid: '#5a8ed8', band: '#d3deef', lock: '#f3f7ff' },
+  legendary: { name: 'Legendary', blurb: 'Furniture, coins or energy', body: '#6a3fb5', lid: '#8d62dc', band: '#f0c24a', lock: '#ffe58f' }
+};
+const qRarity = q => reward(q) >= 15 ? 'rare' : 'common'; // bigger quests give rare chests
+const spark = (x, y, s) => `<path d="M${x} ${y - s}L${x + s * .35} ${y - s * .35}L${x + s} ${y}L${x + s * .35} ${y + s * .35}L${x} ${y + s}L${x - s * .35} ${y + s * .35}L${x - s} ${y}L${x - s * .35} ${y - s * .35}Z" fill="#fff4b8"/>`;
+function chestIcon(r, size = 44){
+  const c = CHEST[r];
+  return `<svg class="chest ${r}" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="22" width="36" height="20" rx="3" fill="${c.body}"/><path d="M6 24V18Q6 8 24 8Q42 8 42 18V24Z" fill="${c.lid}"/><rect x="6" y="22" width="36" height="3" fill="${c.band}"/><rect x="12" y="12" width="4" height="30" fill="${c.band}" opacity=".85"/><rect x="32" y="12" width="4" height="30" fill="${c.band}" opacity=".85"/><rect x="20" y="20" width="8" height="10" rx="2" fill="${c.lock}" stroke="rgba(0,0,0,.35)"/><circle cx="24" cy="25" r="1.6" fill="rgba(0,0,0,.45)"/>${r === 'legendary' ? spark(41, 8, 5) + spark(8, 12, 3.5) : r === 'rare' ? spark(40, 9, 3.5) : ''}</svg>`;
+}
+const questIcon = type => type === 'row'
+  ? `<svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2C16 8 22 10 22 17A8 8 0 0 1 6 17C6 12 10 11 11 7C12 8 13 9 13 10C14 8 14 5 14 2Z" fill="#f08a3c"/><path d="M14 13C15 16 18 17 18 20A4 4 0 0 1 10 20C10 17 13 16 14 13Z" fill="#ffd36b"/></svg>`
+  : `<svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="#e8ecff" stroke="#6a75e0" stroke-width="2"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="#6a75e0" stroke-width="2"/><circle cx="14" cy="14" r="2.5" fill="#d9626b"/></svg>`;
+const ICON_ENERGY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14H11L10 22L20 9H13Z" fill="#f2c94c" stroke="#b8901c" stroke-width="1"/></svg>`;
+const ICON_COIN = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2c94c" stroke="#b8901c" stroke-width="1.5"/><circle cx="12" cy="12" r="6" fill="none" stroke="#b8901c" stroke-width="1.5"/></svg>`;
+
+function renderQuests(){
+  updEnergy(); $('#refillNow').textContent = `Buy ${REFILL_AMT} energy for ${REFILL_COST} coins`; $('#refillNow').disabled = room.coins < REFILL_COST || game.energy >= ENERGY_MAX; $('#adNow').disabled = game.energy >= ENERGY_MAX;
+  const c = game.chests;
+  $('#chestShelf').innerHTML = RAR.map((r, k) => `<div class="cbox ${r}">${chestIcon(r, 52)}<b>${CHEST[r].name}</b><span class="hint">${CHEST[r].blurb}</span><span class="cnt">×${c[r]}</span><button class="ghost sm" data-open="${r}" ${c[r] ? '' : 'disabled'}>Open</button>${k < 2 ? `<button class="ghost sm" data-trade="${r}" ${c[r] >= 5 ? '' : 'disabled'}>Trade 5 for 1 ${CHEST[RAR[k + 1]].name.toLowerCase()}</button>` : ''}</div>`).join('');
+  $('#questList').innerHTML = game.quests.map((q, i) => {
+    const r = qRarity(q);
+    const prog = q.type === 'row' ? `<div class="pips">${Array.from({ length: q.n }, (_, k) => `<i class="${k < q.progress ? 'on' : ''}"></i>`).join('')}</div>` : `<div class="qbar"><i style="width:${Math.min(100, q.progress / q.n * 100)}%"></i></div>`;
+    return `<div class="quest ${r}${q.done ? ' done' : ''}"><div class="qicon">${questIcon(q.type)}</div><div class="qmain"><b>${qText(q)}</b>${prog}<div class="hint">${q.progress} / ${q.n} · ${q.type === 'row' ? 'resets on a wrong answer' : 'keeps counting'}</div></div><div class="qrew">${chestIcon(r, 40)}<span class="hint">${CHEST[r].name}</span>${q.done ? `<button class="primary sm" data-claim="${i}">Claim</button>` : ''}</div></div>`;
+  }).join('');
+}
+$('#paneQuests').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t || t.disabled) return; const d = t.dataset;
+  if (d.claim !== undefined) { const i = +d.claim, q = game.quests[i]; if (!q || !q.done) return; const r = qRarity(q); sfx('quest'); game.chests[r]++; game.quests[i] = newQuest(); saveGame(); $('#qmsg').textContent = `You earned a ${r} chest!`; }
+  else if (d.open) { $('#qmsg').textContent = ''; const res = openChest(d.open); if (res) showReveal(d.open, res); }
+  else if (d.trade) { if (game.chests[d.trade] < 5) return; game.chests[d.trade] -= 5; const up = RAR[RAR.indexOf(d.trade) + 1]; game.chests[up]++; sfx('buy'); saveGame(); $('#qmsg').textContent = `Traded 5 ${d.trade} chests for 1 ${up} chest.`; }
+  else if (t.id === 'adNow') { watchAd(() => { $('#qmsg').textContent = `+${AD_ENERGY} energy from the ad.`; renderQuests(); }); return; }
+  else if (t.id === 'refillNow') { $('#qmsg').textContent = payRefill() ? `Energy refilled.` : game.energy >= ENERGY_MAX ? 'Your energy is already full.' : 'Not enough coins.'; }
+  renderQuests();
+});
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function openChest(r){ // common: energy | rare: energy 60%, coins 40% | legendary: furniture 50%, coins 30%, energy 20%
+  if (!game.chests[r]) return null;
+  game.chests[r]--; const x = Math.random(); let res;
+  if (r === 'common') res = { kind: 'energy', n: ri(6, 14) };
+  else if (r === 'rare') res = x < .6 ? { kind: 'energy', n: ri(18, 30) } : { kind: 'coins', n: ri(4, 9) };
+  else res = x < .5 ? { kind: 'item', it: pick(ITEMS) } : x < .8 ? { kind: 'coins', n: ri(12, 24) } : { kind: 'energy', n: ri(40, 60) };
+  if (res.kind === 'energy') {
+    const e = addEnergy(res.n);
+    res.note = e.coins ? `${e.gained} went to your meter and the rest became ${e.coins} coin${e.coins > 1 ? 's' : ''}.` : e.gained < res.n ? 'Your energy is full, so the excess is saved toward your next coin.' : '';
+  } else if (res.kind === 'coins') { room.coins += res.n; saveRoom(); updCoins(); }
+  else { room.items.push({ uid: newUid(), id: res.it.id, x: 0, y: 0, on: false }); saveRoom(); res.note = 'Find it in the Room tab and press Place.'; }
+  saveGame(); return res;
+}
+function showReveal(r, res){
+  sfx(r === 'legendary' ? 'legend' : 'chest');
+  let icon, label;
+  if (res.kind === 'energy') { icon = ICON_ENERGY; label = `+${res.n} energy`; }
+  else if (res.kind === 'coins') { icon = ICON_COIN; label = `+${res.n} coins`; }
+  else { const g = base(res.it); icon = `<svg viewBox="${-g.w / 2 - 4} ${-g.h - 4} ${g.w + 8} ${g.h + 8}" aria-hidden="true">${g.d}</svg>`; label = `A ${res.it.n.toLowerCase()}!`; }
+  $('#reveal').innerHTML = `<div class="reveal ${r}"><div class="rchest">${chestIcon(r, 72)}</div><div class="rres">${icon}<div><b>${label}</b><div class="hint">${res.note || ''}</div></div></div></div>`;
+}
+function showRefill(){ // out of energy: pay coins to continue, or end the quiz
+  if (qi === 0) { $('#sent').textContent = ''; $('#opts').textContent = ''; $('#fb').textContent = ''; }
+  $('#next').classList.add('hide'); $('#refill').classList.remove('hide');
+  $('#refillText').textContent = room.coins >= REFILL_COST ? `Pay ${REFILL_COST} coins for ${REFILL_AMT} more energy to keep going.` : `You need ${REFILL_COST} coins but have ${room.coins}. End the quiz to bank your score as coins, or finish quests to earn chests.`;
+  $('#payBtn').textContent = `Pay ${REFILL_COST} coins for ${REFILL_AMT} energy`; $('#payBtn').disabled = room.coins < REFILL_COST;
+}
+const gate = () => !trial && game.energy <= 0 ? showRefill() : renderQ();
+$('#payBtn').addEventListener('click', () => { if (payRefill()) renderQ(); });
+$('#endBtn').addEventListener('click', () => { endedEarly = true; questions = questions.slice(0, qi); finish(); });
+updEnergy();
+
+/* ---------- Cheat code: up up down down left right left right, then the Play and Workshop tabs ---------- */
+const CODE = ['up','up','down','down','left','right','left','right','play','workshop'];
+let ci = 0, toastT = 0;
+function cheat(tok){
+  ci = tok === CODE[ci] ? ci + 1 : (tok === CODE[0] ? 1 : 0);
+  if (ci < CODE.length) return;
+  ci = 0; room.coins += 1000; saveRoom(); updCoins(); sfx('win');
+  const el = $('#toast'); el.textContent = 'Cheat code accepted: +1000 coins'; el.classList.remove('hide');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('hide'), 3000);
+}
+addEventListener('keydown', e => {
+  if (e.target.matches && e.target.matches('input,textarea,select')) return;
+  const m = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' }[e.key]; if (m) cheat(m);
+});
+
+/* ---------- Sound effects (synthesized with Web Audio, no files) ---------- */
+let AC = null, soundOn = true;
+try { soundOn = localStorage.getItem('cloze-sound') !== 'off'; } catch {}
+function beep(f, at, dur, type = 'sine', vol = .12, to){
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at;
+  o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur + .02);
+}
+const SFX = {
+  click: () => beep(900, 0, .04, 'square', .03),
+  right: () => { beep(660, 0, .1, 'triangle'); beep(990, .09, .18, 'triangle'); },
+  wrong: () => beep(200, 0, .28, 'sawtooth', .1, 90),
+  win: () => [523, 659, 784, 1047].forEach((f, i) => beep(f, i * .11, .22, 'triangle')),
+  buy: () => { beep(784, 0, .08, 'triangle'); beep(988, .08, .08, 'triangle'); beep(1319, .16, .2, 'triangle'); },
+  energy: () => beep(300, 0, .3, 'sine', .14, 900),
+  quest: () => [659, 784, 988].forEach((f, i) => beep(f, i * .09, .16, 'triangle')),
+  chest: () => { beep(220, 0, .3, 'sawtooth', .05, 440); [880, 1175, 1568].forEach((f, i) => beep(f, .25 + i * .07, .15, 'sine', .08)); },
+  legend: () => { beep(150, 0, .5, 'sawtooth', .06, 600); [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => beep(f, .3 + i * .08, .3, 'triangle', .1)); },
+  ad: () => { beep(520, 0, .1); beep(390, .12, .14); },
+  bounce: () => beep(440, 0, .05, 'square', .04),
+  dvd: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => beep(f, i * .09, .2, 'square', .07))
+};
+function sfx(n){ if (!soundOn) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); SFX[n](); } catch {} }
+const showSnd = () => { $('#sndBtn').textContent = `Sound: ${soundOn ? 'on' : 'off'}`; $('#sndBtn').setAttribute('aria-pressed', soundOn); };
+$('#sndBtn').addEventListener('click', () => { soundOn = !soundOn; try { localStorage.setItem('cloze-sound', soundOn ? 'on' : 'off'); } catch {} showSnd(); });
+addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && !b.disabled && !b.classList.contains('opt')) sfx('click'); });
+showSnd();
+
+/* ---------- Easter egg: click the computer on the desk ---------- */
+const DW = 480, DH = 300, LW = 88, LH = 44, WT = DW - LW, HT = DH - LH, DA = 11, DB = 7, DVX = 110;
+const TT = DA * WT / DVX, DVY = DB * HT / TT; // the logo reaches a corner every TT seconds
+let dvdRaf = 0, dvdLast = 0, dvdTime = 0, dvdBx = 0, dvdBy = 0, dvdHits = 0, dvdHue = 200, dvdMsgT = 0;
+const tri = (p, m) => m - Math.abs((((p % (2 * m)) + 2 * m) % (2 * m)) - m);
+const dvdPos = t => ({ x: tri(DVX * t, WT), y: tri(DVY * t, HT), bx: Math.floor(DVX * t / WT), by: Math.floor(DVY * t / HT) });
+function dvdCorner(){
+  dvdHits++; $('#dvdInfo').textContent = `Corner hits: ${dvdHits}`;
+  const full = game.energy >= ENERGY_MAX;
+  const before = game.energy; game.energy = Math.min(ENERGY_MAX, before + 5); saveGame(); updEnergy(); sfx('dvd'); // +5 energy, capped at the max (nothing converted to coins)
+  const m = $('#dvdMsg'); m.textContent = full ? 'CORNER! (energy already full)' : `CORNER! +${game.energy - before} energy`; m.classList.add('show');
+  clearTimeout(dvdMsgT); dvdMsgT = setTimeout(() => m.classList.remove('show'), 1800);
+}
+function dvdTick(now){
+  dvdRaf = 0; if ($('#dvdOv').classList.contains('hide')) return;
+  dvdTime += Math.min(.1, (now - dvdLast) / 1000); dvdLast = now;
+  const p = dvdPos(dvdTime), el = $('#dvdLogo');
+  el.style.left = p.x / DW * 100 + '%'; el.style.top = p.y / DH * 100 + '%';
+  const bx = p.bx !== dvdBx, by = p.by !== dvdBy; dvdBx = p.bx; dvdBy = p.by;
+  if (bx || by) { dvdHue = (dvdHue + 67) % 360; el.style.color = `hsl(${dvdHue} 90% 60%)`; if (bx && by) dvdCorner(); else sfx('bounce'); }
+  dvdRaf = requestAnimationFrame(dvdTick);
+}
+function openDvd(){
+  if (!$('#dvdOv').classList.contains('hide')) return;
+  $('#dvdOv').classList.remove('hide'); dvdTime = TT - 8; // first corner about 8 seconds in
+  const p = dvdPos(dvdTime); dvdBx = p.bx; dvdBy = p.by; dvdHits = 0; $('#dvdInfo').textContent = ''; $('#dvdMsg').classList.remove('show');
+  dvdLast = performance.now(); dvdRaf = requestAnimationFrame(dvdTick); $('#dvdClose').focus();
+}
+function closeDvd(){ $('#dvdOv').classList.add('hide'); cancelAnimationFrame(dvdRaf); dvdRaf = 0; }
+$('#dvdClose').addEventListener('click', closeDvd);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#dvdOv').classList.contains('hide')) closeDvd(); });
+
+/* ---------- Pretend ads: watch a 10-second ad for 5 energy ---------- */
+const AD_SECS = 10, AD_ENERGY = 5;
+const ADS = [
+  { name: 'Sparkle Soda', slogan: 'Taste the bubbles!', c1: '#ff7eb3', c2: '#ff758c', art: '<circle cx="60" cy="80" r="22" fill="#fff" opacity=".45"/><circle cx="110" cy="40" r="13" fill="#fff" opacity=".55"/><circle cx="170" cy="85" r="28" fill="#fff" opacity=".35"/><circle cx="240" cy="45" r="17" fill="#fff" opacity=".5"/><circle cx="285" cy="90" r="10" fill="#fff" opacity=".6"/>' },
+  { name: 'CloudNap Pillows', slogan: 'Sleep like a cat.', c1: '#7aa7ff', c2: '#5b6ee1', art: '<path d="M70 100a24 24 0 0 1 4-47 32 32 0 0 1 60-8 28 28 0 0 1 36 28 20 20 0 0 1-2 27Z" fill="#fff" opacity=".85"/><path d="M200 90a16 16 0 0 1 3-31 22 22 0 0 1 42-5 19 19 0 0 1 24 19 14 14 0 0 1-1 17Z" fill="#fff" opacity=".6"/>' },
+  { name: 'Turbo Toast', slogan: 'Now with 20% more toast.', c1: '#ffb347', c2: '#ff8c42', art: '<path d="M120 105V68a22 22 0 0 1 8-42 26 26 0 0 1 48-4 22 22 0 0 1 12 46v37Z" fill="#f2c58b"/><path d="M134 98V70a14 14 0 0 1 5-27 17 17 0 0 1 31-2 14 14 0 0 1 8 29v28Z" fill="#fbe3bd"/><path d="M215 40l20 12M222 70h26M212 96l20-10" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>' }
+];
+let adT = 0, adDone = null;
+function closeAd(){ clearInterval(adT); $('#adOv').classList.add('hide'); adDone = null; }
+function watchAd(done){
+  if (game.energy >= ENERGY_MAX || !$('#adOv').classList.contains('hide')) return;
+  const a = pick(ADS), total = AD_SECS * 1000; let left = total, last = Date.now();
+  $('#adArt').innerHTML = `<div class="adart" style="background:linear-gradient(135deg,${a.c1},${a.c2})"><svg viewBox="0 0 320 120" aria-hidden="true">${a.art}</svg><div class="adname">${a.name}</div><div>${a.slogan}</div><span class="adtag">AD</span></div>`;
+  $('#adOv').classList.remove('hide'); $('#adGo').disabled = true; adDone = done; sfx('ad');
+  const tick = () => { // the clock pauses while the tab is hidden, like a real ad
+    const now = Date.now(); if (!document.hidden) left -= now - last; last = now;
+    $('#adTime').textContent = left > 0 ? `Reward in ${Math.ceil(left / 1000)}s` : 'Thanks for watching!';
+    $('#adProg').style.width = Math.min(100, (1 - left / total) * 100) + '%';
+    if (left <= 0) { clearInterval(adT); $('#adGo').disabled = false; $('#adGo').focus(); }
+  };
+  clearInterval(adT); adT = setInterval(tick, 100); tick();
+}
+$('#adGo').addEventListener('click', () => { const cb = adDone; addEnergy(AD_ENERGY); sfx('energy'); saveGame(); updEnergy(); closeAd(); if (cb) cb(); });
+$('#adCancel').addEventListener('click', closeAd);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#adOv').classList.contains('hide')) closeAd(); });
+$('#adBtn').addEventListener('click', () => watchAd(() => { if (game.energy > 0) renderQ(); }));
+
+/* ---------- Save file: back up or move your progress ---------- */
+function cleanRoom(r){
+  const out = { coins: Math.max(0, Math.floor(+r.coins) || 0), items: [], wall: WALLS.includes(r.wall) ? r.wall : WALLS[0], floor: FLOORS.includes(r.floor) ? r.floor : FLOORS[0] };
+  (Array.isArray(r.items) ? r.items : []).forEach(i => {
+    if (i && i.id === 'borderedcarpet') i = { ...i, id: 'carpet' };
+    if (!i || !byId[i.id]) return;
+    const o = { uid: String(i.uid || newUid()), id: i.id, x: +i.x || 0, y: +i.y || 0, on: !!i.on };
+    if (byId[i.id].poster && i.img && typeof i.img.src === 'string' && /^(https?:\/\/|data:image\/)/i.test(i.img.src) && +i.img.ar > 0) o.img = { src: i.img.src, ar: +i.img.ar };
+    if (byId[i.id].poster && +i.scale > 0) o.scale = clamp(+i.scale, .3, maxScale(o));
+    const b = bounds(byId[o.id], geom(o)); o.x = clamp(o.x, ...b.x); o.y = clamp(o.y, ...b.y);
+    out.items.push(o);
+  });
+  return out;
+}
+function cleanGame(g){
+  const e = Math.floor(+g.energy);
+  const quests = (Array.isArray(g.quests) ? g.quests : []).filter(q => q && (q.type === 'row' || q.type === 'total') && q.n > 0 && q.n <= 50).slice(0, QUESTS)
+    .map(q => ({ type: q.type, n: Math.floor(q.n), progress: Math.max(0, Math.floor(+q.progress) || 0), done: !!q.done }));
+  while (quests.length < QUESTS) quests.push(newQuest());
+  return { energy: isFinite(e) ? clamp(e, 0, ENERGY_MAX) : 50, overflow: clamp(Math.floor(+g.overflow) || 0, 0, ENERGY_PER_COIN - 1), quests,
+    chests: normChests(g.chests) };
+}
+$('#saveBtn').addEventListener('click', async () => {
+  const m = $('#saveMsg');
+  try {
+    const blob = new Blob([JSON.stringify({ format: 'bookcloze-save', version: 1, savedAt: new Date().toISOString(), room, game })], { type: 'application/json' });
+    const name = `book-cloze-save-${new Date().toISOString().slice(0, 10)}.json`;
+    let dl = null; try { dl = window.claude ? await window.claude.use('downloads') : null; } catch {}
+    if (dl) await dl.save({ filename: name, data: blob }); else saveBlob(blob, name);
+    m.style.color = 'var(--ok)'; m.textContent = 'Save file created.';
+  } catch (e) { m.style.color = 'var(--bad)'; m.textContent = e && e.code === 'declined' ? 'Save cancelled.' : (e && e.message) || 'Couldn’t create the save file.'; }
+});
+let pendingSave = null;
+$('#loadFile').addEventListener('change', async () => {
+  const f = $('#loadFile').files[0], info = $('#loadInfo'); pendingSave = null; $('#loadBtns').classList.add('hide'); info.textContent = ''; $('#saveMsg').textContent = '';
+  if (!f) return;
+  try {
+    const j = JSON.parse(await f.text()); if (j.format !== 'bookcloze-save' || !j.room || !j.game) throw 0;
+    pendingSave = { room: cleanRoom(j.room), game: cleanGame(j.game) };
+    const d = new Date(j.savedAt), when = isNaN(d) ? 'an unknown time' : d.toLocaleString();
+    info.textContent = `Save from ${when}: ${pendingSave.room.coins} coins, ${pendingSave.room.items.length} furniture pieces, ${pendingSave.game.energy} energy, ${Object.values(pendingSave.game.chests).reduce((a, b) => a + b, 0)} chests. Loading replaces your current progress.`;
+    $('#loadBtns').classList.remove('hide');
+  } catch { info.textContent = 'That doesn’t look like a Book Cloze save file.'; }
+});
+$('#loadGo').addEventListener('click', () => {
+  if (!pendingSave) return;
+  room = pendingSave.room; game = pendingSave.game; pendingSave = null; sel = null;
+  saveRoom(); saveGame(); updCoins(); updEnergy();
+  $('#loadBtns').classList.add('hide'); $('#loadFile').value = ''; $('#loadInfo').textContent = 'Save loaded.';
+});
+$('#loadNo').addEventListener('click', () => { pendingSave = null; $('#loadBtns').classList.add('hide'); $('#loadFile').value = ''; $('#loadInfo').textContent = ''; });
+
+/* ---------- Parsing ---------- */
+function parseWords(t){
+  return [...new Set(t.split(/[\n,;]+/).map(w => w.trim().toLowerCase()).filter(w => /^[a-z][a-z'-]*$/.test(w)))];
+}
+async function extractSentences(bytes){
+  const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+  const n = Math.min(pdf.numPages, 400); let text = '';
+  for (let i = 1; i <= n; i++) {
+    const c = await (await pdf.getPage(i)).getTextContent();
+    text += c.items.map(x => x.str + (x.hasEOL ? '\n' : ' ')).join('') + ' ';
+    if (i % 5 === 0 || i === n) $('#msg').textContent = `Reading page ${i} of ${n}…`;
+  }
+  text = text.replace(/-\n\s*/g, '').replace(/\s+/g, ' ');
+  const all = text.match(/[^.!?]+[.!?]+["”’']?/g) || [];
+  return all.map(s => s.trim()).filter(s => s.length >= 40 && s.length <= 220 && /^[A-Z“"‘']/.test(s));
+}
+
+/* ---------- Questions ---------- */
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const addSuffix = (w, s) => (w.endsWith('e') && s.startsWith('e')) ? w + s.slice(1) : w + s;
+
+function buildQuestions(n = TOTAL){
+  const cands = {};
+  for (const w of wordList) {
+    const re = new RegExp(`(?<![A-Za-z])${esc(w)}(s|ed|ing|ly)?(?![A-Za-z])`, 'i');
+    cands[w] = shuffle(sentences.filter(s => re.test(s)).map(s => ({ w, s, m: s.match(re) })));
+  }
+  const out = [], used = new Set();
+  let progress = true;
+  while (out.length < n && progress) {
+    progress = false;
+    for (const w of shuffle(wordList.slice())) {
+      if (out.length >= n) break;
+      const c = cands[w].find(x => !used.has(x.s));
+      if (!c) continue;
+      used.add(c.s); progress = true;
+      const surface = c.m[0], suffix = c.m[1] || '', pre = c.s.slice(0, c.m.index), post = c.s.slice(c.m.index + surface.length);
+      const cap = surface[0] === surface[0].toUpperCase();
+      const fix = t => cap ? t[0].toUpperCase() + t.slice(1) : t;
+      const answer = fix(surface);
+      const wrong = shuffle(wordList.filter(x => x !== w)).slice(0, 3).map(x => fix(addSuffix(x, suffix)));
+      out.push({ pre, post, answer, options: shuffle([answer, ...wrong]) });
+    }
+  }
+  return shuffle(out);
+}
+
+/* ---------- Quiz flow ---------- */
+function show(id){ for (const s of ['setup','quiz','result']) $('#'+s).classList.toggle('hide', s !== id); window.scrollTo(0, 0); if (id === 'setup' && !$('#paneRoom').classList.contains('hide')) renderRoom(); }
+
+$('#start').addEventListener('click', async () => {
+  const msg = $('#msg'); msg.classList.remove('hide'); msg.style.color = 'var(--muted)';
+  $('#start').disabled = true;
+  try {
+    if (!sentences) sentences = await extractSentences(bundle.bytes.slice());
+    wordList = parseWords(bundle.words.join('\n'));
+    if (wordList.length < 4) throw new Error('This quiz file needs at least 4 words.');
+    if (bundle.mode === 'trial') {
+      const cost = 5 * bundle.minutes;
+      if (game.energy < cost) throw new Error(`This time trial costs ${cost} energy and you have ${game.energy}. Get more in the Quests tab (ads, coins or quests).`);
+      questions = buildQuestions(400); let guard = 0; // enough questions that you can't run out; repeats are reshuffled
+      while (questions.length && questions.length < 200 && guard++ < 50) questions = questions.concat(buildQuestions(400));
+    } else questions = buildQuestions(bundle.questions);
+    if (questions.length === 0) throw new Error('None of the words appear in usable sentences in this PDF. Check the spelling, or try a text-based PDF (scanned pages have no readable text).');
+    msg.classList.add('hide'); startQuiz();
+  } catch (e) {
+    msg.style.color = 'var(--bad)'; msg.textContent = e.message || 'Couldn’t read that PDF.';
+  }
+  $('#start').disabled = false;
+});
+
+function startQuiz(){
+  qi = 0; score = 0; right = 0; missed = []; endedEarly = false; trial = bundle.mode === 'trial'; clearTimeout(advT); clearInterval(trialT);
+  if (trial) { game.energy -= 5 * bundle.minutes; saveGame(); updEnergy(); trialTotal = bundle.minutes * 60000; trialEnd = Date.now() + trialTotal; trialT = setInterval(trialTick, 250); trialTick(); }
+  show('quiz'); gate();
+}
+function trialTick(){
+  const left = trialEnd - Date.now();
+  $('#qenergy').textContent = `Time ${fmt(left)}`; $('#prog').style.width = Math.min(100, (1 - left / trialTotal) * 100) + '%';
+  if (left <= 0) { const n = right + missed.length; questions = questions.slice(0, n); finish(); } // the unanswered question doesn't count
+}
+function advance(){ qi++; qi < questions.length ? gate() : finish(); }
+
+function renderQ(){
+  const q = questions[qi];
+  $('#qn').textContent = trial ? `Question ${qi + 1}` : `Question ${qi + 1} of ${questions.length}`;
+  $('#score').textContent = `Score: ${score}`;
+  if (!trial) $('#prog').style.width = (qi / questions.length * 100) + '%';
+  const p = $('#sent'); p.textContent = '';
+  const blank = document.createElement('span'); blank.className = 'blank'; blank.textContent = '\u00a0';
+  p.append(q.pre, blank, q.post);
+  const box = $('#opts'); box.textContent = '';
+  q.options.forEach(o => {
+    const b = document.createElement('button'); b.className = 'opt'; b.textContent = o;
+    b.onclick = () => answer(b, o, blank); box.append(b);
+  });
+  $('#fb').textContent = ''; $('#next').classList.add('hide'); $('#refill').classList.add('hide'); updEnergy();
+}
+
+function answer(btn, choice, blank){
+  const q = questions[qi], good = choice === q.answer;
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.textContent === q.answer) b.classList.add('ok'); });
+  blank.textContent = q.answer; blank.classList.add(good ? 'ok' : 'bad');
+  if (!trial) game.energy = Math.max(0, game.energy - (good ? 1 : 2)); sfx(good ? 'right' : 'wrong');
+  const questDone = onAnswer(good);
+  if (good) { score++; right++; $('#fb').textContent = `Correct. +1 point${trial ? '' : ', −1 energy'}`; $('#fb').style.color = 'var(--ok)'; }
+  else { score--; btn.classList.add('bad'); missed.push(q); $('#fb').textContent = `Not quite. −1 point${trial ? '' : ', −2 energy'}`; $('#fb').style.color = 'var(--bad)'; }
+  if (questDone) $('#fb').textContent += ' Quest complete! Claim it in the Quests tab.';
+  $('#score').textContent = `Score: ${score}`;
+  if (!trial) $('#prog').style.width = ((qi + 1) / questions.length * 100) + '%';
+  const nx = $('#next'); nx.textContent = qi + 1 < questions.length ? 'Next question' : 'See results';
+  nx.classList.remove('hide'); nx.focus();
+  if (trial) { clearTimeout(advT); advT = setTimeout(advance, good ? 450 : 1300); } // keep the clock moving
+}
+$('#next').addEventListener('click', () => { clearTimeout(advT); advance(); });
+
+function finish(){
+  clearInterval(trialT); clearTimeout(advT);
+  show('result');
+  const earned = Math.max(0, score); sfx('win'); room.coins += earned; saveRoom(); updCoins();
+  $('#final').textContent = trial ? `${score} points` : `${score} / ${questions.length}`;
+  $('#detail').textContent = `${right} right (+${right}), ${missed.length} wrong (−${missed.length}).` + (trial ? ` Time’s up! You answered ${right + missed.length} question${right + missed.length === 1 ? '' : 's'} in ${bundle.minutes} minute${bundle.minutes > 1 ? 's' : ''}.` : endedEarly ? ` You ran out of energy after ${questions.length} question${questions.length === 1 ? '' : 's'}.` : questions.length < bundle.questions ? ` Only ${questions.length} usable sentences were found for your words, so this quiz is shorter than ${bundle.questions}.` : '') + ` You earned ${earned} coins for your room.`;
+  const m = $('#misses'); m.textContent = '';
+  missed.forEach(q => {
+    const d = document.createElement('div'); d.className = 'miss';
+    const b = document.createElement('b'); b.textContent = q.answer;
+    d.append(q.pre, b, q.post); m.append(d);
+  });
+}
+$('#again').addEventListener('click', () => { questions = buildQuestions(); startQuiz(); });
+$('#reset').addEventListener('click', () => show('setup'));
+</script>
+</body>
+</html>
