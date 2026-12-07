@@ -6,6 +6,8 @@ Pdf translator (newest, v2): www.ycn-learning.cn/pdf-translate
 
 Sentence factory (newest, v1.6 Gamer Update II): www.ycn-learning.cn/sentence-factory/v1-6 (fun dutch learning tool!)
 
+Word Quiz: www.ycn-learning.cn/word-quiz
+
 # Other Projects
 
 www.ycn-learning.cn/present-pop.html (fun game!)
