@@ -1,6 +1,6 @@
 {
   "quizzes": [
-    { "file": "test.cloze.json", "title": "TEST", "description": "TEST" },
-    { "file": "time.cloze.json", "title": "TIMETEST", "description": "TIMED"}
+    { "file": "chapter-1-and-2-verbs.cloze.json", "title": "TKaM Chapters 1 and 2 Verbs", "description": "Ten minute timed trial consisting of verbs from chapters 1 and 2." },
+    { "file": "chapter-1-and-2-adjectives.cloze.json", "title": "TKaM Chapters 1 and 2 Adjectives", "description": "Ten minute timed trial consisting of adjectives from chapters 1 and 2." }
   ]
 }
