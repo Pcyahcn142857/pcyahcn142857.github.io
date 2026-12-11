@@ -4,7 +4,7 @@ Hello this is my site
 
 Pdf translator (newest, v2): www.ycn-learning.cn/pdf-translate
 
-Sentence factory (newest, v1.7.1 Achievement Overhaul Minor Update 1): www.ycn-learning.cn/sentence-factory/v1-7-1 (fun dutch learning tool!)
+Sentence factory (newest, v1.8 Advert Addon): www.ycn-learning.cn/sentence-factory/v1-8 (fun dutch learning tool!)
 
 Word Quiz (newest, v3.1): www.ycn-learning.cn/word-quiz
 
@@ -19,6 +19,8 @@ www.ycn-learning.cn/rift-legends-v4.html (AI recreation of LoL for a relative's 
 www.ycn-learning.cn/hexa-sort.html (fun game!)
 
 # Old versions
+Sentence factory v1.7.1 (Achievement Overhaul Minor Update 1): www.ycn-learning.cn/sentence-factory/v1-7-1
+
 Sentence factory v1.7 (Achievement Overhaul): www.ycn-learning.cn/sentence-factory/v1-7
 
 Sentence factory v1.6.1 (Gamer Update II Minor Update 1): www.ycn-learning.cn/sentence-factory/v1-6-1
